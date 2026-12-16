@@ -1,0 +1,82 @@
+{
+  "slug": "armchair-float",
+  "petId": 2066,
+  "name": "Armchair Float",
+  "image": "/images/pets/Armchair Float.png",
+  "itemType": "toys",
+  "scrapedAt": "2026-12-16T01:28:31.514Z",
+  "variants": [
+    {
+      "id": "8909",
+      "variantCode": 0,
+      "mutation": "",
+      "label": "default no potion",
+      "currentValue": 0.004,
+      "comparisons": {
+        "7d": {
+          "value": 0.004,
+          "change": 0,
+          "percent": 0
+        },
+        "30d": {
+          "value": 0.004,
+          "change": 0,
+          "percent": 0
+        },
+        "365d": {
+          "value": 0.005,
+          "change": -0.001,
+          "percent": -20
+        }
+      },
+      "chart": [
+        {
+          "ts": 1750562308122,
+          "value": 0.02,
+          "batchId": "1111"
+        },
+        {
+          "ts": 1753016530096,
+          "value": 0.006,
+          "batchId": "1222"
+        },
+        {
+          "ts": 1753479770653,
+          "value": 0.005,
+          "batchId": "1244"
+        },
+        {
+          "ts": 1774618053000,
+          "value": 0.004,
+          "batchId": "1925"
+        }
+      ],
+      "history": [
+        {
+          "id": "10863536",
+          "batchId": "1925",
+          "previousValue": 0.005,
+          "newValue": 0.004,
+          "change": -0.001,
+          "effectiveAt": "2026-03-27T13:27:33+00:00"
+        },
+        {
+          "id": "10812074",
+          "batchId": "1244",
+          "previousValue": 0.006,
+          "newValue": 0.005,
+          "change": -0.001,
+          "effectiveAt": "2025-07-25T21:42:50.653+00:00"
+        },
+        {
+          "id": "10811042",
+          "batchId": "1222",
+          "previousValue": 0.02,
+          "newValue": 0.006,
+          "change": -0.014,
+          "effectiveAt": "2025-07-20T13:02:10.096+00:00"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "slug": "horse-cycle",
+  "petId": 765,
+  "name": "Horse Cycle",
+  "image": "/images/pets/Horse Cycle.png",
+  "itemType": "vehicles",
+  "scrapedAt": "2026-12-16T01:20:35.263Z",
+  "variants": [
+    {
+      "id": "7387",
+      "variantCode": 0,
+      "mutation": "",
+      "label": "default no potion",
+      "currentValue": 3.5,
+      "comparisons": {
+        "7d": {
+          "value": 3.5,
+          "change": 0,
+          "percent": 0
+        },
+        "30d": {
+          "value": 3.5,
+          "change": 0,
+          "percent": 0
+        },
+        "365d": {
+          "value": 2.75,
+          "change": 0.75,
+          "percent": 27.27272727272727
+        }
+      },
+      "chart": [
+        {
+          "ts": 1748987697095,
+          "value": 2.75,
+          "batchId": "1029"
+        },
+        {
+          "ts": 1774601222000,
+          "value": 3.5,
+          "batchId": "1924"
+        }
+      ],
+      "history": [
+        {
+          "id": "10863455",
+          "batchId": "1924",
+          "previousValue": 2.75,
+          "newValue": 3.5,
+          "change": 0.75,
+          "effectiveAt": "2026-03-27T08:47:02+00:00"
+        },
+        {
+          "id": "10802632",
+          "batchId": "1029",
+          "previousValue": null,
+          "newValue": 2.75,
+          "change": null,
+          "effectiveAt": "2025-06-03T21:54:57.095+00:00"
+        }
+      ]
+    }
+  ]
+}

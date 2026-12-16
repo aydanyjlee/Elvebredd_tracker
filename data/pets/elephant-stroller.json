@@ -1,0 +1,77 @@
+{
+  "slug": "elephant-stroller",
+  "petId": 2382,
+  "name": "Elephant Stroller",
+  "image": "/images/pets/Elephant Stroller.png",
+  "itemType": "strollers",
+  "scrapedAt": "2026-12-16T01:30:00.296Z",
+  "variants": [
+    {
+      "id": "9233",
+      "variantCode": 0,
+      "mutation": "",
+      "label": "default no potion",
+      "currentValue": 1,
+      "comparisons": {
+        "7d": {
+          "value": 1,
+          "change": 0,
+          "percent": 0
+        },
+        "30d": {
+          "value": 1,
+          "change": 0,
+          "percent": 0
+        },
+        "365d": {
+          "value": 0.65,
+          "change": 0.35,
+          "percent": 53.84615384615385
+        }
+      },
+      "chart": [
+        {
+          "ts": 1750097384395,
+          "value": 0.75,
+          "batchId": "1080"
+        },
+        {
+          "ts": 1750126749634,
+          "value": 0.65,
+          "batchId": "1087"
+        },
+        {
+          "ts": 1767127313161,
+          "value": 1,
+          "batchId": "1804"
+        }
+      ],
+      "history": [
+        {
+          "id": "10840948",
+          "batchId": "1804",
+          "previousValue": 0.65,
+          "newValue": 1,
+          "change": 0.35,
+          "effectiveAt": "2025-12-30T20:41:53.161+00:00"
+        },
+        {
+          "id": "10805526",
+          "batchId": "1087",
+          "previousValue": 0.75,
+          "newValue": 0.65,
+          "change": -0.1,
+          "effectiveAt": "2025-06-17T02:19:09.634+00:00"
+        },
+        {
+          "id": "10804935",
+          "batchId": "1080",
+          "previousValue": null,
+          "newValue": 0.75,
+          "change": null,
+          "effectiveAt": "2025-06-16T18:09:44.395+00:00"
+        }
+      ]
+    }
+  ]
+}

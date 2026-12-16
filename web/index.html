@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Adopt Me Value Tracker</title>
+  <style>
+    :root { color-scheme: light dark; --fg: #1a1a1a; --mut: #666; --up: #188038; --dn: #d93025; --bg: #fafafa; --card: #fff; --line: #e5e5e5; --accent: #188038; --star: #f5a623; }
+    @media (prefers-color-scheme: dark) { :root { --fg: #eaeaea; --mut: #999; --bg: #111; --card: #1a1a1a; --line: #2a2a2a; --accent: #4ade80; } }
+    * { box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; margin: 0; padding: 24px; background: var(--bg); color: var(--fg); max-width: 1100px; margin-inline: auto; transition: max-width .2s ease; }
+    body.wide { max-width: none; }
+    header.top { display: flex; align-items: baseline; gap: 16px; margin-bottom: 16px; flex-wrap: wrap; }
+    h1 { font-size: 20px; margin: 0; }
+    .count { color: var(--mut); font-size: 13px; }
+    input[type="search"] { padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--fg); width: 260px; font-family: inherit; }
+    input[type="search"]:focus { outline: 2px solid var(--accent); outline-offset: -1px; border-color: transparent; }
+
+    .tabs { display: flex; gap: 2px; margin-bottom: 16px; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 3px; width: fit-content; }
+    .tabs button { padding: 7px 14px; border: 0; background: transparent; color: var(--mut); cursor: pointer; font-size: 13px; font-family: inherit; border-radius: 7px; }
+    .tabs button.on { background: color-mix(in srgb, var(--card) 70%, var(--accent)); color: var(--fg); font-weight: 600; }
+    .tabs button .badge { font-size: 11px; opacity: .6; margin-left: 4px; }
+
+    .subhead { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; color: var(--mut); font-size: 13px; }
+    .subhead .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--card); }
+    .subhead .seg button { padding: 4px 10px; border: 0; background: transparent; color: var(--mut); cursor: pointer; font-size: 12px; font-family: inherit; }
+    .subhead .seg button.on { background: color-mix(in srgb, var(--card) 70%, var(--accent)); color: var(--fg); font-weight: 600; }
+
+    table { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+    th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--line); font-size: 14px; }
+    th { font-weight: 600; color: var(--mut); cursor: pointer; user-select: none; font-size: 12px; text-transform: uppercase; letter-spacing: .5px; }
+    tr:last-child td { border-bottom: 0; }
+    tr:hover td { background: color-mix(in srgb, var(--card) 85%, var(--fg)); }
+    td.num { text-align: right; font-variant-numeric: tabular-nums; }
+    .up { color: var(--up); }
+    .dn { color: var(--dn); }
+    .pet { display: flex; align-items: center; gap: 10px; }
+    .pet img { width: 32px; height: 32px; object-fit: contain; flex-shrink: 0; }
+    a { color: inherit; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .star { background: transparent; border: 0; cursor: pointer; padding: 0 4px; font-size: 18px; line-height: 1; color: var(--line); }
+    .star:hover { color: var(--star); }
+    .star.on { color: var(--star); }
+
+    .empty { padding: 48px 24px; text-align: center; color: var(--mut); background: var(--card); border: 1px dashed var(--line); border-radius: 8px; }
+
+    .movers-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .movers-grid h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .5px; color: var(--mut); margin: 0 0 8px; }
+    @media (max-width: 760px) { .movers-grid { grid-template-columns: 1fr; } }
+
+    /* Sheet tab — compact, wide, movers-first like the Google Sheet. */
+    .sheet-wrap { overflow-x: auto; }
+    table.sheet { font-size: 12px; min-width: 1200px; }
+    table.sheet th, table.sheet td { padding: 6px 10px; white-space: nowrap; }
+    table.sheet th { position: sticky; top: 0; background: var(--card); z-index: 1; }
+    table.sheet tr.g-rise td:nth-child(7), table.sheet tr.g-rise td:nth-child(8) { background: color-mix(in srgb, var(--card) 85%, #fff5d0); }
+    table.sheet tr.g-rise td:nth-child(10), table.sheet tr.g-rise td:nth-child(11) { background: color-mix(in srgb, var(--card) 85%, #d6e9ff); }
+    @media (prefers-color-scheme: dark) {
+      table.sheet tr.g-rise td:nth-child(7), table.sheet tr.g-rise td:nth-child(8) { background: color-mix(in srgb, var(--card) 85%, #3d3520); }
+      table.sheet tr.g-rise td:nth-child(10), table.sheet tr.g-rise td:nth-child(11) { background: color-mix(in srgb, var(--card) 85%, #1f2f4a); }
+    }
+    .trend { display: inline-block; }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <h1>Adopt Me Value Tracker</h1>
+    <span class="count" id="count"></span>
+    <input id="q" type="search" placeholder="Search pets…" autofocus />
+  </header>
+
+  <div class="tabs" id="tabs">
+    <button data-tab="all" class="on">All <span class="badge" id="count-all"></span></button>
+    <button data-tab="watchlist">★ Watchlist <span class="badge" id="count-watch"></span></button>
+    <button data-tab="movers">Movers</button>
+    <button data-tab="sheet">Sheet</button>
+  </div>
+
+  <div id="body"></div>
+
+  <script type="module">
+    const WATCH_KEY = "elve.watchlist.v1";
+    const loadWatch = () => new Set(JSON.parse(localStorage.getItem(WATCH_KEY) || "[]"));
+    const saveWatch = (s) => localStorage.setItem(WATCH_KEY, JSON.stringify([...s]));
+
+    const res = await fetch(new URL("../data/index.json", location.href));
+    const index = await res.json();
+    const pets = index.pets;
+    document.getElementById("count").textContent = `${index.count} pets · updated ${new Date(index.generatedAt).toLocaleString()}`;
+    document.getElementById("count-all").textContent = pets.length;
+
+    let tab = "all";
+    let sortKey = "currentValue", sortDir = -1, filter = "";
+    let moverRange = "change7d"; // change7d | change30d | change365d
+    let sheetSort = null; // {key, dir} once the user clicks a header; null = movers-first default
+    let watch = loadWatch();
+    document.getElementById("count-watch").textContent = watch.size;
+
+    const body = document.getElementById("body");
+
+    const pct = (n) => n == null ? "" : `<span class="${n > 0 ? "up" : n < 0 ? "dn" : ""}">${n > 0 ? "+" : ""}${n.toFixed(1)}%</span>`;
+    const fmt = (n) => n == null ? "" : Number(n).toLocaleString(undefined, { maximumFractionDigits: 2 });
+
+    const petRow = (p) => `
+      <tr>
+        <td><button class="star ${watch.has(p.slug) ? "on" : ""}" data-star="${p.slug}" title="Toggle watchlist">★</button></td>
+        <td><a class="pet" href="pet.html?slug=${p.slug}">
+          <img src="https://elvebredd.com${p.image}" alt="" loading="lazy" />
+          <span>${p.name}</span>
+        </a></td>
+        <td class="num">${fmt(p.currentValue)}</td>
+        <td class="num">${pct(p.change7d)}</td>
+        <td class="num">${pct(p.change30d)}</td>
+        <td class="num">${pct(p.change365d)}</td>
+      </tr>`;
+
+    const tableView = (rows, { emptyMsg } = {}) => rows.length === 0
+      ? `<div class="empty">${emptyMsg || "No pets match."}</div>`
+      : `<table>
+          <thead><tr>
+            <th style="width:30px"></th>
+            <th data-sort="name">Pet</th>
+            <th data-sort="currentValue" class="num">Value</th>
+            <th data-sort="change7d" class="num">7d</th>
+            <th data-sort="change30d" class="num">30d</th>
+            <th data-sort="change365d" class="num">1y</th>
+          </tr></thead>
+          <tbody>${rows.map(petRow).join("")}</tbody>
+        </table>`;
+
+    function sortedRows(subset) {
+      return [...subset]
+        .filter((p) => !filter || p.name.toLowerCase().includes(filter))
+        .sort((a, b) => {
+          const av = a[sortKey], bv = b[sortKey];
+          if (av == null && bv == null) return 0;
+          if (av == null) return 1;
+          if (bv == null) return -1;
+          if (typeof av === "string") return sortDir * av.localeCompare(bv);
+          return sortDir * (av - bv);
+        });
+    }
+
+    // Format "2026-12-15 08:49" from an ISO timestamp.
+    function tsFmt(iso) {
+      if (!iso) return "";
+      const d = new Date(iso);
+      const pad = (n) => String(n).padStart(2, "0");
+      return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+    }
+    // "Dec 15" style label for the "X days ago" columns.
+    function dayLabel(daysAgo) {
+      const d = new Date(Date.now() - daysAgo * 864e5);
+      return d.toLocaleDateString(undefined, { month: "short", day: "numeric" });
+    }
+    function trendCell(changeAbs, changePct) {
+      if (changeAbs == null) return `<span style="color:var(--mut)">🆕 New</span>`;
+      if (changeAbs > 0) return `<span class="up">🟢 Rising (+${changePct?.toFixed(1)}%)</span>`;
+      if (changeAbs < 0) return `<span class="dn">🔴 Decreasing (${changePct?.toFixed(1)}%)</span>`;
+      return `<span style="color:var(--mut)">⚪ Stable</span>`;
+    }
+    // Movers sort: risers first (biggest first), then drops (biggest first), then stable, then unknown.
+    function moverGroup(c) { return c == null ? 3 : c > 0 ? 0 : c < 0 ? 1 : 2; }
+    function moverSort(a, b, key) {
+      const ga = moverGroup(a[key]), gb = moverGroup(b[key]);
+      if (ga !== gb) return ga - gb;
+      if (ga === 0) return b[key] - a[key];
+      if (ga === 1) return a[key] - b[key];
+      return (b.currentValue ?? 0) - (a.currentValue ?? 0);
+    }
+    function comparator(a, b, key, dir) {
+      const av = a[key], bv = b[key];
+      if (av == null && bv == null) return 0;
+      if (av == null) return 1;
+      if (bv == null) return -1;
+      if (typeof av === "string") return dir * av.localeCompare(bv);
+      return dir * (av - bv);
+    }
+
+    function render() {
+      document.getElementById("count-watch").textContent = watch.size;
+      document.querySelectorAll("#tabs button").forEach((b) => b.classList.toggle("on", b.dataset.tab === tab));
+      document.body.classList.toggle("wide", tab === "sheet");
+
+      if (tab === "sheet") {
+        // If nothing moved in the last 24h, fall back to 7D movers so the view isn't just value-sorted.
+        const anyMoved1D = pets.some((p) => p.change1d != null && p.change1d !== 0);
+        const activeMoverKey = anyMoved1D ? "change1d" : "change7dAbs";
+        const rows = [...pets]
+          .filter((p) => !filter || p.name.toLowerCase().includes(filter))
+          .sort((a, b) => sheetSort ? comparator(a, b, sheetSort.key, sheetSort.dir) : moverSort(a, b, activeMoverKey));
+        const indicator = (k) => sheetSort?.key === k ? (sheetSort.dir === 1 ? " ▲" : " ▼") : "";
+        const sortNote = sheetSort
+          ? `Sorted by ${sheetSort.key}. <a href="#" id="reset-sort">Reset to movers</a>`
+          : anyMoved1D
+            ? `Sorted by 1D movers (risers first, then drops, then stable) — click any column header to re-sort.`
+            : `No 1D movers right now (last batch was over a day ago); falling back to 7D movers. Click any column to re-sort.`;
+        body.innerHTML = `
+          <div class="subhead"><span>${sortNote}</span></div>
+          <div class="sheet-wrap">
+            <table class="sheet">
+              <thead><tr>
+                <th data-sheetsort="name">Name${indicator("name")}</th>
+                <th data-sheetsort="currentValue" class="num">Value${indicator("currentValue")}</th>
+                <th data-sheetsort="neonValue" class="num">Neon Value${indicator("neonValue")}</th>
+                <th data-sheetsort="megaValue" class="num">Mega Value${indicator("megaValue")}</th>
+                <th data-sheetsort="category">Category${indicator("category")}</th>
+                <th data-sheetsort="value1dAgo" class="num">Value 1D Ago (${dayLabel(1)})${indicator("value1dAgo")}</th>
+                <th data-sheetsort="change1d" class="num">1D Change${indicator("change1d")}</th>
+                <th data-sheetsort="change1dPct">1D Trend${indicator("change1dPct")}</th>
+                <th data-sheetsort="value7dAgo" class="num">Value 7D Ago (${dayLabel(7)})${indicator("value7dAgo")}</th>
+                <th data-sheetsort="change7dAbs" class="num">7D Change${indicator("change7dAbs")}</th>
+                <th data-sheetsort="change7d">7D Trend${indicator("change7d")}</th>
+                <th data-sheetsort="lastScrapedAt">Last Updated${indicator("lastScrapedAt")}</th>
+              </tr></thead>
+              <tbody>
+                ${rows.map((p) => `
+                  <tr class="${p.change1d > 0 || p.change7dAbs > 0 ? "g-rise" : ""}">
+                    <td><a href="pet.html?slug=${p.slug}">${p.name}</a></td>
+                    <td class="num">${fmt(p.currentValue)}</td>
+                    <td class="num">${fmt(p.neonValue)}</td>
+                    <td class="num">${fmt(p.megaValue)}</td>
+                    <td style="color:var(--mut)">${p.category ?? "—"}</td>
+                    <td class="num">${fmt(p.value1dAgo)}</td>
+                    <td class="num ${p.change1d > 0 ? "up" : p.change1d < 0 ? "dn" : ""}">${p.change1d == null ? "" : (p.change1d > 0 ? "+" : "") + fmt(p.change1d)}</td>
+                    <td>${trendCell(p.change1d, p.change1dPct)}</td>
+                    <td class="num">${fmt(p.value7dAgo)}</td>
+                    <td class="num ${p.change7dAbs > 0 ? "up" : p.change7dAbs < 0 ? "dn" : ""}">${p.change7dAbs == null ? "" : (p.change7dAbs > 0 ? "+" : "") + fmt(p.change7dAbs)}</td>
+                    <td>${trendCell(p.change7dAbs, p.change7d)}</td>
+                    <td style="color:var(--mut)">${tsFmt(p.lastScrapedAt)}</td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>`;
+        body.querySelectorAll("th[data-sheetsort]").forEach((th) => {
+          th.addEventListener("click", () => {
+            const key = th.dataset.sheetsort;
+            if (sheetSort?.key === key) sheetSort.dir = -sheetSort.dir;
+            else sheetSort = { key, dir: key === "name" || key === "category" ? 1 : -1 };
+            render();
+          });
+        });
+        body.querySelector("#reset-sort")?.addEventListener("click", (e) => {
+          e.preventDefault(); sheetSort = null; render();
+        });
+        return;
+      }
+
+      if (tab === "all") {
+        body.innerHTML = tableView(sortedRows(pets));
+      } else if (tab === "watchlist") {
+        const subset = pets.filter((p) => watch.has(p.slug));
+        body.innerHTML = subset.length === 0
+          ? `<div class="empty">No pets saved yet. Click the ★ next to a pet to add it here.</div>`
+          : tableView(sortedRows(subset));
+      } else {
+        // Movers: top 15 gainers + top 15 losers by selected range
+        const withChange = pets.filter((p) => p[moverRange] != null && !filter || (p.name.toLowerCase().includes(filter) && p[moverRange] != null));
+        const sorted = [...withChange].sort((a, b) => b[moverRange] - a[moverRange]);
+        const gainers = sorted.slice(0, 15);
+        const losers = sorted.slice(-15).reverse();
+        const label = { change7d: "7 days", change30d: "30 days", change365d: "1 year" }[moverRange];
+        body.innerHTML = `
+          <div class="subhead">
+            <span>Biggest movers over the last ${label}</span>
+            <div class="seg" id="mover-seg">
+              <button data-mr="change7d" class="${moverRange==='change7d'?'on':''}">7D</button>
+              <button data-mr="change30d" class="${moverRange==='change30d'?'on':''}">30D</button>
+              <button data-mr="change365d" class="${moverRange==='change365d'?'on':''}">1Y</button>
+            </div>
+          </div>
+          <div class="movers-grid">
+            <div>
+              <h2>▲ Top Gainers</h2>
+              ${tableView(gainers)}
+            </div>
+            <div>
+              <h2>▼ Top Losers</h2>
+              ${tableView(losers)}
+            </div>
+          </div>`;
+        document.getElementById("mover-seg").addEventListener("click", (e) => {
+          const mr = e.target.dataset?.mr;
+          if (!mr) return;
+          moverRange = mr; render();
+        });
+      }
+
+      // Wire up stars + sortable headers (fresh each render)
+      body.querySelectorAll("button.star").forEach((b) => {
+        b.addEventListener("click", (e) => {
+          e.preventDefault(); e.stopPropagation();
+          const slug = b.dataset.star;
+          if (watch.has(slug)) watch.delete(slug); else watch.add(slug);
+          saveWatch(watch); render();
+        });
+      });
+      body.querySelectorAll("th[data-sort]").forEach((th) => {
+        th.addEventListener("click", () => {
+          const k = th.dataset.sort;
+          sortDir = sortKey === k ? -sortDir : (k === "name" ? 1 : -1);
+          sortKey = k; render();
+        });
+      });
+    }
+
+    document.getElementById("q").addEventListener("input", (e) => {
+      filter = e.target.value.toLowerCase();
+      render();
+    });
+    document.getElementById("tabs").addEventListener("click", (e) => {
+      const t = e.target.closest("button[data-tab]")?.dataset.tab;
+      if (!t) return;
+      tab = t; render();
+    });
+
+    render();
+  </script>
+</body>
+</html>

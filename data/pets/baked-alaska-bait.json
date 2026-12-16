@@ -1,0 +1,77 @@
+{
+  "slug": "baked-alaska-bait",
+  "petId": 2569,
+  "name": "Baked Alaska Bait",
+  "image": "/images/pets/Baked Alaska Bait.png",
+  "itemType": "food",
+  "scrapedAt": "2026-12-16T01:30:28.179Z",
+  "variants": [
+    {
+      "id": "9791",
+      "variantCode": 0,
+      "mutation": "",
+      "label": "default no potion",
+      "currentValue": 1.15,
+      "comparisons": {
+        "7d": {
+          "value": 1.15,
+          "change": 0,
+          "percent": 0
+        },
+        "30d": {
+          "value": 1.15,
+          "change": 0,
+          "percent": 0
+        },
+        "365d": {
+          "value": 1,
+          "change": 0.1499999999999999,
+          "percent": 14.999999999999991
+        }
+      },
+      "chart": [
+        {
+          "ts": 1750097486303,
+          "value": 0.65,
+          "batchId": "1081"
+        },
+        {
+          "ts": 1763218465164,
+          "value": 1,
+          "batchId": "1664"
+        },
+        {
+          "ts": 1767134857644,
+          "value": 1.15,
+          "batchId": "1808"
+        }
+      ],
+      "history": [
+        {
+          "id": "10841068",
+          "batchId": "1808",
+          "previousValue": 1,
+          "newValue": 1.15,
+          "change": 0.15,
+          "effectiveAt": "2025-12-30T22:47:37.644+00:00"
+        },
+        {
+          "id": "10832157",
+          "batchId": "1664",
+          "previousValue": 0.65,
+          "newValue": 1,
+          "change": 0.35,
+          "effectiveAt": "2025-11-15T14:54:25.164+00:00"
+        },
+        {
+          "id": "10805017",
+          "batchId": "1081",
+          "previousValue": null,
+          "newValue": 0.65,
+          "change": null,
+          "effectiveAt": "2025-06-16T18:11:26.303+00:00"
+        }
+      ]
+    }
+  ]
+}

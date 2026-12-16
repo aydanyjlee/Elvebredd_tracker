@@ -1,0 +1,77 @@
+{
+  "slug": "desert-egg",
+  "petId": 657,
+  "name": "Desert Egg",
+  "image": "/images/pets/Desert Egg.png",
+  "itemType": "eggs",
+  "scrapedAt": "2026-12-16T01:20:27.233Z",
+  "variants": [
+    {
+      "id": "6906",
+      "variantCode": 0,
+      "mutation": "",
+      "label": "default no potion",
+      "currentValue": 0.12,
+      "comparisons": {
+        "7d": {
+          "value": 0.12,
+          "change": 0,
+          "percent": 0
+        },
+        "30d": {
+          "value": 0.12,
+          "change": 0,
+          "percent": 0
+        },
+        "365d": {
+          "value": 0.1,
+          "change": 0.01999999999999999,
+          "percent": 19.99999999999999
+        }
+      },
+      "chart": [
+        {
+          "ts": 1706990161922,
+          "value": 0.15,
+          "batchId": "163"
+        },
+        {
+          "ts": 1719753109792,
+          "value": 0.1,
+          "batchId": "334"
+        },
+        {
+          "ts": 1778785726000,
+          "value": 0.12,
+          "batchId": "2077"
+        }
+      ],
+      "history": [
+        {
+          "id": "10896505",
+          "batchId": "2077",
+          "previousValue": 0.1,
+          "newValue": 0.12,
+          "change": 0.02,
+          "effectiveAt": "2026-05-14T19:08:46+00:00"
+        },
+        {
+          "id": "10771220",
+          "batchId": "334",
+          "previousValue": 0.15,
+          "newValue": 0.1,
+          "change": -0.05,
+          "effectiveAt": "2024-06-30T13:11:49.792+00:00"
+        },
+        {
+          "id": "10765524",
+          "batchId": "163",
+          "previousValue": null,
+          "newValue": 0.15,
+          "change": null,
+          "effectiveAt": "2024-02-03T19:56:01.922+00:00"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "slug": "diamond-lavender",
+  "petId": 2579,
+  "name": "Diamond Lavender",
+  "image": "/images/pets/Diamond Lavender.png",
+  "itemType": "food",
+  "scrapedAt": "2026-12-16T01:30:25.530Z",
+  "variants": [
+    {
+      "id": "9801",
+      "variantCode": 0,
+      "mutation": "",
+      "label": "default no potion",
+      "currentValue": 0.8,
+      "comparisons": {
+        "7d": {
+          "value": 0.8,
+          "change": 0,
+          "percent": 0
+        },
+        "30d": {
+          "value": 0.8,
+          "change": 0,
+          "percent": 0
+        },
+        "365d": {
+          "value": 0.75,
+          "change": 0.050000000000000044,
+          "percent": 6.666666666666672
+        }
+      },
+      "chart": [
+        {
+          "ts": 1750097486303,
+          "value": 1,
+          "batchId": "1081"
+        },
+        {
+          "ts": 1763218465164,
+          "value": 0.75,
+          "batchId": "1664"
+        },
+        {
+          "ts": 1767821616465,
+          "value": 1,
+          "batchId": "1841"
+        },
+        {
+          "ts": 1774711687000,
+          "value": 0.8,
+          "batchId": "1938"
+        }
+      ],
+      "history": [
+        {
+          "id": "10864052",
+          "batchId": "1938",
+          "previousValue": 1,
+          "newValue": 0.8,
+          "change": -0.2,
+          "effectiveAt": "2026-03-28T15:28:07+00:00"
+        },
+        {
+          "id": "10843634",
+          "batchId": "1841",
+          "previousValue": 0.75,
+          "newValue": 1,
+          "change": 0.25,
+          "effectiveAt": "2026-01-07T21:33:36.465+00:00"
+        },
+        {
+          "id": "10832167",
+          "batchId": "1664",
+          "previousValue": 1,
+          "newValue": 0.75,
+          "change": -0.25,
+          "effectiveAt": "2025-11-15T14:54:25.164+00:00"
+        }
+      ]
+    }
+  ]
+}

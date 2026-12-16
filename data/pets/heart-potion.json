@@ -1,0 +1,82 @@
+{
+  "slug": "heart-potion",
+  "petId": 702,
+  "name": "Heart Potion",
+  "image": "/images/pets/Heart Potion.png",
+  "itemType": "other",
+  "scrapedAt": "2026-12-16T01:26:18.273Z",
+  "variants": [
+    {
+      "id": "7324",
+      "variantCode": 0,
+      "mutation": "",
+      "label": "default no potion",
+      "currentValue": 3.5,
+      "comparisons": {
+        "7d": {
+          "value": 3.5,
+          "change": 0,
+          "percent": 0
+        },
+        "30d": {
+          "value": 3.5,
+          "change": 0,
+          "percent": 0
+        },
+        "365d": {
+          "value": 4.75,
+          "change": -1.25,
+          "percent": -26.31578947368421
+        }
+      },
+      "chart": [
+        {
+          "ts": 1750097486303,
+          "value": 4.75,
+          "batchId": "1081"
+        },
+        {
+          "ts": 1767134857644,
+          "value": 4.5,
+          "batchId": "1808"
+        },
+        {
+          "ts": 1781737471000,
+          "value": 4,
+          "batchId": "2151"
+        },
+        {
+          "ts": 1789756667000,
+          "value": 3.5,
+          "batchId": "2317"
+        }
+      ],
+      "history": [
+        {
+          "id": "10945937",
+          "batchId": "2317",
+          "previousValue": 4,
+          "newValue": 3.5,
+          "change": -0.5,
+          "effectiveAt": "2026-09-18T18:37:47+00:00"
+        },
+        {
+          "id": "10908427",
+          "batchId": "2151",
+          "previousValue": 4.5,
+          "newValue": 4,
+          "change": -0.5,
+          "effectiveAt": "2026-06-17T23:04:31+00:00"
+        },
+        {
+          "id": "10841056",
+          "batchId": "1808",
+          "previousValue": 4.75,
+          "newValue": 4.5,
+          "change": -0.25,
+          "effectiveAt": "2025-12-30T22:47:37.644+00:00"
+        }
+      ]
+    }
+  ]
+}

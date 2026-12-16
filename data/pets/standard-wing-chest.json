@@ -1,0 +1,77 @@
+{
+  "slug": "standard-wing-chest",
+  "petId": 2523,
+  "name": "Standard Wing Chest",
+  "image": "/images/pets/Standard Wing Chest.png",
+  "itemType": "gifts",
+  "scrapedAt": "2026-12-16T01:26:30.920Z",
+  "variants": [
+    {
+      "id": "9482",
+      "variantCode": 0,
+      "mutation": "",
+      "label": "default no potion",
+      "currentValue": 0.03,
+      "comparisons": {
+        "7d": {
+          "value": 0.03,
+          "change": 0,
+          "percent": 0
+        },
+        "30d": {
+          "value": 0.03,
+          "change": 0,
+          "percent": 0
+        },
+        "365d": {
+          "value": 0.05,
+          "change": -0.020000000000000004,
+          "percent": -40.00000000000001
+        }
+      },
+      "chart": [
+        {
+          "ts": 1750110867251,
+          "value": 0.045,
+          "batchId": "1085"
+        },
+        {
+          "ts": 1754257104004,
+          "value": 0.05,
+          "batchId": "1288"
+        },
+        {
+          "ts": 1780261498000,
+          "value": 0.03,
+          "batchId": "2106"
+        }
+      ],
+      "history": [
+        {
+          "id": "10902430",
+          "batchId": "2106",
+          "previousValue": 0.05,
+          "newValue": 0.03,
+          "change": -0.02,
+          "effectiveAt": "2026-05-31T21:04:58+00:00"
+        },
+        {
+          "id": "10814128",
+          "batchId": "1288",
+          "previousValue": 0.045,
+          "newValue": 0.05,
+          "change": 0.005,
+          "effectiveAt": "2025-08-03T21:38:24.004+00:00"
+        },
+        {
+          "id": "10805497",
+          "batchId": "1085",
+          "previousValue": null,
+          "newValue": 0.045,
+          "change": null,
+          "effectiveAt": "2025-06-16T21:54:27.251+00:00"
+        }
+      ]
+    }
+  ]
+}

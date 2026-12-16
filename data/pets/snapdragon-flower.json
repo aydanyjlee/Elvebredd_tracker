@@ -1,0 +1,77 @@
+{
+  "slug": "snapdragon-flower",
+  "petId": 3117,
+  "name": "Snapdragon Flower",
+  "image": "/images/pets/Snapdragon Flower.png",
+  "itemType": "food",
+  "scrapedAt": "2026-12-16T01:30:27.886Z",
+  "variants": [
+    {
+      "id": "10901",
+      "variantCode": 0,
+      "mutation": "",
+      "label": "default no potion",
+      "currentValue": 0.15,
+      "comparisons": {
+        "7d": {
+          "value": 0.15,
+          "change": 0,
+          "percent": 0
+        },
+        "30d": {
+          "value": 0.15,
+          "change": 0,
+          "percent": 0
+        },
+        "365d": {
+          "value": 0,
+          "change": 0.15,
+          "percent": null
+        }
+      },
+      "chart": [
+        {
+          "ts": 1750097486303,
+          "value": 0.25,
+          "batchId": "1081"
+        },
+        {
+          "ts": 1763218465164,
+          "value": 0,
+          "batchId": "1664"
+        },
+        {
+          "ts": 1774711687000,
+          "value": 0.15,
+          "batchId": "1938"
+        }
+      ],
+      "history": [
+        {
+          "id": "10864165",
+          "batchId": "1938",
+          "previousValue": 0,
+          "newValue": 0.15,
+          "change": 0.15,
+          "effectiveAt": "2026-03-28T15:28:07+00:00"
+        },
+        {
+          "id": "10832173",
+          "batchId": "1664",
+          "previousValue": 0.25,
+          "newValue": 0,
+          "change": -0.25,
+          "effectiveAt": "2025-11-15T14:54:25.164+00:00"
+        },
+        {
+          "id": "10805040",
+          "batchId": "1081",
+          "previousValue": null,
+          "newValue": 0.25,
+          "change": null,
+          "effectiveAt": "2025-06-16T18:11:26.303+00:00"
+        }
+      ]
+    }
+  ]
+}

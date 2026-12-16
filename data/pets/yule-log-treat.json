@@ -1,0 +1,77 @@
+{
+  "slug": "yule-log-treat",
+  "petId": 3140,
+  "name": "Yule Log Treat",
+  "image": "/images/pets/Yule Log Treat.png",
+  "itemType": "food",
+  "scrapedAt": "2026-12-16T01:30:38.805Z",
+  "variants": [
+    {
+      "id": "10924",
+      "variantCode": 0,
+      "mutation": "",
+      "label": "default no potion",
+      "currentValue": 0.01,
+      "comparisons": {
+        "7d": {
+          "value": 0.01,
+          "change": 0,
+          "percent": 0
+        },
+        "30d": {
+          "value": 0.01,
+          "change": 0,
+          "percent": 0
+        },
+        "365d": {
+          "value": 0,
+          "change": 0.01,
+          "percent": null
+        }
+      },
+      "chart": [
+        {
+          "ts": 1750097486303,
+          "value": 0.25,
+          "batchId": "1081"
+        },
+        {
+          "ts": 1763218465164,
+          "value": 0,
+          "batchId": "1664"
+        },
+        {
+          "ts": 1774711687000,
+          "value": 0.01,
+          "batchId": "1938"
+        }
+      ],
+      "history": [
+        {
+          "id": "10864188",
+          "batchId": "1938",
+          "previousValue": 0,
+          "newValue": 0.01,
+          "change": 0.01,
+          "effectiveAt": "2026-03-28T15:28:07+00:00"
+        },
+        {
+          "id": "10832176",
+          "batchId": "1664",
+          "previousValue": 0.25,
+          "newValue": 0,
+          "change": -0.25,
+          "effectiveAt": "2025-11-15T14:54:25.164+00:00"
+        },
+        {
+          "id": "10805057",
+          "batchId": "1081",
+          "previousValue": null,
+          "newValue": 0.25,
+          "change": null,
+          "effectiveAt": "2025-06-16T18:11:26.303+00:00"
+        }
+      ]
+    }
+  ]
+}

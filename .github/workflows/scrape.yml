@@ -1,0 +1,46 @@
+name: Scrape Elvebredd
+
+on:
+  schedule:
+    # Every 2 hours, offset 7 min past the hour so we don't collide with Elvebredd's own cron.
+    - cron: "7 */2 * * *"
+  workflow_dispatch:
+    inputs:
+      fresh:
+        description: "Ignore cached batch ids and rescrape every pet"
+        required: false
+        default: "false"
+
+permissions:
+  contents: write
+
+jobs:
+  scrape:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Run scraper
+        working-directory: scraper
+        run: |
+          if [ "${{ inputs.fresh }}" = "true" ]; then
+            node scrape.js --fresh
+          else
+            node scrape.js
+          fi
+
+      - name: Commit updated data
+        run: |
+          git config user.name "elvebredd-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add data
+          if git diff --staged --quiet; then
+            echo "No changes."
+          else
+            git commit -m "data: scrape $(date -u +'%Y-%m-%d %H:%MZ')"
+            git push
+          fi

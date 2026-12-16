@@ -1,0 +1,77 @@
+{
+  "slug": "bat-box",
+  "petId": 2488,
+  "name": "Bat Box",
+  "image": "/images/pets/Bat Box.png",
+  "itemType": "gifts",
+  "scrapedAt": "2026-12-16T01:26:32.793Z",
+  "variants": [
+    {
+      "id": "9447",
+      "variantCode": 0,
+      "mutation": "",
+      "label": "default no potion",
+      "currentValue": 0.9,
+      "comparisons": {
+        "7d": {
+          "value": 0.9,
+          "change": 0,
+          "percent": 0
+        },
+        "30d": {
+          "value": 0.9,
+          "change": 0,
+          "percent": 0
+        },
+        "365d": {
+          "value": 0.75,
+          "change": 0.15000000000000002,
+          "percent": 20.000000000000004
+        }
+      },
+      "chart": [
+        {
+          "ts": 1750110867251,
+          "value": 1.25,
+          "batchId": "1085"
+        },
+        {
+          "ts": 1754257104004,
+          "value": 0.75,
+          "batchId": "1288"
+        },
+        {
+          "ts": 1766194562124,
+          "value": 0.9,
+          "batchId": "1767"
+        }
+      ],
+      "history": [
+        {
+          "id": "10838174",
+          "batchId": "1767",
+          "previousValue": 0.75,
+          "newValue": 0.9,
+          "change": 0.15,
+          "effectiveAt": "2025-12-20T01:36:02.124+00:00"
+        },
+        {
+          "id": "10814098",
+          "batchId": "1288",
+          "previousValue": 1.25,
+          "newValue": 0.75,
+          "change": -0.5,
+          "effectiveAt": "2025-08-03T21:38:24.004+00:00"
+        },
+        {
+          "id": "10805464",
+          "batchId": "1085",
+          "previousValue": null,
+          "newValue": 1.25,
+          "change": null,
+          "effectiveAt": "2025-06-16T21:54:27.251+00:00"
+        }
+      ]
+    }
+  ]
+}

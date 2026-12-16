@@ -1,0 +1,77 @@
+{
+  "slug": "fool-egg",
+  "petId": 649,
+  "name": "Fool Egg",
+  "image": "/images/pets/Fool Egg.png",
+  "itemType": "eggs",
+  "scrapedAt": "2026-12-16T01:20:24.755Z",
+  "variants": [
+    {
+      "id": "6898",
+      "variantCode": 0,
+      "mutation": "",
+      "label": "default no potion",
+      "currentValue": 0.35,
+      "comparisons": {
+        "7d": {
+          "value": 0.35,
+          "change": 0,
+          "percent": 0
+        },
+        "30d": {
+          "value": 0.35,
+          "change": 0,
+          "percent": 0
+        },
+        "365d": {
+          "value": 0.2,
+          "change": 0.14999999999999997,
+          "percent": 74.99999999999997
+        }
+      },
+      "chart": [
+        {
+          "ts": 1696070503017,
+          "value": 0.1,
+          "batchId": "4"
+        },
+        {
+          "ts": 1725741292901,
+          "value": 0.2,
+          "batchId": "423"
+        },
+        {
+          "ts": 1768953721000,
+          "value": 0.35,
+          "batchId": "1855"
+        }
+      ],
+      "history": [
+        {
+          "id": "10846783",
+          "batchId": "1855",
+          "previousValue": 0.2,
+          "newValue": 0.35,
+          "change": 0.15,
+          "effectiveAt": "2026-01-21T00:02:01+00:00"
+        },
+        {
+          "id": "10776851",
+          "batchId": "423",
+          "previousValue": 0.1,
+          "newValue": 0.2,
+          "change": 0.1,
+          "effectiveAt": "2024-09-07T20:34:52.901+00:00"
+        },
+        {
+          "id": "10757222",
+          "batchId": "4",
+          "previousValue": null,
+          "newValue": 0.1,
+          "change": null,
+          "effectiveAt": "2023-09-30T10:41:43.017+00:00"
+        }
+      ]
+    }
+  ]
+}

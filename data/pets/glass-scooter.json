@@ -1,0 +1,64 @@
+{
+  "slug": "glass-scooter",
+  "petId": 791,
+  "name": "Glass Scooter",
+  "image": "/images/pets/Glass Scooter.png",
+  "itemType": "vehicles",
+  "scrapedAt": "2026-12-16T01:21:29.978Z",
+  "variants": [
+    {
+      "id": "7413",
+      "variantCode": 0,
+      "mutation": "",
+      "label": "default no potion",
+      "currentValue": 1.25,
+      "comparisons": {
+        "7d": {
+          "value": 1.25,
+          "change": 0,
+          "percent": 0
+        },
+        "30d": {
+          "value": 1.25,
+          "change": 0,
+          "percent": 0
+        },
+        "365d": {
+          "value": 2.25,
+          "change": -1,
+          "percent": -44.44444444444444
+        }
+      },
+      "chart": [
+        {
+          "ts": 1748987697095,
+          "value": 2.25,
+          "batchId": "1029"
+        },
+        {
+          "ts": 1766104116853,
+          "value": 1.25,
+          "batchId": "1760"
+        }
+      ],
+      "history": [
+        {
+          "id": "10837867",
+          "batchId": "1760",
+          "previousValue": 2.25,
+          "newValue": 1.25,
+          "change": -1,
+          "effectiveAt": "2025-12-19T00:28:36.853+00:00"
+        },
+        {
+          "id": "10802658",
+          "batchId": "1029",
+          "previousValue": null,
+          "newValue": 2.25,
+          "change": null,
+          "effectiveAt": "2025-06-03T21:54:57.095+00:00"
+        }
+      ]
+    }
+  ]
+}

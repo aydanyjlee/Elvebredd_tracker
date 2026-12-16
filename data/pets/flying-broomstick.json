@@ -1,0 +1,77 @@
+{
+  "slug": "flying-broomstick",
+  "petId": 570,
+  "name": "Flying Broomstick",
+  "image": "/images/pets/Flying Broomstick.png",
+  "itemType": "toys",
+  "scrapedAt": "2026-12-16T01:26:40.375Z",
+  "variants": [
+    {
+      "id": "6819",
+      "variantCode": 0,
+      "mutation": "",
+      "label": "default no potion",
+      "currentValue": 92,
+      "comparisons": {
+        "7d": {
+          "value": 92,
+          "change": 0,
+          "percent": 0
+        },
+        "30d": {
+          "value": 92,
+          "change": 0,
+          "percent": 0
+        },
+        "365d": {
+          "value": 85,
+          "change": 7,
+          "percent": 8.235294117647058
+        }
+      },
+      "chart": [
+        {
+          "ts": 1750370156340,
+          "value": 85,
+          "batchId": "1104"
+        },
+        {
+          "ts": 1789257127000,
+          "value": 90,
+          "batchId": "2308"
+        },
+        {
+          "ts": 1790463127022,
+          "value": 92,
+          "batchId": "2328"
+        }
+      ],
+      "history": [
+        {
+          "id": "10948619",
+          "batchId": "2328",
+          "previousValue": 90,
+          "newValue": 92,
+          "change": 2,
+          "effectiveAt": "2026-09-26T22:52:07.022+00:00"
+        },
+        {
+          "id": "10943253",
+          "batchId": "2308",
+          "previousValue": 85,
+          "newValue": 90,
+          "change": 5,
+          "effectiveAt": "2026-09-12T23:52:07+00:00"
+        },
+        {
+          "id": "10806073",
+          "batchId": "1104",
+          "previousValue": null,
+          "newValue": 85,
+          "change": null,
+          "effectiveAt": "2025-06-19T21:55:56.34+00:00"
+        }
+      ]
+    }
+  ]
+}

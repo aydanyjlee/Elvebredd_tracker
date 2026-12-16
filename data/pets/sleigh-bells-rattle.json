@@ -1,0 +1,77 @@
+{
+  "slug": "sleigh-bells-rattle",
+  "petId": 1867,
+  "name": "Sleigh Bells Rattle",
+  "image": "/images/pets/Sleigh Bells Rattle.png",
+  "itemType": "toys",
+  "scrapedAt": "2026-12-16T01:27:32.112Z",
+  "variants": [
+    {
+      "id": "8713",
+      "variantCode": 0,
+      "mutation": "",
+      "label": "default no potion",
+      "currentValue": 0.1,
+      "comparisons": {
+        "7d": {
+          "value": 0.1,
+          "change": 0,
+          "percent": 0
+        },
+        "30d": {
+          "value": 0.1,
+          "change": 0,
+          "percent": 0
+        },
+        "365d": {
+          "value": 0.06,
+          "change": 0.04000000000000001,
+          "percent": 66.66666666666669
+        }
+      },
+      "chart": [
+        {
+          "ts": 1750473581092,
+          "value": 0.03,
+          "batchId": "1107"
+        },
+        {
+          "ts": 1753479770653,
+          "value": 0.06,
+          "batchId": "1244"
+        },
+        {
+          "ts": 1774618053000,
+          "value": 0.1,
+          "batchId": "1925"
+        }
+      ],
+      "history": [
+        {
+          "id": "10863510",
+          "batchId": "1925",
+          "previousValue": 0.06,
+          "newValue": 0.1,
+          "change": 0.04,
+          "effectiveAt": "2026-03-27T13:27:33+00:00"
+        },
+        {
+          "id": "10811903",
+          "batchId": "1244",
+          "previousValue": 0.03,
+          "newValue": 0.06,
+          "change": 0.03,
+          "effectiveAt": "2025-07-25T21:42:50.653+00:00"
+        },
+        {
+          "id": "10806246",
+          "batchId": "1107",
+          "previousValue": null,
+          "newValue": 0.03,
+          "change": null,
+          "effectiveAt": "2025-06-21T02:39:41.092+00:00"
+        }
+      ]
+    }
+  ]
+}

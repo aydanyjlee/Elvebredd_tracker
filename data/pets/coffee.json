@@ -1,0 +1,64 @@
+{
+  "slug": "coffee",
+  "petId": 3160,
+  "name": "Coffee",
+  "image": "/images/pets/Coffee.png",
+  "itemType": "food",
+  "scrapedAt": "2026-12-16T01:30:42.043Z",
+  "variants": [
+    {
+      "id": "10944",
+      "variantCode": 0,
+      "mutation": "",
+      "label": "default no potion",
+      "currentValue": 0.0002,
+      "comparisons": {
+        "7d": {
+          "value": 0.0002,
+          "change": 0,
+          "percent": 0
+        },
+        "30d": {
+          "value": 0.0002,
+          "change": 0,
+          "percent": 0
+        },
+        "365d": {
+          "value": 0.001,
+          "change": -0.0008,
+          "percent": -80
+        }
+      },
+      "chart": [
+        {
+          "ts": 1750097486303,
+          "value": 0.001,
+          "batchId": "1081"
+        },
+        {
+          "ts": 1774711687000,
+          "value": 0.0002,
+          "batchId": "1938"
+        }
+      ],
+      "history": [
+        {
+          "id": "10864206",
+          "batchId": "1938",
+          "previousValue": 0.001,
+          "newValue": 0.0002,
+          "change": -0.0008,
+          "effectiveAt": "2026-03-28T15:28:07+00:00"
+        },
+        {
+          "id": "10805075",
+          "batchId": "1081",
+          "previousValue": null,
+          "newValue": 0.001,
+          "change": null,
+          "effectiveAt": "2025-06-16T18:11:26.303+00:00"
+        }
+      ]
+    }
+  ]
+}

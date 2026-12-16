@@ -1,0 +1,82 @@
+{
+  "slug": "wolf-box",
+  "petId": 2504,
+  "name": "Wolf Box",
+  "image": "/images/pets/Wolf Box.png",
+  "itemType": "gifts",
+  "scrapedAt": "2026-12-16T01:26:24.178Z",
+  "variants": [
+    {
+      "id": "9463",
+      "variantCode": 0,
+      "mutation": "",
+      "label": "default no potion",
+      "currentValue": 0.75,
+      "comparisons": {
+        "7d": {
+          "value": 0.75,
+          "change": 0,
+          "percent": 0
+        },
+        "30d": {
+          "value": 0.75,
+          "change": 0,
+          "percent": 0
+        },
+        "365d": {
+          "value": 0.125,
+          "change": 0.625,
+          "percent": 500
+        }
+      },
+      "chart": [
+        {
+          "ts": 1750110867251,
+          "value": 0.1,
+          "batchId": "1085"
+        },
+        {
+          "ts": 1754257104004,
+          "value": 0.125,
+          "batchId": "1288"
+        },
+        {
+          "ts": 1766194562124,
+          "value": 0.5,
+          "batchId": "1767"
+        },
+        {
+          "ts": 1791799906066,
+          "value": 0.75,
+          "batchId": "2348"
+        }
+      ],
+      "history": [
+        {
+          "id": "10953401",
+          "batchId": "2348",
+          "previousValue": 0.5,
+          "newValue": 0.75,
+          "change": 0.25,
+          "effectiveAt": "2026-10-12T10:11:46.066+00:00"
+        },
+        {
+          "id": "10838180",
+          "batchId": "1767",
+          "previousValue": 0.125,
+          "newValue": 0.5,
+          "change": 0.375,
+          "effectiveAt": "2025-12-20T01:36:02.124+00:00"
+        },
+        {
+          "id": "10814111",
+          "batchId": "1288",
+          "previousValue": 0.1,
+          "newValue": 0.125,
+          "change": 0.025,
+          "effectiveAt": "2025-08-03T21:38:24.004+00:00"
+        }
+      ]
+    }
+  ]
+}

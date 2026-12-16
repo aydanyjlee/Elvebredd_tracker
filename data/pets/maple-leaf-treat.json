@@ -1,0 +1,87 @@
+{
+  "slug": "maple-leaf-treat",
+  "petId": 2575,
+  "name": "Maple Leaf Treat",
+  "image": "/images/pets/Maple Leaf Treat.png",
+  "itemType": "food",
+  "scrapedAt": "2026-12-16T01:30:25.315Z",
+  "variants": [
+    {
+      "id": "9797",
+      "variantCode": 0,
+      "mutation": "",
+      "label": "default no potion",
+      "currentValue": 0.85,
+      "comparisons": {
+        "7d": {
+          "value": 0.85,
+          "change": 0,
+          "percent": 0
+        },
+        "30d": {
+          "value": 0.85,
+          "change": 0,
+          "percent": 0
+        },
+        "365d": {
+          "value": 0.9,
+          "change": -0.050000000000000044,
+          "percent": -5.55555555555556
+        }
+      },
+      "chart": [
+        {
+          "ts": 1750097486303,
+          "value": 0.75,
+          "batchId": "1081"
+        },
+        {
+          "ts": 1763218465164,
+          "value": 0.9,
+          "batchId": "1664"
+        },
+        {
+          "ts": 1767134857644,
+          "value": 1.15,
+          "batchId": "1808"
+        },
+        {
+          "ts": 1777649242000,
+          "value": 1,
+          "batchId": "2044"
+        },
+        {
+          "ts": 1782765246000,
+          "value": 0.85,
+          "batchId": "2186"
+        }
+      ],
+      "history": [
+        {
+          "id": "10914205",
+          "batchId": "2186",
+          "previousValue": 1,
+          "newValue": 0.85,
+          "change": -0.15,
+          "effectiveAt": "2026-06-29T20:34:06+00:00"
+        },
+        {
+          "id": "10879668",
+          "batchId": "2044",
+          "previousValue": 1.15,
+          "newValue": 1,
+          "change": -0.15,
+          "effectiveAt": "2026-05-01T15:27:22+00:00"
+        },
+        {
+          "id": "10841070",
+          "batchId": "1808",
+          "previousValue": 0.9,
+          "newValue": 1.15,
+          "change": 0.25,
+          "effectiveAt": "2025-12-30T22:47:37.644+00:00"
+        }
+      ]
+    }
+  ]
+}

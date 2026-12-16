@@ -1,0 +1,87 @@
+{
+  "slug": "basic-egg",
+  "petId": 2590,
+  "name": "Basic Egg",
+  "image": "/images/pets/Basic Egg.png",
+  "itemType": "eggs",
+  "scrapedAt": "2026-12-16T01:20:32.152Z",
+  "variants": [
+    {
+      "id": "9812",
+      "variantCode": 0,
+      "mutation": "",
+      "label": "default no potion",
+      "currentValue": 0.02,
+      "comparisons": {
+        "7d": {
+          "value": 0.02,
+          "change": 0,
+          "percent": 0
+        },
+        "30d": {
+          "value": 0.02,
+          "change": 0,
+          "percent": 0
+        },
+        "365d": {
+          "value": 0.1,
+          "change": -0.08,
+          "percent": -80
+        }
+      },
+      "chart": [
+        {
+          "ts": 1763567117714,
+          "value": 0.1,
+          "batchId": "1677"
+        },
+        {
+          "ts": 1768088341000,
+          "value": 0.07,
+          "batchId": "1848"
+        },
+        {
+          "ts": 1775946799000,
+          "value": 0.04,
+          "batchId": "1961"
+        },
+        {
+          "ts": 1776006124000,
+          "value": 0.025,
+          "batchId": "1966"
+        },
+        {
+          "ts": 1778785726000,
+          "value": 0.02,
+          "batchId": "2077"
+        }
+      ],
+      "history": [
+        {
+          "id": "10896558",
+          "batchId": "2077",
+          "previousValue": 0.025,
+          "newValue": 0.02,
+          "change": -0.005,
+          "effectiveAt": "2026-05-14T19:08:46+00:00"
+        },
+        {
+          "id": "10870902",
+          "batchId": "1966",
+          "previousValue": 0.04,
+          "newValue": 0.025,
+          "change": -0.015,
+          "effectiveAt": "2026-04-12T15:02:04+00:00"
+        },
+        {
+          "id": "10870250",
+          "batchId": "1961",
+          "previousValue": 0.07,
+          "newValue": 0.04,
+          "change": -0.03,
+          "effectiveAt": "2026-04-11T22:33:19+00:00"
+        }
+      ]
+    }
+  ]
+}

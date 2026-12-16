@@ -1,0 +1,77 @@
+{
+  "slug": "beachgoer",
+  "petId": 933,
+  "name": "Beachgoer",
+  "image": "/images/pets/Beachgoer.png",
+  "itemType": "vehicles",
+  "scrapedAt": "2026-12-16T01:21:20.105Z",
+  "variants": [
+    {
+      "id": "7643",
+      "variantCode": 0,
+      "mutation": "",
+      "label": "default no potion",
+      "currentValue": 0.6,
+      "comparisons": {
+        "7d": {
+          "value": 0.6,
+          "change": 0,
+          "percent": 0
+        },
+        "30d": {
+          "value": 0.6,
+          "change": 0,
+          "percent": 0
+        },
+        "365d": {
+          "value": 0.3,
+          "change": 0.3,
+          "percent": 100
+        }
+      },
+      "chart": [
+        {
+          "ts": 1750476589143,
+          "value": 0.35,
+          "batchId": "1108"
+        },
+        {
+          "ts": 1752006429425,
+          "value": 0.3,
+          "batchId": "1176"
+        },
+        {
+          "ts": 1779058890000,
+          "value": 0.6,
+          "batchId": "2082"
+        }
+      ],
+      "history": [
+        {
+          "id": "10897386",
+          "batchId": "2082",
+          "previousValue": 0.3,
+          "newValue": 0.6,
+          "change": 0.3,
+          "effectiveAt": "2026-05-17T23:01:30+00:00"
+        },
+        {
+          "id": "10809306",
+          "batchId": "1176",
+          "previousValue": 0.35,
+          "newValue": 0.3,
+          "change": -0.05,
+          "effectiveAt": "2025-07-08T20:27:09.425+00:00"
+        },
+        {
+          "id": "10806304",
+          "batchId": "1108",
+          "previousValue": null,
+          "newValue": 0.35,
+          "change": null,
+          "effectiveAt": "2025-06-21T03:29:49.143+00:00"
+        }
+      ]
+    }
+  ]
+}

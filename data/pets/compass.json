@@ -1,0 +1,77 @@
+{
+  "slug": "compass",
+  "petId": 1791,
+  "name": "Compass",
+  "image": "/images/pets/Compass.png",
+  "itemType": "toys",
+  "scrapedAt": "2026-12-16T01:26:42.113Z",
+  "variants": [
+    {
+      "id": "8637",
+      "variantCode": 0,
+      "mutation": "",
+      "label": "default no potion",
+      "currentValue": 1.25,
+      "comparisons": {
+        "7d": {
+          "value": 1.25,
+          "change": 0,
+          "percent": 0
+        },
+        "30d": {
+          "value": 1.25,
+          "change": 0,
+          "percent": 0
+        },
+        "365d": {
+          "value": 0.4,
+          "change": 0.85,
+          "percent": 212.5
+        }
+      },
+      "chart": [
+        {
+          "ts": 1750370156340,
+          "value": 0.4,
+          "batchId": "1104"
+        },
+        {
+          "ts": 1784322087000,
+          "value": 0.75,
+          "batchId": "2219"
+        },
+        {
+          "ts": 1787962087000,
+          "value": 1.25,
+          "batchId": "2293"
+        }
+      ],
+      "history": [
+        {
+          "id": "10937769",
+          "batchId": "2293",
+          "previousValue": 0.75,
+          "newValue": 1.25,
+          "change": 0.5,
+          "effectiveAt": "2026-08-29T00:08:07+00:00"
+        },
+        {
+          "id": "10921789",
+          "batchId": "2219",
+          "previousValue": 0.4,
+          "newValue": 0.75,
+          "change": 0.35,
+          "effectiveAt": "2026-07-17T21:01:27+00:00"
+        },
+        {
+          "id": "10806126",
+          "batchId": "1104",
+          "previousValue": null,
+          "newValue": 0.4,
+          "change": null,
+          "effectiveAt": "2025-06-19T21:55:56.34+00:00"
+        }
+      ]
+    }
+  ]
+}

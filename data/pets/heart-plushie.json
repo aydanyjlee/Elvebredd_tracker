@@ -1,0 +1,77 @@
+{
+  "slug": "heart-plushie",
+  "petId": 1787,
+  "name": "Heart Plushie",
+  "image": "/images/pets/Heart Plushie.png",
+  "itemType": "toys",
+  "scrapedAt": "2026-12-16T01:29:10.852Z",
+  "variants": [
+    {
+      "id": "8634",
+      "variantCode": 0,
+      "mutation": "",
+      "label": "default no potion",
+      "currentValue": 0.55,
+      "comparisons": {
+        "7d": {
+          "value": 0.55,
+          "change": 0,
+          "percent": 0
+        },
+        "30d": {
+          "value": 0.55,
+          "change": 0,
+          "percent": 0
+        },
+        "365d": {
+          "value": 0.45,
+          "change": 0.10000000000000003,
+          "percent": 22.22222222222223
+        }
+      },
+      "chart": [
+        {
+          "ts": 1750370156340,
+          "value": 0.225,
+          "batchId": "1104"
+        },
+        {
+          "ts": 1753479770653,
+          "value": 0.45,
+          "batchId": "1244"
+        },
+        {
+          "ts": 1767811989678,
+          "value": 0.55,
+          "batchId": "1835"
+        }
+      ],
+      "history": [
+        {
+          "id": "10842575",
+          "batchId": "1835",
+          "previousValue": 0.45,
+          "newValue": 0.55,
+          "change": 0.1,
+          "effectiveAt": "2026-01-07T18:53:09.678+00:00"
+        },
+        {
+          "id": "10811873",
+          "batchId": "1244",
+          "previousValue": 0.225,
+          "newValue": 0.45,
+          "change": 0.225,
+          "effectiveAt": "2025-07-25T21:42:50.653+00:00"
+        },
+        {
+          "id": "10806123",
+          "batchId": "1104",
+          "previousValue": null,
+          "newValue": 0.225,
+          "change": null,
+          "effectiveAt": "2025-06-19T21:55:56.34+00:00"
+        }
+      ]
+    }
+  ]
+}

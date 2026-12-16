@@ -1,0 +1,77 @@
+{
+  "slug": "white-scooter",
+  "petId": 794,
+  "name": "White Scooter",
+  "image": "/images/pets/White Scooter.png",
+  "itemType": "vehicles",
+  "scrapedAt": "2026-12-16T01:21:42.446Z",
+  "variants": [
+    {
+      "id": "7416",
+      "variantCode": 0,
+      "mutation": "",
+      "label": "default no potion",
+      "currentValue": 0.9,
+      "comparisons": {
+        "7d": {
+          "value": 0.9,
+          "change": 0,
+          "percent": 0
+        },
+        "30d": {
+          "value": 0.9,
+          "change": 0,
+          "percent": 0
+        },
+        "365d": {
+          "value": 1,
+          "change": -0.09999999999999998,
+          "percent": -9.999999999999998
+        }
+      },
+      "chart": [
+        {
+          "ts": 1748987697095,
+          "value": 2,
+          "batchId": "1029"
+        },
+        {
+          "ts": 1755371607332,
+          "value": 1,
+          "batchId": "1337"
+        },
+        {
+          "ts": 1766104116853,
+          "value": 0.9,
+          "batchId": "1760"
+        }
+      ],
+      "history": [
+        {
+          "id": "10837870",
+          "batchId": "1760",
+          "previousValue": 1,
+          "newValue": 0.9,
+          "change": -0.1,
+          "effectiveAt": "2025-12-19T00:28:36.853+00:00"
+        },
+        {
+          "id": "10815715",
+          "batchId": "1337",
+          "previousValue": 2,
+          "newValue": 1,
+          "change": -1,
+          "effectiveAt": "2025-08-16T19:13:27.332+00:00"
+        },
+        {
+          "id": "10802661",
+          "batchId": "1029",
+          "previousValue": null,
+          "newValue": 2,
+          "change": null,
+          "effectiveAt": "2025-06-03T21:54:57.095+00:00"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "slug": "snowflake-cookie",
+  "petId": 3138,
+  "name": "Snowflake Cookie",
+  "image": "/images/pets/Snowflake Cookie.png",
+  "itemType": "food",
+  "scrapedAt": "2026-12-16T01:30:31.084Z",
+  "variants": [
+    {
+      "id": "10922",
+      "variantCode": 0,
+      "mutation": "",
+      "label": "default no potion",
+      "currentValue": 0.015,
+      "comparisons": {
+        "7d": {
+          "value": 0.015,
+          "change": 0,
+          "percent": 0
+        },
+        "30d": {
+          "value": 0.015,
+          "change": 0,
+          "percent": 0
+        },
+        "365d": {
+          "value": 0.001,
+          "change": 0.013999999999999999,
+          "percent": 1399.9999999999998
+        }
+      },
+      "chart": [
+        {
+          "ts": 1750097486303,
+          "value": 0.001,
+          "batchId": "1081"
+        },
+        {
+          "ts": 1774711687000,
+          "value": 0.015,
+          "batchId": "1938"
+        }
+      ],
+      "history": [
+        {
+          "id": "10864186",
+          "batchId": "1938",
+          "previousValue": 0.001,
+          "newValue": 0.015,
+          "change": 0.014,
+          "effectiveAt": "2026-03-28T15:28:07+00:00"
+        },
+        {
+          "id": "10805055",
+          "batchId": "1081",
+          "previousValue": null,
+          "newValue": 0.001,
+          "change": null,
+          "effectiveAt": "2025-06-16T18:11:26.303+00:00"
+        }
+      ]
+    }
+  ]
+}

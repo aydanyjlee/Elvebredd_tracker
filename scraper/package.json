@@ -1,0 +1,12 @@
+{
+  "name": "elvebredd-scraper",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "scrape": "node scrape.js",
+    "scrape:one": "node scrape.js --only",
+    "scrape:fresh": "node scrape.js --fresh"
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "slug": "shadow-wings",
+  "petId": 599,
+  "name": "Shadow Wings",
+  "image": "/images/pets/Shadow Wings.png",
+  "itemType": "pet wear",
+  "scrapedAt": "2026-12-16T01:21:54.802Z",
+  "variants": [
+    {
+      "id": "6848",
+      "variantCode": 0,
+      "mutation": "",
+      "label": "default no potion",
+      "currentValue": 4.5,
+      "comparisons": {
+        "7d": {
+          "value": 4.5,
+          "change": 0,
+          "percent": 0
+        },
+        "30d": {
+          "value": 4.5,
+          "change": 0,
+          "percent": 0
+        },
+        "365d": {
+          "value": 2.75,
+          "change": 1.75,
+          "percent": 63.63636363636363
+        }
+      },
+      "chart": [
+        {
+          "ts": 1727125150035,
+          "value": 2.75,
+          "batchId": "455"
+        },
+        {
+          "ts": 1773266441000,
+          "value": 4,
+          "batchId": "1895"
+        },
+        {
+          "ts": 1775946799000,
+          "value": 4.5,
+          "batchId": "1961"
+        }
+      ],
+      "history": [
+        {
+          "id": "10870100",
+          "batchId": "1961",
+          "previousValue": 4,
+          "newValue": 4.5,
+          "change": 0.5,
+          "effectiveAt": "2026-04-11T22:33:19+00:00"
+        },
+        {
+          "id": "10856415",
+          "batchId": "1895",
+          "previousValue": 2.75,
+          "newValue": 4,
+          "change": 1.25,
+          "effectiveAt": "2026-03-11T22:00:41+00:00"
+        },
+        {
+          "id": "10778216",
+          "batchId": "455",
+          "previousValue": null,
+          "newValue": 2.75,
+          "change": null,
+          "effectiveAt": "2024-09-23T20:59:10.035+00:00"
+        }
+      ]
+    }
+  ]
+}

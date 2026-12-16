@@ -1,0 +1,87 @@
+{
+  "slug": "pet-egg",
+  "petId": 662,
+  "name": "Pet Egg",
+  "image": "/images/pets/Pet Egg.png",
+  "itemType": "eggs",
+  "scrapedAt": "2026-12-16T01:20:31.237Z",
+  "variants": [
+    {
+      "id": "6911",
+      "variantCode": 0,
+      "mutation": "",
+      "label": "default no potion",
+      "currentValue": 0.04,
+      "comparisons": {
+        "7d": {
+          "value": 0.04,
+          "change": 0,
+          "percent": 0
+        },
+        "30d": {
+          "value": 0.04,
+          "change": 0,
+          "percent": 0
+        },
+        "365d": {
+          "value": 0.06,
+          "change": -0.019999999999999997,
+          "percent": -33.33333333333333
+        }
+      },
+      "chart": [
+        {
+          "ts": 1696070503017,
+          "value": 0.05,
+          "batchId": "4"
+        },
+        {
+          "ts": 1705347919090,
+          "value": 0.1,
+          "batchId": "133"
+        },
+        {
+          "ts": 1750198575432,
+          "value": 0.06,
+          "batchId": "1094"
+        },
+        {
+          "ts": 1767799653387,
+          "value": 0.05,
+          "batchId": "1833"
+        },
+        {
+          "ts": 1776006124000,
+          "value": 0.04,
+          "batchId": "1966"
+        }
+      ],
+      "history": [
+        {
+          "id": "10870888",
+          "batchId": "1966",
+          "previousValue": 0.05,
+          "newValue": 0.04,
+          "change": -0.01,
+          "effectiveAt": "2026-04-12T15:02:04+00:00"
+        },
+        {
+          "id": "10842563",
+          "batchId": "1833",
+          "previousValue": 0.06,
+          "newValue": 0.05,
+          "change": -0.01,
+          "effectiveAt": "2026-01-07T15:27:33.387+00:00"
+        },
+        {
+          "id": "10805854",
+          "batchId": "1094",
+          "previousValue": 0.1,
+          "newValue": 0.06,
+          "change": -0.04,
+          "effectiveAt": "2025-06-17T22:16:15.432+00:00"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "slug": "regal-chest",
+  "petId": 2514,
+  "name": "Regal Chest",
+  "image": "/images/pets/Regal Chest.png",
+  "itemType": "gifts",
+  "scrapedAt": "2026-12-16T01:26:31.297Z",
+  "variants": [
+    {
+      "id": "9473",
+      "variantCode": 0,
+      "mutation": "",
+      "label": "default no potion",
+      "currentValue": 0.015,
+      "comparisons": {
+        "7d": {
+          "value": 0.015,
+          "change": 0,
+          "percent": 0
+        },
+        "30d": {
+          "value": 0.015,
+          "change": 0,
+          "percent": 0
+        },
+        "365d": {
+          "value": 0.06,
+          "change": -0.045,
+          "percent": -75
+        }
+      },
+      "chart": [
+        {
+          "ts": 1750110867251,
+          "value": 0.05,
+          "batchId": "1085"
+        },
+        {
+          "ts": 1754257104004,
+          "value": 0.06,
+          "batchId": "1288"
+        },
+        {
+          "ts": 1775249358000,
+          "value": 0.05,
+          "batchId": "1952"
+        },
+        {
+          "ts": 1780261498000,
+          "value": 0.015,
+          "batchId": "2106"
+        }
+      ],
+      "history": [
+        {
+          "id": "10902429",
+          "batchId": "2106",
+          "previousValue": 0.05,
+          "newValue": 0.015,
+          "change": -0.035,
+          "effectiveAt": "2026-05-31T21:04:58+00:00"
+        },
+        {
+          "id": "10866544",
+          "batchId": "1952",
+          "previousValue": 0.06,
+          "newValue": 0.05,
+          "change": -0.01,
+          "effectiveAt": "2026-04-03T20:49:18+00:00"
+        },
+        {
+          "id": "10814120",
+          "batchId": "1288",
+          "previousValue": 0.05,
+          "newValue": 0.06,
+          "change": 0.01,
+          "effectiveAt": "2025-08-03T21:38:24.004+00:00"
+        }
+      ]
+    }
+  ]
+}

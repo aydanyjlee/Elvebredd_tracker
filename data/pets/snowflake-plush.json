@@ -1,0 +1,64 @@
+{
+  "slug": "snowflake-plush",
+  "petId": 1891,
+  "name": "Snowflake Plush",
+  "image": "/images/pets/Snowflake Plush.png",
+  "itemType": "toys",
+  "scrapedAt": "2026-12-16T01:29:18.467Z",
+  "variants": [
+    {
+      "id": "8736",
+      "variantCode": 0,
+      "mutation": "",
+      "label": "default no potion",
+      "currentValue": 0.025,
+      "comparisons": {
+        "7d": {
+          "value": 0.025,
+          "change": 0,
+          "percent": 0
+        },
+        "30d": {
+          "value": 0.025,
+          "change": 0,
+          "percent": 0
+        },
+        "365d": {
+          "value": 0.04,
+          "change": -0.015,
+          "percent": -37.5
+        }
+      },
+      "chart": [
+        {
+          "ts": 1750370156340,
+          "value": 0.04,
+          "batchId": "1104"
+        },
+        {
+          "ts": 1774618053000,
+          "value": 0.025,
+          "batchId": "1925"
+        }
+      ],
+      "history": [
+        {
+          "id": "10863520",
+          "batchId": "1925",
+          "previousValue": 0.04,
+          "newValue": 0.025,
+          "change": -0.015,
+          "effectiveAt": "2026-03-27T13:27:33+00:00"
+        },
+        {
+          "id": "10806187",
+          "batchId": "1104",
+          "previousValue": null,
+          "newValue": 0.04,
+          "change": null,
+          "effectiveAt": "2025-06-19T21:55:56.34+00:00"
+        }
+      ]
+    }
+  ]
+}

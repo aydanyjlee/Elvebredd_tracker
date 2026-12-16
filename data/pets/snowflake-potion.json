@@ -1,0 +1,77 @@
+{
+  "slug": "snowflake-potion",
+  "petId": 703,
+  "name": "Snowflake Potion",
+  "image": "/images/pets/Snowflake Potion.png",
+  "itemType": "other",
+  "scrapedAt": "2026-12-16T01:26:18.153Z",
+  "variants": [
+    {
+      "id": "7325",
+      "variantCode": 0,
+      "mutation": "",
+      "label": "default no potion",
+      "currentValue": 7,
+      "comparisons": {
+        "7d": {
+          "value": 7,
+          "change": 0,
+          "percent": 0
+        },
+        "30d": {
+          "value": 7,
+          "change": 0,
+          "percent": 0
+        },
+        "365d": {
+          "value": 5.5,
+          "change": 1.5,
+          "percent": 27.27272727272727
+        }
+      },
+      "chart": [
+        {
+          "ts": 1750180186354,
+          "value": 4.5,
+          "batchId": "1088"
+        },
+        {
+          "ts": 1753475972679,
+          "value": 5.5,
+          "batchId": "1240"
+        },
+        {
+          "ts": 1767134857644,
+          "value": 7,
+          "batchId": "1808"
+        }
+      ],
+      "history": [
+        {
+          "id": "10841057",
+          "batchId": "1808",
+          "previousValue": 5.5,
+          "newValue": 7,
+          "change": 1.5,
+          "effectiveAt": "2025-12-30T22:47:37.644+00:00"
+        },
+        {
+          "id": "10811816",
+          "batchId": "1240",
+          "previousValue": 4.5,
+          "newValue": 5.5,
+          "change": 1,
+          "effectiveAt": "2025-07-25T20:39:32.679+00:00"
+        },
+        {
+          "id": "10805554",
+          "batchId": "1088",
+          "previousValue": null,
+          "newValue": 4.5,
+          "change": null,
+          "effectiveAt": "2025-06-17T17:09:46.354+00:00"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "slug": "sweet-rice-drink",
+  "petId": 3135,
+  "name": "Sweet Rice Drink",
+  "image": "/images/pets/Sweet Rice Drink.png",
+  "itemType": "food",
+  "scrapedAt": "2026-12-16T01:30:37.666Z",
+  "variants": [
+    {
+      "id": "10919",
+      "variantCode": 0,
+      "mutation": "",
+      "label": "default no potion",
+      "currentValue": 0.02,
+      "comparisons": {
+        "7d": {
+          "value": 0.02,
+          "change": 0,
+          "percent": 0
+        },
+        "30d": {
+          "value": 0.02,
+          "change": 0,
+          "percent": 0
+        },
+        "365d": {
+          "value": 0.001,
+          "change": 0.019,
+          "percent": 1900
+        }
+      },
+      "chart": [
+        {
+          "ts": 1750097486303,
+          "value": 0.001,
+          "batchId": "1081"
+        },
+        {
+          "ts": 1774711687000,
+          "value": 0.02,
+          "batchId": "1938"
+        }
+      ],
+      "history": [
+        {
+          "id": "10864183",
+          "batchId": "1938",
+          "previousValue": 0.001,
+          "newValue": 0.02,
+          "change": 0.019,
+          "effectiveAt": "2026-03-28T15:28:07+00:00"
+        },
+        {
+          "id": "10805053",
+          "batchId": "1081",
+          "previousValue": null,
+          "newValue": 0.001,
+          "change": null,
+          "effectiveAt": "2025-06-16T18:11:26.303+00:00"
+        }
+      ]
+    }
+  ]
+}

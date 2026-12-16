@@ -1,0 +1,92 @@
+{
+  "slug": "retired-egg",
+  "petId": 660,
+  "name": "Retired Egg",
+  "image": "/images/pets/Retired Egg.png",
+  "itemType": "eggs",
+  "scrapedAt": "2026-12-16T01:20:30.834Z",
+  "variants": [
+    {
+      "id": "6909",
+      "variantCode": 0,
+      "mutation": "",
+      "label": "default no potion",
+      "currentValue": 0.05,
+      "comparisons": {
+        "7d": {
+          "value": 0.05,
+          "change": 0,
+          "percent": 0
+        },
+        "30d": {
+          "value": 0.05,
+          "change": 0,
+          "percent": 0
+        },
+        "365d": {
+          "value": 0.1,
+          "change": -0.05,
+          "percent": -50
+        }
+      },
+      "chart": [
+        {
+          "ts": 1696070503017,
+          "value": 0.1,
+          "batchId": "4"
+        },
+        {
+          "ts": 1768088341000,
+          "value": 0.08,
+          "batchId": "1848"
+        },
+        {
+          "ts": 1769189922000,
+          "value": 0.09,
+          "batchId": "1857"
+        },
+        {
+          "ts": 1776006124000,
+          "value": 0.07,
+          "batchId": "1966"
+        },
+        {
+          "ts": 1776635148000,
+          "value": 0.06,
+          "batchId": "2007"
+        },
+        {
+          "ts": 1778785726000,
+          "value": 0.05,
+          "batchId": "2077"
+        }
+      ],
+      "history": [
+        {
+          "id": "10896507",
+          "batchId": "2077",
+          "previousValue": 0.06,
+          "newValue": 0.05,
+          "change": -0.01,
+          "effectiveAt": "2026-05-14T19:08:46+00:00"
+        },
+        {
+          "id": "10874741",
+          "batchId": "2007",
+          "previousValue": 0.07,
+          "newValue": 0.06,
+          "change": -0.01,
+          "effectiveAt": "2026-04-19T21:45:48+00:00"
+        },
+        {
+          "id": "10870886",
+          "batchId": "1966",
+          "previousValue": 0.09,
+          "newValue": 0.07,
+          "change": -0.02,
+          "effectiveAt": "2026-04-12T15:02:04+00:00"
+        }
+      ]
+    }
+  ]
+}

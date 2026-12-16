@@ -1,0 +1,77 @@
+{
+  "slug": "butter-knife",
+  "petId": 1390,
+  "name": "Butter Knife",
+  "image": "/images/pets/Butter Knife.png",
+  "itemType": "pet wear",
+  "scrapedAt": "2026-12-16T01:24:01.408Z",
+  "variants": [
+    {
+      "id": "8132",
+      "variantCode": 0,
+      "mutation": "",
+      "label": "default no potion",
+      "currentValue": 0.6,
+      "comparisons": {
+        "7d": {
+          "value": 0.6,
+          "change": 0,
+          "percent": 0
+        },
+        "30d": {
+          "value": 0.6,
+          "change": 0,
+          "percent": 0
+        },
+        "365d": {
+          "value": 0.1,
+          "change": 0.5,
+          "percent": 500
+        }
+      },
+      "chart": [
+        {
+          "ts": 1752270560428,
+          "value": 0.1,
+          "batchId": "1192"
+        },
+        {
+          "ts": 1769551553000,
+          "value": 0.5,
+          "batchId": "1861"
+        },
+        {
+          "ts": 1781127290000,
+          "value": 0.6,
+          "batchId": "2126"
+        }
+      ],
+      "history": [
+        {
+          "id": "10905782",
+          "batchId": "2126",
+          "previousValue": 0.5,
+          "newValue": 0.6,
+          "change": 0.1,
+          "effectiveAt": "2026-06-10T21:34:50+00:00"
+        },
+        {
+          "id": "10848942",
+          "batchId": "1861",
+          "previousValue": 0.1,
+          "newValue": 0.5,
+          "change": 0.4,
+          "effectiveAt": "2026-01-27T22:05:53+00:00"
+        },
+        {
+          "id": "10810084",
+          "batchId": "1192",
+          "previousValue": null,
+          "newValue": 0.1,
+          "change": null,
+          "effectiveAt": "2025-07-11T21:49:20.428+00:00"
+        }
+      ]
+    }
+  ]
+}

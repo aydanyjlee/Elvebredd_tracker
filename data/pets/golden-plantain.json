@@ -1,0 +1,77 @@
+{
+  "slug": "golden-plantain",
+  "petId": 2572,
+  "name": "Golden Plantain",
+  "image": "/images/pets/Golden Plantain.png",
+  "itemType": "food",
+  "scrapedAt": "2026-12-16T01:30:24.387Z",
+  "variants": [
+    {
+      "id": "9794",
+      "variantCode": 0,
+      "mutation": "",
+      "label": "default no potion",
+      "currentValue": 0.9,
+      "comparisons": {
+        "7d": {
+          "value": 0.9,
+          "change": 0,
+          "percent": 0
+        },
+        "30d": {
+          "value": 0.9,
+          "change": 0,
+          "percent": 0
+        },
+        "365d": {
+          "value": 0.95,
+          "change": -0.04999999999999993,
+          "percent": -5.263157894736835
+        }
+      },
+      "chart": [
+        {
+          "ts": 1750097486303,
+          "value": 1,
+          "batchId": "1081"
+        },
+        {
+          "ts": 1763218465164,
+          "value": 0.95,
+          "batchId": "1664"
+        },
+        {
+          "ts": 1774711687000,
+          "value": 0.9,
+          "batchId": "1938"
+        }
+      ],
+      "history": [
+        {
+          "id": "10864049",
+          "batchId": "1938",
+          "previousValue": 0.95,
+          "newValue": 0.9,
+          "change": -0.05,
+          "effectiveAt": "2026-03-28T15:28:07+00:00"
+        },
+        {
+          "id": "10832160",
+          "batchId": "1664",
+          "previousValue": 1,
+          "newValue": 0.95,
+          "change": -0.05,
+          "effectiveAt": "2025-11-15T14:54:25.164+00:00"
+        },
+        {
+          "id": "10805020",
+          "batchId": "1081",
+          "previousValue": null,
+          "newValue": 1,
+          "change": null,
+          "effectiveAt": "2025-06-16T18:11:26.303+00:00"
+        }
+      ]
+    }
+  ]
+}

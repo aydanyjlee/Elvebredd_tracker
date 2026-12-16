@@ -1,0 +1,64 @@
+{
+  "slug": "santas-sleigh",
+  "petId": 843,
+  "name": "Santa's Sleigh",
+  "image": "/images/pets/Santa's Sleigh.png",
+  "itemType": "vehicles",
+  "scrapedAt": "2026-12-16T01:20:42.569Z",
+  "variants": [
+    {
+      "id": "7542",
+      "variantCode": 0,
+      "mutation": "",
+      "label": "default no potion",
+      "currentValue": 0.95,
+      "comparisons": {
+        "7d": {
+          "value": 0.95,
+          "change": 0,
+          "percent": 0
+        },
+        "30d": {
+          "value": 0.95,
+          "change": 0,
+          "percent": 0
+        },
+        "365d": {
+          "value": 1,
+          "change": -0.050000000000000044,
+          "percent": -5.000000000000004
+        }
+      },
+      "chart": [
+        {
+          "ts": 1749159982158,
+          "value": 1,
+          "batchId": "1043"
+        },
+        {
+          "ts": 1786913518000,
+          "value": 0.95,
+          "batchId": "2266"
+        }
+      ],
+      "history": [
+        {
+          "id": "10932427",
+          "batchId": "2266",
+          "previousValue": 1,
+          "newValue": 0.95,
+          "change": -0.05,
+          "effectiveAt": "2026-08-16T20:51:58+00:00"
+        },
+        {
+          "id": "10803831",
+          "batchId": "1043",
+          "previousValue": null,
+          "newValue": 1,
+          "change": null,
+          "effectiveAt": "2025-06-05T21:46:22.158+00:00"
+        }
+      ]
+    }
+  ]
+}

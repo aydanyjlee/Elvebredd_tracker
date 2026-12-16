@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pet — Adopt Me Value Tracker</title>
+  <style>
+    :root { color-scheme: light dark; --fg: #1a1a1a; --mut: #666; --up: #188038; --dn: #d93025; --bg: #fafafa; --card: #fff; --line: #e5e5e5; --accent: #188038; --star: #f5a623; }
+    @media (prefers-color-scheme: dark) { :root { --fg: #eaeaea; --mut: #999; --bg: #111; --card: #1a1a1a; --line: #2a2a2a; --accent: #4ade80; } }
+    * { box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; margin: 0; padding: 24px; background: var(--bg); color: var(--fg); max-width: 1100px; margin-inline: auto; }
+    a { color: inherit; text-decoration: none; }
+    .back { color: var(--mut); font-size: 13px; }
+    .back:hover { color: var(--fg); }
+    header.pet { display: flex; align-items: center; gap: 18px; margin: 16px 0 24px; }
+    header.pet img { width: 72px; height: 72px; object-fit: contain; }
+    header.pet h1 { margin: 0; font-size: 28px; display: inline; }
+    .err { color: var(--dn); padding: 24px; background: var(--card); border-radius: 8px; }
+    .star { background: transparent; border: 0; cursor: pointer; padding: 0 0 0 10px; font-size: 24px; line-height: 1; color: var(--line); vertical-align: middle; }
+    .star:hover { color: var(--star); }
+    .star.on { color: var(--star); }
+
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin-bottom: 20px; }
+    .card { background: var(--card); padding: 14px 16px; border-radius: 10px; border: 1px solid var(--line); }
+    .card .lbl { font-size: 12px; color: var(--mut); text-transform: uppercase; letter-spacing: .5px; }
+    .card .val { font-size: 22px; font-weight: 600; font-variant-numeric: tabular-nums; margin-top: 4px; }
+    .up { color: var(--up); }
+    .dn { color: var(--dn); }
+
+    .chart-wrap { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px; margin-bottom: 20px; }
+    .chart-toolbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; flex-wrap: wrap; gap: 10px; }
+    .chart-toolbar h2 { margin: 0; font-size: 16px; }
+    .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--bg); }
+    .seg button { padding: 6px 12px; border: 0; background: transparent; color: var(--mut); cursor: pointer; font-size: 13px; font-family: inherit; }
+    .seg button.on { background: var(--card); color: var(--fg); font-weight: 600; }
+    .chart-canvas-wrap { position: relative; height: 340px; }
+
+    table { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+    th, td { padding: 10px 14px; text-align: left; border-bottom: 1px solid var(--line); font-size: 14px; }
+    th { font-weight: 600; color: var(--mut); font-size: 12px; text-transform: uppercase; letter-spacing: .5px; }
+    tr:last-child td { border-bottom: 0; }
+    td.num { text-align: right; font-variant-numeric: tabular-nums; }
+    tr.active td { background: color-mix(in srgb, var(--card) 85%, var(--accent)); }
+    tr.selectable { cursor: pointer; }
+    tr.selectable:hover td { background: color-mix(in srgb, var(--card) 88%, var(--fg)); }
+
+    section { margin-bottom: 20px; }
+    section h2 { font-size: 16px; margin: 0 0 10px; }
+  </style>
+</head>
+<body>
+  <a href="index.html" class="back">← All pets</a>
+  <div id="root"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.6/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns@3.0.0/dist/chartjs-adapter-date-fns.bundle.min.js"></script>
+  <script type="module">
+    const WATCH_KEY = "elve.watchlist.v1";
+    const loadWatch = () => new Set(JSON.parse(localStorage.getItem(WATCH_KEY) || "[]"));
+    const saveWatch = (s) => localStorage.setItem(WATCH_KEY, JSON.stringify([...s]));
+
+    const params = new URLSearchParams(location.search);
+    const slug = params.get("slug");
+    const root = document.getElementById("root");
+
+    if (!slug) {
+      root.innerHTML = `<div class="err">No pet slug in the URL. Try <a href="index.html">the pet list</a>.</div>`;
+      throw new Error("no slug");
+    }
+
+    let pet;
+    try {
+      const res = await fetch(`../data/pets/${slug}.json`);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      pet = await res.json();
+    } catch (err) {
+      root.innerHTML = `<div class="err">Couldn't load <code>data/pets/${slug}.json</code>: ${err.message}</div>`;
+      throw err;
+    }
+
+    document.title = `${pet.name} — Adopt Me Value Tracker`;
+
+    const defaultVariant = pet.variants.find((v) => v.variantCode === 0) || pet.variants[0];
+    let selectedVariant = defaultVariant;
+    let range = "ALL";      // ALL | 1Y | 30D | 7D
+    let mode = "value";     // value | percent
+
+    function pct(n) {
+      if (n == null) return "";
+      return `<span class="${n > 0 ? "up" : n < 0 ? "dn" : ""}">${n > 0 ? "+" : ""}${n.toFixed(1)}%</span>`;
+    }
+    function fmt(n) { return n == null ? "—" : Number(n).toLocaleString(undefined, { maximumFractionDigits: 2 }); }
+
+    // Derived stats from a variant's chart history (step-series of value changes).
+    function computeStats(variant) {
+      const chart = variant.chart || [];
+      if (chart.length === 0) return {};
+      let ath = chart[0], atl = chart[0];
+      for (const p of chart) {
+        if (p.value > ath.value) ath = p;
+        if (p.value < atl.value) atl = p;
+      }
+      const current = variant.currentValue ?? chart[chart.length - 1].value;
+      const drawdown = ath.value ? (current - ath.value) / ath.value * 100 : null;
+      const lastUpdate = chart[chart.length - 1].ts;
+      const daysSince = Math.floor((Date.now() - lastUpdate) / 864e5);
+      const cutoff30 = Date.now() - 30 * 864e5;
+      const updates30 = chart.filter((p) => p.ts >= cutoff30).length;
+      return { ath, atl, drawdown, lastUpdate, daysSince, updates30, totalUpdates: chart.length };
+    }
+
+    function layout() {
+      const c = selectedVariant.comparisons || {};
+      const s = computeStats(selectedVariant);
+      const starred = loadWatch().has(pet.slug);
+      root.innerHTML = `
+        <header class="pet">
+          <img src="https://elvebredd.com${pet.image}" alt="" />
+          <div>
+            <h1>${pet.name}</h1>
+            <button class="star ${starred ? "on" : ""}" id="star" title="${starred ? "Remove from watchlist" : "Add to watchlist"}">★</button>
+            <div style="color:var(--mut);font-size:13px;margin-top:4px">${selectedVariant.label}</div>
+          </div>
+        </header>
+
+        <div class="cards">
+          <div class="card"><div class="lbl">Shark Value</div><div class="val">${fmt(selectedVariant.currentValue)}</div></div>
+          <div class="card"><div class="lbl">Last 7 Days</div><div class="val">${pct(c["7d"]?.percent)}</div></div>
+          <div class="card"><div class="lbl">Last 30 Days</div><div class="val">${pct(c["30d"]?.percent)}</div></div>
+          <div class="card"><div class="lbl">Last Year</div><div class="val">${pct(c["365d"]?.percent)}</div></div>
+        </div>
+
+        ${s.ath ? `
+        <div class="cards">
+          <div class="card">
+            <div class="lbl">All-Time High</div>
+            <div class="val">${fmt(s.ath.value)}</div>
+            <div style="color:var(--mut);font-size:11px;margin-top:2px">${new Date(s.ath.ts).toLocaleDateString()}</div>
+          </div>
+          <div class="card">
+            <div class="lbl">All-Time Low</div>
+            <div class="val">${fmt(s.atl.value)}</div>
+            <div style="color:var(--mut);font-size:11px;margin-top:2px">${new Date(s.atl.ts).toLocaleDateString()}</div>
+          </div>
+          <div class="card">
+            <div class="lbl">From ATH</div>
+            <div class="val ${s.drawdown < 0 ? "dn" : ""}">${s.drawdown != null ? (s.drawdown >= 0 ? "" : "") + s.drawdown.toFixed(1) + "%" : "—"}</div>
+          </div>
+          <div class="card">
+            <div class="lbl">Updates (30d / total)</div>
+            <div class="val">${s.updates30} / ${s.totalUpdates}</div>
+            <div style="color:var(--mut);font-size:11px;margin-top:2px">last ${s.daysSince}d ago</div>
+          </div>
+        </div>
+        ` : ""}
+
+        <div class="chart-wrap">
+          <div class="chart-toolbar">
+            <h2>Value Updates</h2>
+            <div style="display:flex;gap:8px">
+              <div class="seg" id="range-seg">
+                ${["7D","30D","1Y","ALL"].map((r) => `<button data-range="${r}" class="${r===range?"on":""}">${r}</button>`).join("")}
+              </div>
+              <div class="seg" id="mode-seg">
+                <button data-mode="value" class="${mode==="value"?"on":""}">#</button>
+                <button data-mode="percent" class="${mode==="percent"?"on":""}">%</button>
+              </div>
+            </div>
+          </div>
+          <div class="chart-canvas-wrap"><canvas id="chart"></canvas></div>
+          ${selectedVariant.chart.length === 0 ? `<div style="color:var(--mut);font-size:13px;margin-top:10px">No chart history for this variant — switch to <em>default no potion</em> below for the full history.</div>` : ""}
+        </div>
+
+        <section>
+          <h2>Variants</h2>
+          <table>
+            <thead><tr><th>Variant</th><th class="num">Value</th><th class="num">Points</th></tr></thead>
+            <tbody>
+              ${pet.variants.map((v) => `
+                <tr class="selectable ${v.variantCode===selectedVariant.variantCode?"active":""}" data-vc="${v.variantCode}">
+                  <td>${v.label}</td>
+                  <td class="num">${fmt(v.currentValue)}</td>
+                  <td class="num" style="color:var(--mut)">${v.chart.length}</td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        </section>
+
+        <section>
+          <h2>Recent Updates</h2>
+          ${selectedVariant.history.length === 0
+            ? `<div style="color:var(--mut)">No recent updates recorded.</div>`
+            : `<table>
+                <thead><tr><th>When</th><th class="num">From</th><th class="num">To</th><th class="num">Change</th><th class="num">Batch</th></tr></thead>
+                <tbody>
+                  ${selectedVariant.history.map((h) => `
+                    <tr>
+                      <td>${new Date(h.effectiveAt).toLocaleString()}</td>
+                      <td class="num">${fmt(h.previousValue)}</td>
+                      <td class="num">${fmt(h.newValue)}</td>
+                      <td class="num ${h.change>0?"up":h.change<0?"dn":""}">${h.change>0?"+":""}${fmt(h.change)}</td>
+                      <td class="num" style="color:var(--mut)">#${h.batchId}</td>
+                    </tr>
+                  `).join("")}
+                </tbody>
+              </table>`}
+        </section>
+      `;
+
+      // Wire up controls
+      root.querySelector("#star").addEventListener("click", () => {
+        const w = loadWatch();
+        if (w.has(pet.slug)) w.delete(pet.slug); else w.add(pet.slug);
+        saveWatch(w); layout();
+      });
+      root.querySelector("#range-seg").addEventListener("click", (e) => {
+        const r = e.target.dataset?.range;
+        if (!r) return;
+        range = r; drawChart();
+        root.querySelectorAll("#range-seg button").forEach((b) => b.classList.toggle("on", b.dataset.range === range));
+      });
+      root.querySelector("#mode-seg").addEventListener("click", (e) => {
+        const m = e.target.dataset?.mode;
+        if (!m) return;
+        mode = m; drawChart();
+        root.querySelectorAll("#mode-seg button").forEach((b) => b.classList.toggle("on", b.dataset.mode === mode));
+      });
+      root.querySelectorAll("tr.selectable").forEach((tr) => {
+        tr.addEventListener("click", () => {
+          const vc = Number(tr.dataset.vc);
+          const picked = pet.variants.find((v) => v.variantCode === vc);
+          if (picked) { selectedVariant = picked; layout(); }
+        });
+      });
+
+      drawChart();
+    }
+
+    let chart;
+    function drawChart() {
+      const canvas = document.getElementById("chart");
+      if (!canvas) return;
+      if (chart) { chart.destroy(); chart = null; }
+
+      const now = Date.now();
+      const cutoffs = { "7D": now - 7*864e5, "30D": now - 30*864e5, "1Y": now - 365*864e5, "ALL": 0 };
+      const cutoff = cutoffs[range];
+
+      // Build step-series. Elvebredd records only *changes*, so the value held between updates;
+      // prepend one point at the cutoff (carrying the prior value forward) so the line starts there.
+      const raw = [...selectedVariant.chart].sort((a, b) => a.ts - b.ts);
+      if (raw.length === 0) { return; }
+
+      let priorValue = raw[0].value;
+      for (const p of raw) { if (p.ts <= cutoff) priorValue = p.value; }
+      const windowPoints = raw.filter((p) => p.ts >= cutoff);
+      const series = [];
+      if (cutoff > 0 && windowPoints.length > 0 && windowPoints[0].ts > cutoff) {
+        series.push({ x: cutoff, y: priorValue });
+      }
+      for (const p of windowPoints) series.push({ x: p.ts, y: p.value });
+      // Extend the final step to "now" so the latest value is visible as a plateau.
+      if (series.length > 0) series.push({ x: now, y: series[series.length - 1].y });
+
+      const baseline = series[0]?.y ?? 1;
+      const data = mode === "percent"
+        ? series.map((p) => ({ x: p.x, y: baseline ? (p.y - baseline) / baseline * 100 : 0 }))
+        : series;
+
+      const isDark = matchMedia("(prefers-color-scheme: dark)").matches;
+      const accent = isDark ? "#4ade80" : "#188038";
+
+      // ATH / ATL guide lines — only in value mode (percent mode's baseline is a different frame).
+      const stats = computeStats(selectedVariant);
+      const datasets = [{
+        data,
+        stepped: "before",
+        borderColor: accent,
+        backgroundColor: accent + "22",
+        fill: true,
+        pointRadius: 0,
+        pointHoverRadius: 4,
+        borderWidth: 2,
+        label: selectedVariant.label,
+      }];
+      if (mode === "value" && stats.ath) {
+        const xs = [data[0].x, data[data.length - 1].x];
+        datasets.push({
+          data: xs.map((x) => ({ x, y: stats.ath.value })),
+          borderColor: isDark ? "#999" : "#aaa",
+          borderDash: [4, 4],
+          borderWidth: 1,
+          pointRadius: 0,
+          fill: false,
+          label: `ATH ${fmt(stats.ath.value)}`,
+        });
+        datasets.push({
+          data: xs.map((x) => ({ x, y: stats.atl.value })),
+          borderColor: isDark ? "#555" : "#ccc",
+          borderDash: [4, 4],
+          borderWidth: 1,
+          pointRadius: 0,
+          fill: false,
+          label: `ATL ${fmt(stats.atl.value)}`,
+        });
+      }
+
+      chart = new Chart(canvas, {
+        type: "line",
+        data: { datasets },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          animation: false,
+          interaction: { mode: "index", intersect: false },
+          plugins: {
+            legend: { display: datasets.length > 1, position: "bottom", labels: { boxWidth: 12, boxHeight: 2, font: { size: 11 } } },
+            tooltip: {
+              callbacks: {
+                title: (items) => new Date(items[0].parsed.x).toLocaleDateString(undefined, { weekday: "short", day: "numeric", month: "short", year: "numeric" }),
+                label: (item) => {
+                  const ds = item.dataset.label || "";
+                  const v = mode === "percent" ? `${item.parsed.y >= 0 ? "+" : ""}${item.parsed.y.toFixed(1)}%` : fmt(item.parsed.y);
+                  return `${ds}: ${v}`;
+                },
+              },
+            },
+          },
+          scales: {
+            x: { type: "time", time: { minUnit: "day" }, grid: { display: false }, ticks: { color: isDark ? "#999" : "#666" } },
+            y: {
+              grid: { color: isDark ? "#2a2a2a" : "#eee" },
+              ticks: {
+                color: isDark ? "#999" : "#666",
+                callback: (v) => mode === "percent" ? `${v >= 0 ? "+" : ""}${v}%` : fmt(v),
+              },
+            },
+          },
+        },
+      });
+    }
+
+    layout();
+  </script>
+</body>
+</html>

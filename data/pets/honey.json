@@ -1,0 +1,64 @@
+{
+  "slug": "honey",
+  "petId": 2580,
+  "name": "Honey",
+  "image": "/images/pets/Honey.png",
+  "itemType": "food",
+  "scrapedAt": "2026-12-16T01:30:26.742Z",
+  "variants": [
+    {
+      "id": "9802",
+      "variantCode": 0,
+      "mutation": "",
+      "label": "default no potion",
+      "currentValue": 0.7,
+      "comparisons": {
+        "7d": {
+          "value": 0.7,
+          "change": 0,
+          "percent": 0
+        },
+        "30d": {
+          "value": 0.7,
+          "change": 0,
+          "percent": 0
+        },
+        "365d": {
+          "value": 0.75,
+          "change": -0.050000000000000044,
+          "percent": -6.666666666666672
+        }
+      },
+      "chart": [
+        {
+          "ts": 1750097486303,
+          "value": 0.75,
+          "batchId": "1081"
+        },
+        {
+          "ts": 1774711687000,
+          "value": 0.7,
+          "batchId": "1938"
+        }
+      ],
+      "history": [
+        {
+          "id": "10864053",
+          "batchId": "1938",
+          "previousValue": 0.75,
+          "newValue": 0.7,
+          "change": -0.05,
+          "effectiveAt": "2026-03-28T15:28:07+00:00"
+        },
+        {
+          "id": "10805028",
+          "batchId": "1081",
+          "previousValue": null,
+          "newValue": 0.75,
+          "change": null,
+          "effectiveAt": "2025-06-16T18:11:26.303+00:00"
+        }
+      ]
+    }
+  ]
+}

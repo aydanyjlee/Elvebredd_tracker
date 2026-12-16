@@ -1,0 +1,64 @@
+{
+  "slug": "robo-unicycle",
+  "petId": 918,
+  "name": "Robo Unicycle",
+  "image": "/images/pets/Robo Unicycle.png",
+  "itemType": "vehicles",
+  "scrapedAt": "2026-12-16T01:21:15.125Z",
+  "variants": [
+    {
+      "id": "7628",
+      "variantCode": 0,
+      "mutation": "",
+      "label": "default no potion",
+      "currentValue": 0.1,
+      "comparisons": {
+        "7d": {
+          "value": 0.1,
+          "change": 0,
+          "percent": 0
+        },
+        "30d": {
+          "value": 0.1,
+          "change": 0,
+          "percent": 0
+        },
+        "365d": {
+          "value": 0.15,
+          "change": -0.04999999999999999,
+          "percent": -33.33333333333333
+        }
+      },
+      "chart": [
+        {
+          "ts": 1750476589143,
+          "value": 0.15,
+          "batchId": "1108"
+        },
+        {
+          "ts": 1789424034000,
+          "value": 0.1,
+          "batchId": "2311"
+        }
+      ],
+      "history": [
+        {
+          "id": "10944068",
+          "batchId": "2311",
+          "previousValue": 0.15,
+          "newValue": 0.1,
+          "change": -0.05,
+          "effectiveAt": "2026-09-14T22:13:54+00:00"
+        },
+        {
+          "id": "10806289",
+          "batchId": "1108",
+          "previousValue": null,
+          "newValue": 0.15,
+          "change": null,
+          "effectiveAt": "2025-06-21T03:29:49.143+00:00"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "slug": "chef-hat",
+  "petId": 736,
+  "name": "Chef Hat",
+  "image": "/images/pets/Chef Hat.png",
+  "itemType": "pet wear",
+  "scrapedAt": "2026-12-16T01:24:09.439Z",
+  "variants": [
+    {
+      "id": "7358",
+      "variantCode": 0,
+      "mutation": "",
+      "label": "default no potion",
+      "currentValue": 0.15,
+      "comparisons": {
+        "7d": {
+          "value": 0.15,
+          "change": 0,
+          "percent": 0
+        },
+        "30d": {
+          "value": 0.15,
+          "change": 0,
+          "percent": 0
+        },
+        "365d": {
+          "value": 0.07,
+          "change": 0.07999999999999999,
+          "percent": 114.28571428571426
+        }
+      },
+      "chart": [
+        {
+          "ts": 1714579302405,
+          "value": 0.8,
+          "batchId": "251"
+        },
+        {
+          "ts": 1749065163906,
+          "value": 0.4,
+          "batchId": "1036"
+        },
+        {
+          "ts": 1752270560428,
+          "value": 0.07,
+          "batchId": "1192"
+        },
+        {
+          "ts": 1773266441000,
+          "value": 0.15,
+          "batchId": "1895"
+        }
+      ],
+      "history": [
+        {
+          "id": "10856466",
+          "batchId": "1895",
+          "previousValue": 0.07,
+          "newValue": 0.15,
+          "change": 0.08,
+          "effectiveAt": "2026-03-11T22:00:41+00:00"
+        },
+        {
+          "id": "10809994",
+          "batchId": "1192",
+          "previousValue": 0.4,
+          "newValue": 0.07,
+          "change": -0.33,
+          "effectiveAt": "2025-07-11T21:49:20.428+00:00"
+        },
+        {
+          "id": "10803422",
+          "batchId": "1036",
+          "previousValue": 0.8,
+          "newValue": 0.4,
+          "change": -0.4,
+          "effectiveAt": "2025-06-04T19:26:03.906+00:00"
+        }
+      ]
+    }
+  ]
+}

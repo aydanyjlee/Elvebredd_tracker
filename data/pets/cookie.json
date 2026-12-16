@@ -1,0 +1,64 @@
+{
+  "slug": "cookie",
+  "petId": 2659,
+  "name": "Cookie",
+  "image": "/images/pets/Cookie.png",
+  "itemType": "food",
+  "scrapedAt": "2026-12-16T01:30:34.407Z",
+  "variants": [
+    {
+      "id": "10355",
+      "variantCode": 0,
+      "mutation": "",
+      "label": "default no potion",
+      "currentValue": 1,
+      "comparisons": {
+        "7d": {
+          "value": 1,
+          "change": 0,
+          "percent": 0
+        },
+        "30d": {
+          "value": 1,
+          "change": 0,
+          "percent": 0
+        },
+        "365d": {
+          "value": 0.001,
+          "change": 0.999,
+          "percent": 99900
+        }
+      },
+      "chart": [
+        {
+          "ts": 1750097486303,
+          "value": 0.001,
+          "batchId": "1081"
+        },
+        {
+          "ts": 1773266441000,
+          "value": 1,
+          "batchId": "1895"
+        }
+      ],
+      "history": [
+        {
+          "id": "10856613",
+          "batchId": "1895",
+          "previousValue": 0.001,
+          "newValue": 1,
+          "change": 0.999,
+          "effectiveAt": "2026-03-11T22:00:41+00:00"
+        },
+        {
+          "id": "10805035",
+          "batchId": "1081",
+          "previousValue": null,
+          "newValue": 0.001,
+          "change": null,
+          "effectiveAt": "2025-06-16T18:11:26.303+00:00"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "slug": "dragon-balloon",
+  "petId": 1815,
+  "name": "Dragon Balloon",
+  "image": "/images/pets/Dragon Balloon.png",
+  "itemType": "toys",
+  "scrapedAt": "2026-12-16T01:28:09.778Z",
+  "variants": [
+    {
+      "id": "8661",
+      "variantCode": 0,
+      "mutation": "",
+      "label": "default no potion",
+      "currentValue": 0.45,
+      "comparisons": {
+        "7d": {
+          "value": 0.45,
+          "change": 0,
+          "percent": 0
+        },
+        "30d": {
+          "value": 0.45,
+          "change": 0,
+          "percent": 0
+        },
+        "365d": {
+          "value": 0.25,
+          "change": 0.2,
+          "percent": 80
+        }
+      },
+      "chart": [
+        {
+          "ts": 1750370156340,
+          "value": 0.25,
+          "batchId": "1104"
+        },
+        {
+          "ts": 1784322087000,
+          "value": 0.45,
+          "batchId": "2219"
+        },
+        {
+          "ts": 1784462942000,
+          "value": 0.5,
+          "batchId": "2221"
+        },
+        {
+          "ts": 1791585197024,
+          "value": 0.45,
+          "batchId": "2346"
+        }
+      ],
+      "history": [
+        {
+          "id": "10952689",
+          "batchId": "2346",
+          "previousValue": 0.5,
+          "newValue": 0.45,
+          "change": -0.05,
+          "effectiveAt": "2026-10-09T22:33:17.024+00:00"
+        },
+        {
+          "id": "10922424",
+          "batchId": "2221",
+          "previousValue": 0.45,
+          "newValue": 0.5,
+          "change": 0.05,
+          "effectiveAt": "2026-07-19T12:09:02+00:00"
+        },
+        {
+          "id": "10921803",
+          "batchId": "2219",
+          "previousValue": 0.25,
+          "newValue": 0.45,
+          "change": 0.2,
+          "effectiveAt": "2026-07-17T21:01:27+00:00"
+        }
+      ]
+    }
+  ]
+}

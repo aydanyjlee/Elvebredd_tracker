@@ -1,0 +1,77 @@
+{
+  "slug": "sunflower-rattle",
+  "petId": 2300,
+  "name": "Sunflower Rattle",
+  "image": "/images/pets/Sunflower Rattle.png",
+  "itemType": "toys",
+  "scrapedAt": "2026-12-16T01:29:19.249Z",
+  "variants": [
+    {
+      "id": "9141",
+      "variantCode": 0,
+      "mutation": "",
+      "label": "default no potion",
+      "currentValue": 0.025,
+      "comparisons": {
+        "7d": {
+          "value": 0.025,
+          "change": 0,
+          "percent": 0
+        },
+        "30d": {
+          "value": 0.025,
+          "change": 0,
+          "percent": 0
+        },
+        "365d": {
+          "value": 0.002,
+          "change": 0.023,
+          "percent": 1150
+        }
+      },
+      "chart": [
+        {
+          "ts": 1750562308122,
+          "value": 0.01,
+          "batchId": "1111"
+        },
+        {
+          "ts": 1753479770653,
+          "value": 0.002,
+          "batchId": "1244"
+        },
+        {
+          "ts": 1774618053000,
+          "value": 0.025,
+          "batchId": "1925"
+        }
+      ],
+      "history": [
+        {
+          "id": "10863671",
+          "batchId": "1925",
+          "previousValue": 0.002,
+          "newValue": 0.025,
+          "change": 0.023,
+          "effectiveAt": "2026-03-27T13:27:33+00:00"
+        },
+        {
+          "id": "10812231",
+          "batchId": "1244",
+          "previousValue": 0.01,
+          "newValue": 0.002,
+          "change": -0.008,
+          "effectiveAt": "2025-07-25T21:42:50.653+00:00"
+        },
+        {
+          "id": "10806849",
+          "batchId": "1111",
+          "previousValue": null,
+          "newValue": 0.01,
+          "change": null,
+          "effectiveAt": "2025-06-22T03:18:28.122+00:00"
+        }
+      ]
+    }
+  ]
+}

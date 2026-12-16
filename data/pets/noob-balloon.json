@@ -1,0 +1,77 @@
+{
+  "slug": "noob-balloon",
+  "petId": 1818,
+  "name": "Noob Balloon",
+  "image": "/images/pets/Noob Balloon.png",
+  "itemType": "toys",
+  "scrapedAt": "2026-12-16T01:27:24.143Z",
+  "variants": [
+    {
+      "id": "8664",
+      "variantCode": 0,
+      "mutation": "",
+      "label": "default no potion",
+      "currentValue": 0.55,
+      "comparisons": {
+        "7d": {
+          "value": 0.55,
+          "change": 0,
+          "percent": 0
+        },
+        "30d": {
+          "value": 0.55,
+          "change": 0,
+          "percent": 0
+        },
+        "365d": {
+          "value": 0.2,
+          "change": 0.35000000000000003,
+          "percent": 175
+        }
+      },
+      "chart": [
+        {
+          "ts": 1750370156340,
+          "value": 0.225,
+          "batchId": "1104"
+        },
+        {
+          "ts": 1753479770653,
+          "value": 0.2,
+          "batchId": "1244"
+        },
+        {
+          "ts": 1784322087000,
+          "value": 0.55,
+          "batchId": "2219"
+        }
+      ],
+      "history": [
+        {
+          "id": "10921804",
+          "batchId": "2219",
+          "previousValue": 0.2,
+          "newValue": 0.55,
+          "change": 0.35,
+          "effectiveAt": "2026-07-17T21:01:27+00:00"
+        },
+        {
+          "id": "10811884",
+          "batchId": "1244",
+          "previousValue": 0.225,
+          "newValue": 0.2,
+          "change": -0.025,
+          "effectiveAt": "2025-07-25T21:42:50.653+00:00"
+        },
+        {
+          "id": "10806150",
+          "batchId": "1104",
+          "previousValue": null,
+          "newValue": 0.225,
+          "change": null,
+          "effectiveAt": "2025-06-19T21:55:56.34+00:00"
+        }
+      ]
+    }
+  ]
+}

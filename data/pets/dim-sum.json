@@ -1,0 +1,82 @@
+{
+  "slug": "dim-sum",
+  "petId": 2563,
+  "name": "Dim Sum",
+  "image": "/images/pets/Dim Sum.png",
+  "itemType": "food",
+  "scrapedAt": "2026-12-16T01:30:32.753Z",
+  "variants": [
+    {
+      "id": "9785",
+      "variantCode": 0,
+      "mutation": "",
+      "label": "default no potion",
+      "currentValue": 6.5,
+      "comparisons": {
+        "7d": {
+          "value": 6.5,
+          "change": 0,
+          "percent": 0
+        },
+        "30d": {
+          "value": 6.5,
+          "change": 0,
+          "percent": 0
+        },
+        "365d": {
+          "value": 3,
+          "change": 3.5,
+          "percent": 116.66666666666667
+        }
+      },
+      "chart": [
+        {
+          "ts": 1750097486303,
+          "value": 3,
+          "batchId": "1081"
+        },
+        {
+          "ts": 1767134857644,
+          "value": 5.75,
+          "batchId": "1808"
+        },
+        {
+          "ts": 1779058890000,
+          "value": 6,
+          "batchId": "2082"
+        },
+        {
+          "ts": 1782765246000,
+          "value": 6.5,
+          "batchId": "2186"
+        }
+      ],
+      "history": [
+        {
+          "id": "10914202",
+          "batchId": "2186",
+          "previousValue": 6,
+          "newValue": 6.5,
+          "change": 0.5,
+          "effectiveAt": "2026-06-29T20:34:06+00:00"
+        },
+        {
+          "id": "10897474",
+          "batchId": "2082",
+          "previousValue": 5.75,
+          "newValue": 6,
+          "change": 0.25,
+          "effectiveAt": "2026-05-17T23:01:30+00:00"
+        },
+        {
+          "id": "10841063",
+          "batchId": "1808",
+          "previousValue": 3,
+          "newValue": 5.75,
+          "change": 2.75,
+          "effectiveAt": "2025-12-30T22:47:37.644+00:00"
+        }
+      ]
+    }
+  ]
+}

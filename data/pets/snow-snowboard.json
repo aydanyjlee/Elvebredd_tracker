@@ -1,0 +1,64 @@
+{
+  "slug": "snow-snowboard",
+  "petId": 769,
+  "name": "Snow Snowboard",
+  "image": "/images/pets/Snow Snowboard.png",
+  "itemType": "vehicles",
+  "scrapedAt": "2026-12-16T01:21:37.763Z",
+  "variants": [
+    {
+      "id": "7391",
+      "variantCode": 0,
+      "mutation": "",
+      "label": "default no potion",
+      "currentValue": 17,
+      "comparisons": {
+        "7d": {
+          "value": 17,
+          "change": 0,
+          "percent": 0
+        },
+        "30d": {
+          "value": 17,
+          "change": 0,
+          "percent": 0
+        },
+        "365d": {
+          "value": 11,
+          "change": 6,
+          "percent": 54.54545454545454
+        }
+      },
+      "chart": [
+        {
+          "ts": 1748987697095,
+          "value": 11,
+          "batchId": "1029"
+        },
+        {
+          "ts": 1766104116853,
+          "value": 17,
+          "batchId": "1760"
+        }
+      ],
+      "history": [
+        {
+          "id": "10837845",
+          "batchId": "1760",
+          "previousValue": 11,
+          "newValue": 17,
+          "change": 6,
+          "effectiveAt": "2025-12-19T00:28:36.853+00:00"
+        },
+        {
+          "id": "10802636",
+          "batchId": "1029",
+          "previousValue": null,
+          "newValue": 11,
+          "change": null,
+          "effectiveAt": "2025-06-03T21:54:57.095+00:00"
+        }
+      ]
+    }
+  ]
+}

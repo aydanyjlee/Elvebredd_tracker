@@ -1,0 +1,77 @@
+{
+  "slug": "daisymobile",
+  "petId": 892,
+  "name": "Daisymobile",
+  "image": "/images/pets/Daisymobile.png",
+  "itemType": "vehicles",
+  "scrapedAt": "2026-12-16T01:21:00.300Z",
+  "variants": [
+    {
+      "id": "7602",
+      "variantCode": 0,
+      "mutation": "",
+      "label": "default no potion",
+      "currentValue": 0.85,
+      "comparisons": {
+        "7d": {
+          "value": 0.85,
+          "change": 0,
+          "percent": 0
+        },
+        "30d": {
+          "value": 0.85,
+          "change": 0,
+          "percent": 0
+        },
+        "365d": {
+          "value": 0.7,
+          "change": 0.15000000000000002,
+          "percent": 21.428571428571434
+        }
+      },
+      "chart": [
+        {
+          "ts": 1750476589143,
+          "value": 0.75,
+          "batchId": "1108"
+        },
+        {
+          "ts": 1752006429425,
+          "value": 0.7,
+          "batchId": "1176"
+        },
+        {
+          "ts": 1779058890000,
+          "value": 0.85,
+          "batchId": "2082"
+        }
+      ],
+      "history": [
+        {
+          "id": "10897383",
+          "batchId": "2082",
+          "previousValue": 0.7,
+          "newValue": 0.85,
+          "change": 0.15,
+          "effectiveAt": "2026-05-17T23:01:30+00:00"
+        },
+        {
+          "id": "10809303",
+          "batchId": "1176",
+          "previousValue": 0.75,
+          "newValue": 0.7,
+          "change": -0.05,
+          "effectiveAt": "2025-07-08T20:27:09.425+00:00"
+        },
+        {
+          "id": "10806264",
+          "batchId": "1108",
+          "previousValue": null,
+          "newValue": 0.75,
+          "change": null,
+          "effectiveAt": "2025-06-21T03:29:49.143+00:00"
+        }
+      ]
+    }
+  ]
+}

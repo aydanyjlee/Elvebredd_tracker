@@ -1,0 +1,77 @@
+{
+  "slug": "pumpkin-carriage",
+  "petId": 764,
+  "name": "Pumpkin Carriage",
+  "image": "/images/pets/Pumpkin Carriage.png",
+  "itemType": "vehicles",
+  "scrapedAt": "2026-12-16T01:20:35.526Z",
+  "variants": [
+    {
+      "id": "7386",
+      "variantCode": 0,
+      "mutation": "",
+      "label": "default no potion",
+      "currentValue": 3,
+      "comparisons": {
+        "7d": {
+          "value": 3.25,
+          "change": -0.25,
+          "percent": -7.6923076923076925
+        },
+        "30d": {
+          "value": 3.25,
+          "change": -0.25,
+          "percent": -7.6923076923076925
+        },
+        "365d": {
+          "value": 3,
+          "change": 0,
+          "percent": 0
+        }
+      },
+      "chart": [
+        {
+          "ts": 1748987697095,
+          "value": 3,
+          "batchId": "1029"
+        },
+        {
+          "ts": 1785274398000,
+          "value": 3.25,
+          "batchId": "2235"
+        },
+        {
+          "ts": 1797107629541,
+          "value": 3,
+          "batchId": "2431"
+        }
+      ],
+      "history": [
+        {
+          "id": "10982391",
+          "batchId": "2431",
+          "previousValue": 3.25,
+          "newValue": 3,
+          "change": -0.25,
+          "effectiveAt": "2026-12-12T20:33:49.541+00:00"
+        },
+        {
+          "id": "10925991",
+          "batchId": "2235",
+          "previousValue": 3,
+          "newValue": 3.25,
+          "change": 0.25,
+          "effectiveAt": "2026-07-28T21:33:18+00:00"
+        },
+        {
+          "id": "10802631",
+          "batchId": "1029",
+          "previousValue": null,
+          "newValue": 3,
+          "change": null,
+          "effectiveAt": "2025-06-03T21:54:57.095+00:00"
+        }
+      ]
+    }
+  ]
+}

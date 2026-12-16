@@ -1,0 +1,77 @@
+{
+  "slug": "creepy-balloon",
+  "petId": 1789,
+  "name": "Creepy Balloon",
+  "image": "/images/pets/Creepy Balloon.png",
+  "itemType": "toys",
+  "scrapedAt": "2026-12-16T01:29:10.021Z",
+  "variants": [
+    {
+      "id": "8636",
+      "variantCode": 0,
+      "mutation": "",
+      "label": "default no potion",
+      "currentValue": 0.6,
+      "comparisons": {
+        "7d": {
+          "value": 0.6,
+          "change": 0,
+          "percent": 0
+        },
+        "30d": {
+          "value": 0.6,
+          "change": 0,
+          "percent": 0
+        },
+        "365d": {
+          "value": 0.45,
+          "change": 0.14999999999999997,
+          "percent": 33.33333333333333
+        }
+      },
+      "chart": [
+        {
+          "ts": 1750370156340,
+          "value": 0.65,
+          "batchId": "1104"
+        },
+        {
+          "ts": 1750473581092,
+          "value": 0.45,
+          "batchId": "1107"
+        },
+        {
+          "ts": 1784322087000,
+          "value": 0.6,
+          "batchId": "2219"
+        }
+      ],
+      "history": [
+        {
+          "id": "10921788",
+          "batchId": "2219",
+          "previousValue": 0.45,
+          "newValue": 0.6,
+          "change": 0.15,
+          "effectiveAt": "2026-07-17T21:01:27+00:00"
+        },
+        {
+          "id": "10806236",
+          "batchId": "1107",
+          "previousValue": 0.65,
+          "newValue": 0.45,
+          "change": -0.2,
+          "effectiveAt": "2025-06-21T02:39:41.092+00:00"
+        },
+        {
+          "id": "10806125",
+          "batchId": "1104",
+          "previousValue": null,
+          "newValue": 0.65,
+          "change": null,
+          "effectiveAt": "2025-06-19T21:55:56.34+00:00"
+        }
+      ]
+    }
+  ]
+}

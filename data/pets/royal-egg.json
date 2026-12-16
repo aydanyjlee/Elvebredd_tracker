@@ -1,0 +1,82 @@
+{
+  "slug": "royal-egg",
+  "petId": 650,
+  "name": "Royal Egg",
+  "image": "/images/pets/Royal Egg.png",
+  "itemType": "eggs",
+  "scrapedAt": "2026-12-16T01:20:28.224Z",
+  "variants": [
+    {
+      "id": "6899",
+      "variantCode": 0,
+      "mutation": "",
+      "label": "default no potion",
+      "currentValue": 0.07,
+      "comparisons": {
+        "7d": {
+          "value": 0.07,
+          "change": 0,
+          "percent": 0
+        },
+        "30d": {
+          "value": 0.07,
+          "change": 0,
+          "percent": 0
+        },
+        "365d": {
+          "value": 0.15,
+          "change": -0.07999999999999999,
+          "percent": -53.333333333333336
+        }
+      },
+      "chart": [
+        {
+          "ts": 1696070503017,
+          "value": 0.2,
+          "batchId": "4"
+        },
+        {
+          "ts": 1725741292901,
+          "value": 0.15,
+          "batchId": "423"
+        },
+        {
+          "ts": 1766146401348,
+          "value": 0.08,
+          "batchId": "1761"
+        },
+        {
+          "ts": 1778785726000,
+          "value": 0.07,
+          "batchId": "2077"
+        }
+      ],
+      "history": [
+        {
+          "id": "10896499",
+          "batchId": "2077",
+          "previousValue": 0.08,
+          "newValue": 0.07,
+          "change": -0.01,
+          "effectiveAt": "2026-05-14T19:08:46+00:00"
+        },
+        {
+          "id": "10837890",
+          "batchId": "1761",
+          "previousValue": 0.15,
+          "newValue": 0.08,
+          "change": -0.07,
+          "effectiveAt": "2025-12-19T12:13:21.348+00:00"
+        },
+        {
+          "id": "10776852",
+          "batchId": "423",
+          "previousValue": 0.2,
+          "newValue": 0.15,
+          "change": -0.05,
+          "effectiveAt": "2024-09-07T20:34:52.901+00:00"
+        }
+      ]
+    }
+  ]
+}

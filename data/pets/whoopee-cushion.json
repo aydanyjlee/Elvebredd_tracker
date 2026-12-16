@@ -1,0 +1,77 @@
+{
+  "slug": "whoopee-cushion",
+  "petId": 1775,
+  "name": "Whoopee Cushion",
+  "image": "/images/pets/Whoopee Cushion.png",
+  "itemType": "toys",
+  "scrapedAt": "2026-12-16T01:26:44.176Z",
+  "variants": [
+    {
+      "id": "8622",
+      "variantCode": 0,
+      "mutation": "",
+      "label": "default no potion",
+      "currentValue": 0.9,
+      "comparisons": {
+        "7d": {
+          "value": 0.9,
+          "change": 0,
+          "percent": 0
+        },
+        "30d": {
+          "value": 0.9,
+          "change": 0,
+          "percent": 0
+        },
+        "365d": {
+          "value": 0.5,
+          "change": 0.4,
+          "percent": 80
+        }
+      },
+      "chart": [
+        {
+          "ts": 1750097303195,
+          "value": 0.75,
+          "batchId": "1079"
+        },
+        {
+          "ts": 1750370156340,
+          "value": 0.5,
+          "batchId": "1104"
+        },
+        {
+          "ts": 1784322087000,
+          "value": 0.9,
+          "batchId": "2219"
+        }
+      ],
+      "history": [
+        {
+          "id": "10921783",
+          "batchId": "2219",
+          "previousValue": 0.5,
+          "newValue": 0.9,
+          "change": 0.4,
+          "effectiveAt": "2026-07-17T21:01:27+00:00"
+        },
+        {
+          "id": "10806111",
+          "batchId": "1104",
+          "previousValue": 0.75,
+          "newValue": 0.5,
+          "change": -0.25,
+          "effectiveAt": "2025-06-19T21:55:56.34+00:00"
+        },
+        {
+          "id": "10804904",
+          "batchId": "1079",
+          "previousValue": null,
+          "newValue": 0.75,
+          "change": null,
+          "effectiveAt": "2025-06-16T18:08:23.195+00:00"
+        }
+      ]
+    }
+  ]
+}

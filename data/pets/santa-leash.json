@@ -1,0 +1,77 @@
+{
+  "slug": "santa-leash",
+  "petId": 1890,
+  "name": "Santa Leash",
+  "image": "/images/pets/Santa Leash.png",
+  "itemType": "toys",
+  "scrapedAt": "2026-12-16T01:29:16.342Z",
+  "variants": [
+    {
+      "id": "8735",
+      "variantCode": 0,
+      "mutation": "",
+      "label": "default no potion",
+      "currentValue": 0.07,
+      "comparisons": {
+        "7d": {
+          "value": 0.07,
+          "change": 0,
+          "percent": 0
+        },
+        "30d": {
+          "value": 0.07,
+          "change": 0,
+          "percent": 0
+        },
+        "365d": {
+          "value": 0.04,
+          "change": 0.030000000000000006,
+          "percent": 75.00000000000001
+        }
+      },
+      "chart": [
+        {
+          "ts": 1750473581092,
+          "value": 0.03,
+          "batchId": "1107"
+        },
+        {
+          "ts": 1753479770653,
+          "value": 0.04,
+          "batchId": "1244"
+        },
+        {
+          "ts": 1774618053000,
+          "value": 0.07,
+          "batchId": "1925"
+        }
+      ],
+      "history": [
+        {
+          "id": "10863519",
+          "batchId": "1925",
+          "previousValue": 0.04,
+          "newValue": 0.07,
+          "change": 0.03,
+          "effectiveAt": "2026-03-27T13:27:33+00:00"
+        },
+        {
+          "id": "10811917",
+          "batchId": "1244",
+          "previousValue": 0.03,
+          "newValue": 0.04,
+          "change": 0.01,
+          "effectiveAt": "2025-07-25T21:42:50.653+00:00"
+        },
+        {
+          "id": "10806250",
+          "batchId": "1107",
+          "previousValue": null,
+          "newValue": 0.03,
+          "change": null,
+          "effectiveAt": "2025-06-21T02:39:41.092+00:00"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "slug": "subzero-popsicle-bait",
+  "petId": 3128,
+  "name": "Subzero Popsicle Bait",
+  "image": "/images/pets/Subzero Popsicle Bait.png",
+  "itemType": "food",
+  "scrapedAt": "2026-12-16T01:30:29.803Z",
+  "variants": [
+    {
+      "id": "10912",
+      "variantCode": 0,
+      "mutation": "",
+      "label": "default no potion",
+      "currentValue": 0.08,
+      "comparisons": {
+        "7d": {
+          "value": 0.08,
+          "change": 0,
+          "percent": 0
+        },
+        "30d": {
+          "value": 0.08,
+          "change": 0,
+          "percent": 0
+        },
+        "365d": {
+          "value": 0.05,
+          "change": 0.03,
+          "percent": 60
+        }
+      },
+      "chart": [
+        {
+          "ts": 1750097486303,
+          "value": 0.05,
+          "batchId": "1081"
+        },
+        {
+          "ts": 1774711687000,
+          "value": 0.08,
+          "batchId": "1938"
+        }
+      ],
+      "history": [
+        {
+          "id": "10864176",
+          "batchId": "1938",
+          "previousValue": 0.05,
+          "newValue": 0.08,
+          "change": 0.03,
+          "effectiveAt": "2026-03-28T15:28:07+00:00"
+        },
+        {
+          "id": "10805049",
+          "batchId": "1081",
+          "previousValue": null,
+          "newValue": 0.05,
+          "change": null,
+          "effectiveAt": "2025-06-16T18:11:26.303+00:00"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "slug": "sandwich-hat",
+  "petId": 722,
+  "name": "Sandwich Hat",
+  "image": "/images/pets/Sandwich Hat.png",
+  "itemType": "pet wear",
+  "scrapedAt": "2026-12-16T01:21:56.416Z",
+  "variants": [
+    {
+      "id": "7344",
+      "variantCode": 0,
+      "mutation": "",
+      "label": "default no potion",
+      "currentValue": 2.25,
+      "comparisons": {
+        "7d": {
+          "value": 2.25,
+          "change": 0,
+          "percent": 0
+        },
+        "30d": {
+          "value": 2.25,
+          "change": 0,
+          "percent": 0
+        },
+        "365d": {
+          "value": 1.75,
+          "change": 0.5,
+          "percent": 28.57142857142857
+        }
+      },
+      "chart": [
+        {
+          "ts": 1748722575694,
+          "value": 1.5,
+          "batchId": "1017"
+        },
+        {
+          "ts": 1754820274901,
+          "value": 1.75,
+          "batchId": "1315"
+        },
+        {
+          "ts": 1773266441000,
+          "value": 2.25,
+          "batchId": "1895"
+        }
+      ],
+      "history": [
+        {
+          "id": "10856460",
+          "batchId": "1895",
+          "previousValue": 1.75,
+          "newValue": 2.25,
+          "change": 0.5,
+          "effectiveAt": "2026-03-11T22:00:41+00:00"
+        },
+        {
+          "id": "10815157",
+          "batchId": "1315",
+          "previousValue": 1.5,
+          "newValue": 1.75,
+          "change": 0.25,
+          "effectiveAt": "2025-08-10T10:04:34.901+00:00"
+        },
+        {
+          "id": "10802059",
+          "batchId": "1017",
+          "previousValue": null,
+          "newValue": 1.5,
+          "change": null,
+          "effectiveAt": "2025-05-31T20:16:15.694+00:00"
+        }
+      ]
+    }
+  ]
+}

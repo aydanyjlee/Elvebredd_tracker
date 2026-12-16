@@ -1,0 +1,77 @@
+{
+  "slug": "golden-dandelion",
+  "petId": 3347,
+  "name": "Golden Dandelion",
+  "image": "/images/pets/Golden Dandelion.png",
+  "itemType": "food",
+  "scrapedAt": "2026-12-16T01:30:23.188Z",
+  "variants": [
+    {
+      "id": "11285",
+      "variantCode": 0,
+      "mutation": "",
+      "label": "default no potion",
+      "currentValue": 1.5,
+      "comparisons": {
+        "7d": {
+          "value": 1.5,
+          "change": 0,
+          "percent": 0
+        },
+        "30d": {
+          "value": 1.5,
+          "change": 0,
+          "percent": 0
+        },
+        "365d": {
+          "value": null,
+          "change": null,
+          "percent": null
+        }
+      },
+      "chart": [
+        {
+          "ts": 1777649242000,
+          "value": 1.25,
+          "batchId": "2044"
+        },
+        {
+          "ts": 1778785726000,
+          "value": 1,
+          "batchId": "2077"
+        },
+        {
+          "ts": 1789756667000,
+          "value": 1.5,
+          "batchId": "2317"
+        }
+      ],
+      "history": [
+        {
+          "id": "10946014",
+          "batchId": "2317",
+          "previousValue": 1,
+          "newValue": 1.5,
+          "change": 0.5,
+          "effectiveAt": "2026-09-18T18:37:47+00:00"
+        },
+        {
+          "id": "10896561",
+          "batchId": "2077",
+          "previousValue": 1.25,
+          "newValue": 1,
+          "change": -0.25,
+          "effectiveAt": "2026-05-14T19:08:46+00:00"
+        },
+        {
+          "id": "10879669",
+          "batchId": "2044",
+          "previousValue": null,
+          "newValue": 1.25,
+          "change": null,
+          "effectiveAt": "2026-05-01T15:27:22+00:00"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "slug": "cotton-candy-hat",
+  "petId": 746,
+  "name": "Cotton Candy Hat",
+  "image": "/images/pets/Cotton Candy Hat.png",
+  "itemType": "pet wear",
+  "scrapedAt": "2026-12-16T01:22:13.169Z",
+  "variants": [
+    {
+      "id": "7368",
+      "variantCode": 0,
+      "mutation": "",
+      "label": "default no potion",
+      "currentValue": 0.6,
+      "comparisons": {
+        "7d": {
+          "value": 0.6,
+          "change": 0,
+          "percent": 0
+        },
+        "30d": {
+          "value": 0.6,
+          "change": 0,
+          "percent": 0
+        },
+        "365d": {
+          "value": 0.3,
+          "change": 0.3,
+          "percent": 100
+        }
+      },
+      "chart": [
+        {
+          "ts": 1749065163906,
+          "value": 0.3,
+          "batchId": "1036"
+        },
+        {
+          "ts": 1769551553000,
+          "value": 0.5,
+          "batchId": "1861"
+        },
+        {
+          "ts": 1773266441000,
+          "value": 0.6,
+          "batchId": "1895"
+        }
+      ],
+      "history": [
+        {
+          "id": "10856467",
+          "batchId": "1895",
+          "previousValue": 0.5,
+          "newValue": 0.6,
+          "change": 0.1,
+          "effectiveAt": "2026-03-11T22:00:41+00:00"
+        },
+        {
+          "id": "10848929",
+          "batchId": "1861",
+          "previousValue": 0.3,
+          "newValue": 0.5,
+          "change": 0.2,
+          "effectiveAt": "2026-01-27T22:05:53+00:00"
+        },
+        {
+          "id": "10803432",
+          "batchId": "1036",
+          "previousValue": null,
+          "newValue": 0.3,
+          "change": null,
+          "effectiveAt": "2025-06-04T19:26:03.906+00:00"
+        }
+      ]
+    }
+  ]
+}

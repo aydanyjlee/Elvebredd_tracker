@@ -1,0 +1,77 @@
+{
+  "slug": "omnisex-flag",
+  "petId": 3393,
+  "name": "Omnisex Flag",
+  "image": "/images/pets/Omnisex Flag.png",
+  "itemType": "toys",
+  "scrapedAt": "2026-12-16T01:28:27.120Z",
+  "variants": [
+    {
+      "id": "11441",
+      "variantCode": 0,
+      "mutation": "",
+      "label": "default no potion",
+      "currentValue": 0.005,
+      "comparisons": {
+        "7d": {
+          "value": 0.005,
+          "change": 0,
+          "percent": 0
+        },
+        "30d": {
+          "value": 0.005,
+          "change": 0,
+          "percent": 0
+        },
+        "365d": {
+          "value": 0.0015,
+          "change": 0.0035,
+          "percent": 233.33333333333334
+        }
+      },
+      "chart": [
+        {
+          "ts": 1750108712042,
+          "value": 0.01,
+          "batchId": "1084"
+        },
+        {
+          "ts": 1754257417856,
+          "value": 0.0015,
+          "batchId": "1291"
+        },
+        {
+          "ts": 1780590099000,
+          "value": 0.005,
+          "batchId": "2109"
+        }
+      ],
+      "history": [
+        {
+          "id": "10903272",
+          "batchId": "2109",
+          "previousValue": 0.0015,
+          "newValue": 0.005,
+          "change": 0.0035,
+          "effectiveAt": "2026-06-04T16:21:39+00:00"
+        },
+        {
+          "id": "10814495",
+          "batchId": "1291",
+          "previousValue": 0.01,
+          "newValue": 0.0015,
+          "change": -0.0085,
+          "effectiveAt": "2025-08-03T21:43:37.856+00:00"
+        },
+        {
+          "id": "10805417",
+          "batchId": "1084",
+          "previousValue": null,
+          "newValue": 0.01,
+          "change": null,
+          "effectiveAt": "2025-06-16T21:18:32.042+00:00"
+        }
+      ]
+    }
+  ]
+}

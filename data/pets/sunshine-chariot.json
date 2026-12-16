@@ -1,0 +1,64 @@
+{
+  "slug": "sunshine-chariot",
+  "petId": 924,
+  "name": "Sunshine Chariot",
+  "image": "/images/pets/Sunshine Chariot.png",
+  "itemType": "vehicles",
+  "scrapedAt": "2026-12-16T01:21:13.098Z",
+  "variants": [
+    {
+      "id": "7634",
+      "variantCode": 0,
+      "mutation": "",
+      "label": "default no potion",
+      "currentValue": 0.15,
+      "comparisons": {
+        "7d": {
+          "value": 0.15,
+          "change": 0,
+          "percent": 0
+        },
+        "30d": {
+          "value": 0.15,
+          "change": 0,
+          "percent": 0
+        },
+        "365d": {
+          "value": 0.12,
+          "change": 0.03,
+          "percent": 25
+        }
+      },
+      "chart": [
+        {
+          "ts": 1750476589143,
+          "value": 0.12,
+          "batchId": "1108"
+        },
+        {
+          "ts": 1789424034000,
+          "value": 0.15,
+          "batchId": "2311"
+        }
+      ],
+      "history": [
+        {
+          "id": "10944069",
+          "batchId": "2311",
+          "previousValue": 0.12,
+          "newValue": 0.15,
+          "change": 0.03,
+          "effectiveAt": "2026-09-14T22:13:54+00:00"
+        },
+        {
+          "id": "10806295",
+          "batchId": "1108",
+          "previousValue": null,
+          "newValue": 0.12,
+          "change": null,
+          "effectiveAt": "2025-06-21T03:29:49.143+00:00"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "slug": "endangered-egg",
+  "petId": 2658,
+  "name": "Endangered Egg",
+  "image": "/images/pets/Endangered Egg.png",
+  "itemType": "eggs",
+  "scrapedAt": "2026-12-16T01:20:30.149Z",
+  "variants": [
+    {
+      "id": "10354",
+      "variantCode": 0,
+      "mutation": "",
+      "label": "default no potion",
+      "currentValue": 0.05,
+      "comparisons": {
+        "7d": {
+          "value": 0.05,
+          "change": 0,
+          "percent": 0
+        },
+        "30d": {
+          "value": 0.05,
+          "change": 0,
+          "percent": 0
+        },
+        "365d": {
+          "value": null,
+          "change": null,
+          "percent": null
+        }
+      },
+      "chart": [
+        {
+          "ts": 1773156502000,
+          "value": 0.08,
+          "batchId": "1894"
+        },
+        {
+          "ts": 1773868769000,
+          "value": 0.07,
+          "batchId": "1910"
+        },
+        {
+          "ts": 1776006124000,
+          "value": 0.06,
+          "batchId": "1966"
+        },
+        {
+          "ts": 1789576818000,
+          "value": 0.05,
+          "batchId": "2314"
+        }
+      ],
+      "history": [
+        {
+          "id": "10944549",
+          "batchId": "2314",
+          "previousValue": 0.06,
+          "newValue": 0.05,
+          "change": -0.01,
+          "effectiveAt": "2026-09-16T16:40:18+00:00"
+        },
+        {
+          "id": "10870904",
+          "batchId": "1966",
+          "previousValue": 0.07,
+          "newValue": 0.06,
+          "change": -0.01,
+          "effectiveAt": "2026-04-12T15:02:04+00:00"
+        },
+        {
+          "id": "10860368",
+          "batchId": "1910",
+          "previousValue": 0.08,
+          "newValue": 0.07,
+          "change": -0.01,
+          "effectiveAt": "2026-03-18T21:19:29+00:00"
+        }
+      ]
+    }
+  ]
+}

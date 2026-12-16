@@ -1,0 +1,77 @@
+{
+  "slug": "eaten-donut",
+  "petId": 2626,
+  "name": "Eaten Donut",
+  "image": "/images/pets/Eaten Donut.png",
+  "itemType": "pet wear",
+  "scrapedAt": "2026-12-16T01:23:08.732Z",
+  "variants": [
+    {
+      "id": "10134",
+      "variantCode": 0,
+      "mutation": "",
+      "label": "default no potion",
+      "currentValue": 0.25,
+      "comparisons": {
+        "7d": {
+          "value": 0.25,
+          "change": 0,
+          "percent": 0
+        },
+        "30d": {
+          "value": 0.25,
+          "change": 0,
+          "percent": 0
+        },
+        "365d": {
+          "value": null,
+          "change": null,
+          "percent": null
+        }
+      },
+      "chart": [
+        {
+          "ts": 1769551553000,
+          "value": 0.5,
+          "batchId": "1861"
+        },
+        {
+          "ts": 1774376524000,
+          "value": 0.3,
+          "batchId": "1920"
+        },
+        {
+          "ts": 1776009866000,
+          "value": 0.25,
+          "batchId": "1967"
+        }
+      ],
+      "history": [
+        {
+          "id": "10870965",
+          "batchId": "1967",
+          "previousValue": 0.3,
+          "newValue": 0.25,
+          "change": -0.05,
+          "effectiveAt": "2026-04-12T16:04:26+00:00"
+        },
+        {
+          "id": "10862952",
+          "batchId": "1920",
+          "previousValue": 0.5,
+          "newValue": 0.3,
+          "change": -0.2,
+          "effectiveAt": "2026-03-24T18:22:04+00:00"
+        },
+        {
+          "id": "10849027",
+          "batchId": "1861",
+          "previousValue": null,
+          "newValue": 0.5,
+          "change": null,
+          "effectiveAt": "2026-01-27T22:05:53+00:00"
+        }
+      ]
+    }
+  ]
+}

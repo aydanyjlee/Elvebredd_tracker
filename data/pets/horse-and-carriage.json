@@ -1,0 +1,87 @@
+{
+  "slug": "horse-and-carriage",
+  "petId": 632,
+  "name": "Horse and Carriage",
+  "image": "/images/pets/Horse and Carriage.png",
+  "itemType": "vehicles",
+  "scrapedAt": "2026-12-16T01:20:33.718Z",
+  "variants": [
+    {
+      "id": "6881",
+      "variantCode": 0,
+      "mutation": "",
+      "label": "default no potion",
+      "currentValue": 5,
+      "comparisons": {
+        "7d": {
+          "value": 4.75,
+          "change": 0.25,
+          "percent": 5.263157894736842
+        },
+        "30d": {
+          "value": 4.75,
+          "change": 0.25,
+          "percent": 5.263157894736842
+        },
+        "365d": {
+          "value": 3,
+          "change": 2,
+          "percent": 66.66666666666666
+        }
+      },
+      "chart": [
+        {
+          "ts": 1733234411419,
+          "value": 3,
+          "batchId": "601"
+        },
+        {
+          "ts": 1766954189378,
+          "value": 3.75,
+          "batchId": "1799"
+        },
+        {
+          "ts": 1779058890000,
+          "value": 4.25,
+          "batchId": "2082"
+        },
+        {
+          "ts": 1784237616000,
+          "value": 4.75,
+          "batchId": "2218"
+        },
+        {
+          "ts": 1797107629541,
+          "value": 5,
+          "batchId": "2431"
+        }
+      ],
+      "history": [
+        {
+          "id": "10982375",
+          "batchId": "2431",
+          "previousValue": 4.75,
+          "newValue": 5,
+          "change": 0.25,
+          "effectiveAt": "2026-12-12T20:33:49.541+00:00"
+        },
+        {
+          "id": "10921302",
+          "batchId": "2218",
+          "previousValue": 4.25,
+          "newValue": 4.75,
+          "change": 0.5,
+          "effectiveAt": "2026-07-16T21:33:36+00:00"
+        },
+        {
+          "id": "10897326",
+          "batchId": "2082",
+          "previousValue": 3.75,
+          "newValue": 4.25,
+          "change": 0.5,
+          "effectiveAt": "2026-05-17T23:01:30+00:00"
+        }
+      ]
+    }
+  ]
+}

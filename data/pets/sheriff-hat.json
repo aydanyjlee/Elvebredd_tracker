@@ -1,0 +1,77 @@
+{
+  "slug": "sheriff-hat",
+  "petId": 3376,
+  "name": "Sheriff Hat",
+  "image": "/images/pets/Sheriff Hat.png",
+  "itemType": "pet wear",
+  "scrapedAt": "2026-12-16T01:23:46.472Z",
+  "variants": [
+    {
+      "id": "11413",
+      "variantCode": 0,
+      "mutation": "",
+      "label": "default no potion",
+      "currentValue": 0.06,
+      "comparisons": {
+        "7d": {
+          "value": 0.06,
+          "change": 0,
+          "percent": 0
+        },
+        "30d": {
+          "value": 0.06,
+          "change": 0,
+          "percent": 0
+        },
+        "365d": {
+          "value": null,
+          "change": null,
+          "percent": null
+        }
+      },
+      "chart": [
+        {
+          "ts": 1780083450000,
+          "value": 0.09,
+          "batchId": "2102"
+        },
+        {
+          "ts": 1780261498000,
+          "value": 0.08,
+          "batchId": "2106"
+        },
+        {
+          "ts": 1781127290000,
+          "value": 0.06,
+          "batchId": "2126"
+        }
+      ],
+      "history": [
+        {
+          "id": "10905988",
+          "batchId": "2126",
+          "previousValue": 0.08,
+          "newValue": 0.06,
+          "change": -0.02,
+          "effectiveAt": "2026-06-10T21:34:50+00:00"
+        },
+        {
+          "id": "10902704",
+          "batchId": "2106",
+          "previousValue": 0.09,
+          "newValue": 0.08,
+          "change": -0.01,
+          "effectiveAt": "2026-05-31T21:04:58+00:00"
+        },
+        {
+          "id": "10901639",
+          "batchId": "2102",
+          "previousValue": null,
+          "newValue": 0.09,
+          "change": null,
+          "effectiveAt": "2026-05-29T19:37:30+00:00"
+        }
+      ]
+    }
+  ]
+}

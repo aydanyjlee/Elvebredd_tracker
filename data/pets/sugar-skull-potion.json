@@ -1,0 +1,87 @@
+{
+  "slug": "sugar-skull-potion",
+  "petId": 704,
+  "name": "Sugar Skull Potion",
+  "image": "/images/pets/Sugar Skull Potion.png",
+  "itemType": "other",
+  "scrapedAt": "2026-12-16T01:26:14.777Z",
+  "variants": [
+    {
+      "id": "7326",
+      "variantCode": 0,
+      "mutation": "",
+      "label": "default no potion",
+      "currentValue": 2.75,
+      "comparisons": {
+        "7d": {
+          "value": 2.75,
+          "change": 0,
+          "percent": 0
+        },
+        "30d": {
+          "value": 2.75,
+          "change": 0,
+          "percent": 0
+        },
+        "365d": {
+          "value": 4,
+          "change": -1.25,
+          "percent": -31.25
+        }
+      },
+      "chart": [
+        {
+          "ts": 1750180186354,
+          "value": 3.25,
+          "batchId": "1088"
+        },
+        {
+          "ts": 1755171897616,
+          "value": 3.75,
+          "batchId": "1330"
+        },
+        {
+          "ts": 1755462367090,
+          "value": 4,
+          "batchId": "1343"
+        },
+        {
+          "ts": 1781737471000,
+          "value": 3.75,
+          "batchId": "2151"
+        },
+        {
+          "ts": 1789756667000,
+          "value": 2.75,
+          "batchId": "2317"
+        }
+      ],
+      "history": [
+        {
+          "id": "10945938",
+          "batchId": "2317",
+          "previousValue": 3.75,
+          "newValue": 2.75,
+          "change": -1,
+          "effectiveAt": "2026-09-18T18:37:47+00:00"
+        },
+        {
+          "id": "10908428",
+          "batchId": "2151",
+          "previousValue": 4,
+          "newValue": 3.75,
+          "change": -0.25,
+          "effectiveAt": "2026-06-17T23:04:31+00:00"
+        },
+        {
+          "id": "10815760",
+          "batchId": "1343",
+          "previousValue": 3.75,
+          "newValue": 4,
+          "change": 0.25,
+          "effectiveAt": "2025-08-17T20:26:07.09+00:00"
+        }
+      ]
+    }
+  ]
+}

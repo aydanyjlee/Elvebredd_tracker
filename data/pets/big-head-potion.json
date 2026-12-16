@@ -1,0 +1,64 @@
+{
+  "slug": "big-head-potion",
+  "petId": 3154,
+  "name": "Big Head Potion",
+  "image": "/images/pets/Big Head Potion.png",
+  "itemType": "other",
+  "scrapedAt": "2026-12-16T01:26:21.168Z",
+  "variants": [
+    {
+      "id": "10938",
+      "variantCode": 0,
+      "mutation": "",
+      "label": "default no potion",
+      "currentValue": 0.0003,
+      "comparisons": {
+        "7d": {
+          "value": 0.0003,
+          "change": 0,
+          "percent": 0
+        },
+        "30d": {
+          "value": 0.0003,
+          "change": 0,
+          "percent": 0
+        },
+        "365d": {
+          "value": 0.001,
+          "change": -0.0007000000000000001,
+          "percent": -70
+        }
+      },
+      "chart": [
+        {
+          "ts": 1750097486303,
+          "value": 0.001,
+          "batchId": "1081"
+        },
+        {
+          "ts": 1774711687000,
+          "value": 0.0003,
+          "batchId": "1938"
+        }
+      ],
+      "history": [
+        {
+          "id": "10864200",
+          "batchId": "1938",
+          "previousValue": 0.001,
+          "newValue": 0.0003,
+          "change": -0.0007,
+          "effectiveAt": "2026-03-28T15:28:07+00:00"
+        },
+        {
+          "id": "10805070",
+          "batchId": "1081",
+          "previousValue": null,
+          "newValue": 0.001,
+          "change": null,
+          "effectiveAt": "2025-06-16T18:11:26.303+00:00"
+        }
+      ]
+    }
+  ]
+}

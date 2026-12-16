@@ -1,0 +1,92 @@
+{
+  "slug": "super-age-up-potion",
+  "petId": 3349,
+  "name": "Super Age-Up Potion",
+  "image": "/images/pets/Super Age-Up Potion.png",
+  "itemType": "other",
+  "scrapedAt": "2026-12-16T01:26:12.975Z",
+  "variants": [
+    {
+      "id": "11298",
+      "variantCode": 0,
+      "mutation": "",
+      "label": "default no potion",
+      "currentValue": 3.25,
+      "comparisons": {
+        "7d": {
+          "value": 3,
+          "change": 0.25,
+          "percent": 8.333333333333332
+        },
+        "30d": {
+          "value": 3,
+          "change": 0.25,
+          "percent": 8.333333333333332
+        },
+        "365d": {
+          "value": null,
+          "change": null,
+          "percent": null
+        }
+      },
+      "chart": [
+        {
+          "ts": 1778353175000,
+          "value": 3,
+          "batchId": "2066"
+        },
+        {
+          "ts": 1778785726000,
+          "value": 2,
+          "batchId": "2077"
+        },
+        {
+          "ts": 1780083450000,
+          "value": 2.25,
+          "batchId": "2102"
+        },
+        {
+          "ts": 1781737471000,
+          "value": 2.5,
+          "batchId": "2151"
+        },
+        {
+          "ts": 1789756667000,
+          "value": 3,
+          "batchId": "2317"
+        },
+        {
+          "ts": 1797107629541,
+          "value": 3.25,
+          "batchId": "2431"
+        }
+      ],
+      "history": [
+        {
+          "id": "10982535",
+          "batchId": "2431",
+          "previousValue": 3,
+          "newValue": 3.25,
+          "change": 0.25,
+          "effectiveAt": "2026-12-12T20:33:49.541+00:00"
+        },
+        {
+          "id": "10946027",
+          "batchId": "2317",
+          "previousValue": 2.5,
+          "newValue": 3,
+          "change": 0.5,
+          "effectiveAt": "2026-09-18T18:37:47+00:00"
+        },
+        {
+          "id": "10908509",
+          "batchId": "2151",
+          "previousValue": 2.25,
+          "newValue": 2.5,
+          "change": 0.25,
+          "effectiveAt": "2026-06-17T23:04:31+00:00"
+        }
+      ]
+    }
+  ]
+}

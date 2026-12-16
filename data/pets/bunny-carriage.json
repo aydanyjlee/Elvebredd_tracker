@@ -1,0 +1,82 @@
+{
+  "slug": "bunny-carriage",
+  "petId": 630,
+  "name": "Bunny Carriage",
+  "image": "/images/pets/Bunny Carriage.png",
+  "itemType": "vehicles",
+  "scrapedAt": "2026-12-16T01:20:33.299Z",
+  "variants": [
+    {
+      "id": "6879",
+      "variantCode": 0,
+      "mutation": "",
+      "label": "default no potion",
+      "currentValue": 8,
+      "comparisons": {
+        "7d": {
+          "value": 8,
+          "change": 0,
+          "percent": 0
+        },
+        "30d": {
+          "value": 8,
+          "change": 0,
+          "percent": 0
+        },
+        "365d": {
+          "value": 5.5,
+          "change": 2.5,
+          "percent": 45.45454545454545
+        }
+      },
+      "chart": [
+        {
+          "ts": 1726569696543,
+          "value": 5,
+          "batchId": "442"
+        },
+        {
+          "ts": 1748987697095,
+          "value": 5.5,
+          "batchId": "1029"
+        },
+        {
+          "ts": 1774601222000,
+          "value": 7.5,
+          "batchId": "1924"
+        },
+        {
+          "ts": 1779058890000,
+          "value": 8,
+          "batchId": "2082"
+        }
+      ],
+      "history": [
+        {
+          "id": "10897325",
+          "batchId": "2082",
+          "previousValue": 7.5,
+          "newValue": 8,
+          "change": 0.5,
+          "effectiveAt": "2026-05-17T23:01:30+00:00"
+        },
+        {
+          "id": "10863450",
+          "batchId": "1924",
+          "previousValue": 5.5,
+          "newValue": 7.5,
+          "change": 2,
+          "effectiveAt": "2026-03-27T08:47:02+00:00"
+        },
+        {
+          "id": "10802624",
+          "batchId": "1029",
+          "previousValue": 5,
+          "newValue": 5.5,
+          "change": 0.5,
+          "effectiveAt": "2025-06-03T21:54:57.095+00:00"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "slug": "blue-scooter",
+  "petId": 796,
+  "name": "Blue Scooter",
+  "image": "/images/pets/Blue Scooter.png",
+  "itemType": "vehicles",
+  "scrapedAt": "2026-12-16T01:21:42.935Z",
+  "variants": [
+    {
+      "id": "7418",
+      "variantCode": 0,
+      "mutation": "",
+      "label": "default no potion",
+      "currentValue": 0.8,
+      "comparisons": {
+        "7d": {
+          "value": 0.8,
+          "change": 0,
+          "percent": 0
+        },
+        "30d": {
+          "value": 0.8,
+          "change": 0,
+          "percent": 0
+        },
+        "365d": {
+          "value": 1,
+          "change": -0.19999999999999996,
+          "percent": -19.999999999999996
+        }
+      },
+      "chart": [
+        {
+          "ts": 1748987697095,
+          "value": 2,
+          "batchId": "1029"
+        },
+        {
+          "ts": 1755371607332,
+          "value": 1,
+          "batchId": "1337"
+        },
+        {
+          "ts": 1766104116853,
+          "value": 0.8,
+          "batchId": "1760"
+        }
+      ],
+      "history": [
+        {
+          "id": "10837872",
+          "batchId": "1760",
+          "previousValue": 1,
+          "newValue": 0.8,
+          "change": -0.2,
+          "effectiveAt": "2025-12-19T00:28:36.853+00:00"
+        },
+        {
+          "id": "10815717",
+          "batchId": "1337",
+          "previousValue": 2,
+          "newValue": 1,
+          "change": -1,
+          "effectiveAt": "2025-08-16T19:13:27.332+00:00"
+        },
+        {
+          "id": "10802663",
+          "batchId": "1029",
+          "previousValue": null,
+          "newValue": 2,
+          "change": null,
+          "effectiveAt": "2025-06-03T21:54:57.095+00:00"
+        }
+      ]
+    }
+  ]
+}

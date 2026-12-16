@@ -1,0 +1,64 @@
+{
+  "slug": "cupids-coupe",
+  "petId": 860,
+  "name": "Cupid's Coupe",
+  "image": "/images/pets/Cupid's Coupe.png",
+  "itemType": "vehicles",
+  "scrapedAt": "2026-12-16T01:20:43.773Z",
+  "variants": [
+    {
+      "id": "7559",
+      "variantCode": 0,
+      "mutation": "",
+      "label": "default no potion",
+      "currentValue": 0.85,
+      "comparisons": {
+        "7d": {
+          "value": 0.85,
+          "change": 0,
+          "percent": 0
+        },
+        "30d": {
+          "value": 0.85,
+          "change": 0,
+          "percent": 0
+        },
+        "365d": {
+          "value": 0.75,
+          "change": 0.09999999999999998,
+          "percent": 13.33333333333333
+        }
+      },
+      "chart": [
+        {
+          "ts": 1749159982158,
+          "value": 0.75,
+          "batchId": "1043"
+        },
+        {
+          "ts": 1779058890000,
+          "value": 0.85,
+          "batchId": "2082"
+        }
+      ],
+      "history": [
+        {
+          "id": "10897381",
+          "batchId": "2082",
+          "previousValue": 0.75,
+          "newValue": 0.85,
+          "change": 0.1,
+          "effectiveAt": "2026-05-17T23:01:30+00:00"
+        },
+        {
+          "id": "10803848",
+          "batchId": "1043",
+          "previousValue": null,
+          "newValue": 0.75,
+          "change": null,
+          "effectiveAt": "2025-06-05T21:46:22.158+00:00"
+        }
+      ]
+    }
+  ]
+}

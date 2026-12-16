@@ -1,0 +1,77 @@
+{
+  "slug": "river",
+  "petId": 3351,
+  "name": "River",
+  "image": "/images/pets/River.png",
+  "itemType": "pets",
+  "scrapedAt": "2026-12-16T01:19:34.793Z",
+  "variants": [
+    {
+      "id": "11300",
+      "variantCode": 0,
+      "mutation": "",
+      "label": "default no potion",
+      "currentValue": 0.67,
+      "comparisons": {
+        "7d": {
+          "value": 0.67,
+          "change": 0,
+          "percent": 0
+        },
+        "30d": {
+          "value": 0.67,
+          "change": 0,
+          "percent": 0
+        },
+        "365d": {
+          "value": null,
+          "change": null,
+          "percent": null
+        }
+      },
+      "chart": [
+        {
+          "ts": 1778785726000,
+          "value": 0.2,
+          "batchId": "2077"
+        },
+        {
+          "ts": 1779112871000,
+          "value": 0.6,
+          "batchId": "2083"
+        },
+        {
+          "ts": 1784322087000,
+          "value": 0.67,
+          "batchId": "2219"
+        }
+      ],
+      "history": [
+        {
+          "id": "10921871",
+          "batchId": "2219",
+          "previousValue": 0.6,
+          "newValue": 0.67,
+          "change": 0.07,
+          "effectiveAt": "2026-07-17T21:01:27+00:00"
+        },
+        {
+          "id": "10897543",
+          "batchId": "2083",
+          "previousValue": 0.2,
+          "newValue": 0.6,
+          "change": 0.4,
+          "effectiveAt": "2026-05-18T14:01:11+00:00"
+        },
+        {
+          "id": "10896576",
+          "batchId": "2077",
+          "previousValue": null,
+          "newValue": 0.2,
+          "change": null,
+          "effectiveAt": "2026-05-14T19:08:46+00:00"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "slug": "wreath-flying-disc",
+  "petId": 2060,
+  "name": "Wreath Flying Disc",
+  "image": "/images/pets/Wreath Flying Disc.png",
+  "itemType": "toys",
+  "scrapedAt": "2026-12-16T01:27:36.109Z",
+  "variants": [
+    {
+      "id": "8903",
+      "variantCode": 0,
+      "mutation": "",
+      "label": "default no potion",
+      "currentValue": 0.05,
+      "comparisons": {
+        "7d": {
+          "value": 0.05,
+          "change": 0,
+          "percent": 0
+        },
+        "30d": {
+          "value": 0.05,
+          "change": 0,
+          "percent": 0
+        },
+        "365d": {
+          "value": 0.01,
+          "change": 0.04,
+          "percent": 400
+        }
+      },
+      "chart": [
+        {
+          "ts": 1750562308122,
+          "value": 0.025,
+          "batchId": "1111"
+        },
+        {
+          "ts": 1753389626642,
+          "value": 0.015,
+          "batchId": "1235"
+        },
+        {
+          "ts": 1753479770653,
+          "value": 0.01,
+          "batchId": "1244"
+        },
+        {
+          "ts": 1774618053000,
+          "value": 0.05,
+          "batchId": "1925"
+        }
+      ],
+      "history": [
+        {
+          "id": "10863532",
+          "batchId": "1925",
+          "previousValue": 0.01,
+          "newValue": 0.05,
+          "change": 0.04,
+          "effectiveAt": "2026-03-27T13:27:33+00:00"
+        },
+        {
+          "id": "10812068",
+          "batchId": "1244",
+          "previousValue": 0.015,
+          "newValue": 0.01,
+          "change": -0.005,
+          "effectiveAt": "2025-07-25T21:42:50.653+00:00"
+        },
+        {
+          "id": "10811693",
+          "batchId": "1235",
+          "previousValue": 0.025,
+          "newValue": 0.015,
+          "change": -0.01,
+          "effectiveAt": "2025-07-24T20:40:26.642+00:00"
+        }
+      ]
+    }
+  ]
+}

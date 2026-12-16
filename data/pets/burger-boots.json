@@ -1,0 +1,64 @@
+{
+  "slug": "burger-boots",
+  "petId": 1202,
+  "name": "Burger Boots",
+  "image": "/images/pets/Burger Boots.png",
+  "itemType": "pet wear",
+  "scrapedAt": "2026-12-16T01:22:58.676Z",
+  "variants": [
+    {
+      "id": "7945",
+      "variantCode": 0,
+      "mutation": "",
+      "label": "default no potion",
+      "currentValue": 0.5,
+      "comparisons": {
+        "7d": {
+          "value": 0.5,
+          "change": 0,
+          "percent": 0
+        },
+        "30d": {
+          "value": 0.5,
+          "change": 0,
+          "percent": 0
+        },
+        "365d": {
+          "value": 0.15,
+          "change": 0.35,
+          "percent": 233.33333333333334
+        }
+      },
+      "chart": [
+        {
+          "ts": 1751917198214,
+          "value": 0.15,
+          "batchId": "1172"
+        },
+        {
+          "ts": 1777938739000,
+          "value": 0.5,
+          "batchId": "2052"
+        }
+      ],
+      "history": [
+        {
+          "id": "10889518",
+          "batchId": "2052",
+          "previousValue": 0.15,
+          "newValue": 0.5,
+          "change": 0.35,
+          "effectiveAt": "2026-05-04T23:52:19+00:00"
+        },
+        {
+          "id": "10809091",
+          "batchId": "1172",
+          "previousValue": null,
+          "newValue": 0.15,
+          "change": null,
+          "effectiveAt": "2025-07-07T19:39:58.214+00:00"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "slug": "monkey-fairground-cotton-candy",
+  "petId": 3118,
+  "name": "Monkey Fairground Cotton Candy",
+  "image": "/images/pets/Monkey Fairground Cotton Candy.png",
+  "itemType": "food",
+  "scrapedAt": "2026-12-16T01:30:34.706Z",
+  "variants": [
+    {
+      "id": "10902",
+      "variantCode": 0,
+      "mutation": "",
+      "label": "default no potion",
+      "currentValue": 0.2,
+      "comparisons": {
+        "7d": {
+          "value": 0.2,
+          "change": 0,
+          "percent": 0
+        },
+        "30d": {
+          "value": 0.2,
+          "change": 0,
+          "percent": 0
+        },
+        "365d": {
+          "value": 0.001,
+          "change": 0.199,
+          "percent": 19900
+        }
+      },
+      "chart": [
+        {
+          "ts": 1750097486303,
+          "value": 0.001,
+          "batchId": "1081"
+        },
+        {
+          "ts": 1774711687000,
+          "value": 0.15,
+          "batchId": "1938"
+        },
+        {
+          "ts": 1779662312000,
+          "value": 0.2,
+          "batchId": "2098"
+        }
+      ],
+      "history": [
+        {
+          "id": "10900980",
+          "batchId": "2098",
+          "previousValue": 0.15,
+          "newValue": 0.2,
+          "change": 0.05,
+          "effectiveAt": "2026-05-24T22:38:32+00:00"
+        },
+        {
+          "id": "10864166",
+          "batchId": "1938",
+          "previousValue": 0.001,
+          "newValue": 0.15,
+          "change": 0.149,
+          "effectiveAt": "2026-03-28T15:28:07+00:00"
+        },
+        {
+          "id": "10805041",
+          "batchId": "1081",
+          "previousValue": null,
+          "newValue": 0.001,
+          "change": null,
+          "effectiveAt": "2025-06-16T18:11:26.303+00:00"
+        }
+      ]
+    }
+  ]
+}

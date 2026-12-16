@@ -1,0 +1,64 @@
+{
+  "slug": "powerbike",
+  "petId": 915,
+  "name": "Powerbike",
+  "image": "/images/pets/Powerbike.png",
+  "itemType": "vehicles",
+  "scrapedAt": "2026-12-16T01:21:04.360Z",
+  "variants": [
+    {
+      "id": "7625",
+      "variantCode": 0,
+      "mutation": "",
+      "label": "default no potion",
+      "currentValue": 0.35,
+      "comparisons": {
+        "7d": {
+          "value": 0.35,
+          "change": 0,
+          "percent": 0
+        },
+        "30d": {
+          "value": 0.35,
+          "change": 0,
+          "percent": 0
+        },
+        "365d": {
+          "value": 0.3,
+          "change": 0.04999999999999999,
+          "percent": 16.666666666666664
+        }
+      },
+      "chart": [
+        {
+          "ts": 1750476589143,
+          "value": 0.3,
+          "batchId": "1108"
+        },
+        {
+          "ts": 1776143690000,
+          "value": 0.35,
+          "batchId": "1970"
+        }
+      ],
+      "history": [
+        {
+          "id": "10871231",
+          "batchId": "1970",
+          "previousValue": 0.3,
+          "newValue": 0.35,
+          "change": 0.05,
+          "effectiveAt": "2026-04-14T05:14:50+00:00"
+        },
+        {
+          "id": "10806286",
+          "batchId": "1108",
+          "previousValue": null,
+          "newValue": 0.3,
+          "change": null,
+          "effectiveAt": "2025-06-21T03:29:49.143+00:00"
+        }
+      ]
+    }
+  ]
+}

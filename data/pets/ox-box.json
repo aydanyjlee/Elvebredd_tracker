@@ -1,0 +1,77 @@
+{
+  "slug": "ox-box",
+  "petId": 2498,
+  "name": "Ox Box",
+  "image": "/images/pets/Ox Box.png",
+  "itemType": "gifts",
+  "scrapedAt": "2026-12-16T01:26:32.504Z",
+  "variants": [
+    {
+      "id": "9457",
+      "variantCode": 0,
+      "mutation": "",
+      "label": "default no potion",
+      "currentValue": 0.25,
+      "comparisons": {
+        "7d": {
+          "value": 0.25,
+          "change": 0,
+          "percent": 0
+        },
+        "30d": {
+          "value": 0.25,
+          "change": 0,
+          "percent": 0
+        },
+        "365d": {
+          "value": 0.175,
+          "change": 0.07500000000000001,
+          "percent": 42.85714285714287
+        }
+      },
+      "chart": [
+        {
+          "ts": 1750110867251,
+          "value": 0.07,
+          "batchId": "1085"
+        },
+        {
+          "ts": 1754257104004,
+          "value": 0.175,
+          "batchId": "1288"
+        },
+        {
+          "ts": 1766194562124,
+          "value": 0.25,
+          "batchId": "1767"
+        }
+      ],
+      "history": [
+        {
+          "id": "10838178",
+          "batchId": "1767",
+          "previousValue": 0.175,
+          "newValue": 0.25,
+          "change": 0.075,
+          "effectiveAt": "2025-12-20T01:36:02.124+00:00"
+        },
+        {
+          "id": "10814106",
+          "batchId": "1288",
+          "previousValue": 0.07,
+          "newValue": 0.175,
+          "change": 0.105,
+          "effectiveAt": "2025-08-03T21:38:24.004+00:00"
+        },
+        {
+          "id": "10805474",
+          "batchId": "1085",
+          "previousValue": null,
+          "newValue": 0.07,
+          "change": null,
+          "effectiveAt": "2025-06-16T21:54:27.251+00:00"
+        }
+      ]
+    }
+  ]
+}

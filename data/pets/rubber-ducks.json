@@ -1,0 +1,77 @@
+{
+  "slug": "rubber-ducks",
+  "petId": 756,
+  "name": "Rubber Ducks",
+  "image": "/images/pets/Rubber Ducks.png",
+  "itemType": "pet wear",
+  "scrapedAt": "2026-12-16T01:22:15.607Z",
+  "variants": [
+    {
+      "id": "7378",
+      "variantCode": 0,
+      "mutation": "",
+      "label": "default no potion",
+      "currentValue": 0.35,
+      "comparisons": {
+        "7d": {
+          "value": 0.35,
+          "change": 0,
+          "percent": 0
+        },
+        "30d": {
+          "value": 0.35,
+          "change": 0,
+          "percent": 0
+        },
+        "365d": {
+          "value": 0.3,
+          "change": 0.04999999999999999,
+          "percent": 16.666666666666664
+        }
+      },
+      "chart": [
+        {
+          "ts": 1749065163906,
+          "value": 0.25,
+          "batchId": "1036"
+        },
+        {
+          "ts": 1749434570932,
+          "value": 0.3,
+          "batchId": "1055"
+        },
+        {
+          "ts": 1773266441000,
+          "value": 0.35,
+          "batchId": "1895"
+        }
+      ],
+      "history": [
+        {
+          "id": "10856468",
+          "batchId": "1895",
+          "previousValue": 0.3,
+          "newValue": 0.35,
+          "change": 0.05,
+          "effectiveAt": "2026-03-11T22:00:41+00:00"
+        },
+        {
+          "id": "10804218",
+          "batchId": "1055",
+          "previousValue": 0.25,
+          "newValue": 0.3,
+          "change": 0.05,
+          "effectiveAt": "2025-06-09T02:02:50.932+00:00"
+        },
+        {
+          "id": "10803442",
+          "batchId": "1036",
+          "previousValue": null,
+          "newValue": 0.25,
+          "change": null,
+          "effectiveAt": "2025-06-04T19:26:03.906+00:00"
+        }
+      ]
+    }
+  ]
+}

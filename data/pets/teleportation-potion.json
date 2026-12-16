@@ -1,0 +1,77 @@
+{
+  "slug": "teleportation-potion",
+  "petId": 708,
+  "name": "Teleportation Potion",
+  "image": "/images/pets/Teleportation Potion.png",
+  "itemType": "other",
+  "scrapedAt": "2026-12-16T01:26:18.437Z",
+  "variants": [
+    {
+      "id": "7330",
+      "variantCode": 0,
+      "mutation": "",
+      "label": "default no potion",
+      "currentValue": 2.5,
+      "comparisons": {
+        "7d": {
+          "value": 2.5,
+          "change": 0,
+          "percent": 0
+        },
+        "30d": {
+          "value": 2.5,
+          "change": 0,
+          "percent": 0
+        },
+        "365d": {
+          "value": 2.25,
+          "change": 0.25,
+          "percent": 11.11111111111111
+        }
+      },
+      "chart": [
+        {
+          "ts": 1750180186354,
+          "value": 2.25,
+          "batchId": "1088"
+        },
+        {
+          "ts": 1767134857644,
+          "value": 2,
+          "batchId": "1808"
+        },
+        {
+          "ts": 1779144855000,
+          "value": 2.5,
+          "batchId": "2084"
+        }
+      ],
+      "history": [
+        {
+          "id": "10898165",
+          "batchId": "2084",
+          "previousValue": 2,
+          "newValue": 2.5,
+          "change": 0.5,
+          "effectiveAt": "2026-05-18T22:54:15+00:00"
+        },
+        {
+          "id": "10841059",
+          "batchId": "1808",
+          "previousValue": 2.25,
+          "newValue": 2,
+          "change": -0.25,
+          "effectiveAt": "2025-12-30T22:47:37.644+00:00"
+        },
+        {
+          "id": "10805557",
+          "batchId": "1088",
+          "previousValue": null,
+          "newValue": 2.25,
+          "change": null,
+          "effectiveAt": "2025-06-17T17:09:46.354+00:00"
+        }
+      ]
+    }
+  ]
+}

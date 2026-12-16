@@ -1,0 +1,77 @@
+{
+  "slug": "levitation-potion",
+  "petId": 709,
+  "name": "Levitation Potion",
+  "image": "/images/pets/Levitation Potion.png",
+  "itemType": "other",
+  "scrapedAt": "2026-12-16T01:26:14.901Z",
+  "variants": [
+    {
+      "id": "7331",
+      "variantCode": 0,
+      "mutation": "",
+      "label": "default no potion",
+      "currentValue": 2,
+      "comparisons": {
+        "7d": {
+          "value": 2,
+          "change": 0,
+          "percent": 0
+        },
+        "30d": {
+          "value": 2,
+          "change": 0,
+          "percent": 0
+        },
+        "365d": {
+          "value": 2,
+          "change": 0,
+          "percent": 0
+        }
+      },
+      "chart": [
+        {
+          "ts": 1750180186354,
+          "value": 2,
+          "batchId": "1088"
+        },
+        {
+          "ts": 1767134857644,
+          "value": 3,
+          "batchId": "1808"
+        },
+        {
+          "ts": 1789756667000,
+          "value": 2,
+          "batchId": "2317"
+        }
+      ],
+      "history": [
+        {
+          "id": "10945939",
+          "batchId": "2317",
+          "previousValue": 3,
+          "newValue": 2,
+          "change": -1,
+          "effectiveAt": "2026-09-18T18:37:47+00:00"
+        },
+        {
+          "id": "10841060",
+          "batchId": "1808",
+          "previousValue": 2,
+          "newValue": 3,
+          "change": 1,
+          "effectiveAt": "2025-12-30T22:47:37.644+00:00"
+        },
+        {
+          "id": "10805558",
+          "batchId": "1088",
+          "previousValue": null,
+          "newValue": 2,
+          "change": null,
+          "effectiveAt": "2025-06-17T17:09:46.354+00:00"
+        }
+      ]
+    }
+  ]
+}

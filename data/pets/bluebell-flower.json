@@ -1,0 +1,77 @@
+{
+  "slug": "bluebell-flower",
+  "petId": 3126,
+  "name": "Bluebell Flower",
+  "image": "/images/pets/Bluebell Flower.png",
+  "itemType": "food",
+  "scrapedAt": "2026-12-16T01:30:28.953Z",
+  "variants": [
+    {
+      "id": "10910",
+      "variantCode": 0,
+      "mutation": "",
+      "label": "default no potion",
+      "currentValue": 0.1,
+      "comparisons": {
+        "7d": {
+          "value": 0.1,
+          "change": 0,
+          "percent": 0
+        },
+        "30d": {
+          "value": 0.1,
+          "change": 0,
+          "percent": 0
+        },
+        "365d": {
+          "value": 0,
+          "change": 0.1,
+          "percent": null
+        }
+      },
+      "chart": [
+        {
+          "ts": 1750097486303,
+          "value": 0.1,
+          "batchId": "1081"
+        },
+        {
+          "ts": 1763218465164,
+          "value": 0,
+          "batchId": "1664"
+        },
+        {
+          "ts": 1774711687000,
+          "value": 0.1,
+          "batchId": "1938"
+        }
+      ],
+      "history": [
+        {
+          "id": "10864174",
+          "batchId": "1938",
+          "previousValue": 0,
+          "newValue": 0.1,
+          "change": 0.1,
+          "effectiveAt": "2026-03-28T15:28:07+00:00"
+        },
+        {
+          "id": "10832174",
+          "batchId": "1664",
+          "previousValue": 0.1,
+          "newValue": 0,
+          "change": -0.1,
+          "effectiveAt": "2025-11-15T14:54:25.164+00:00"
+        },
+        {
+          "id": "10805047",
+          "batchId": "1081",
+          "previousValue": null,
+          "newValue": 0.1,
+          "change": null,
+          "effectiveAt": "2025-06-16T18:11:26.303+00:00"
+        }
+      ]
+    }
+  ]
+}

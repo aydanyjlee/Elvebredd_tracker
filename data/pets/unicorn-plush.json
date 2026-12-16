@@ -1,0 +1,77 @@
+{
+  "slug": "unicorn-plush",
+  "petId": 1745,
+  "name": "Unicorn Plush",
+  "image": "/images/pets/Unicorn Plush.png",
+  "itemType": "toys",
+  "scrapedAt": "2026-12-16T01:26:50.159Z",
+  "variants": [
+    {
+      "id": "8592",
+      "variantCode": 0,
+      "mutation": "",
+      "label": "default no potion",
+      "currentValue": 2,
+      "comparisons": {
+        "7d": {
+          "value": 2,
+          "change": 0,
+          "percent": 0
+        },
+        "30d": {
+          "value": 2,
+          "change": 0,
+          "percent": 0
+        },
+        "365d": {
+          "value": 1.25,
+          "change": 0.75,
+          "percent": 60
+        }
+      },
+      "chart": [
+        {
+          "ts": 1750113856621,
+          "value": 1.15,
+          "batchId": "1086"
+        },
+        {
+          "ts": 1753479770653,
+          "value": 1.25,
+          "batchId": "1244"
+        },
+        {
+          "ts": 1766950719112,
+          "value": 2,
+          "batchId": "1797"
+        }
+      ],
+      "history": [
+        {
+          "id": "10840800",
+          "batchId": "1797",
+          "previousValue": 1.25,
+          "newValue": 2,
+          "change": 0.75,
+          "effectiveAt": "2025-12-28T19:38:39.112+00:00"
+        },
+        {
+          "id": "10811861",
+          "batchId": "1244",
+          "previousValue": 1.15,
+          "newValue": 1.25,
+          "change": 0.1,
+          "effectiveAt": "2025-07-25T21:42:50.653+00:00"
+        },
+        {
+          "id": "10805504",
+          "batchId": "1086",
+          "previousValue": null,
+          "newValue": 1.15,
+          "change": null,
+          "effectiveAt": "2025-06-16T22:44:16.621+00:00"
+        }
+      ]
+    }
+  ]
+}
