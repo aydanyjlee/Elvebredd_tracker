@@ -4,16 +4,21 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Adopt Me Value Tracker</title>
+  <link rel="icon" type="image/png" href="https://elvebredd.com/images/pets/Strawberry%20Shortcake%20Bat%20Dragon.png" />
   <link rel="preload" href="../data/index.json" as="fetch" crossorigin />
   <link rel="preconnect" href="https://elvebredd.com" />
   <style>
-    :root { color-scheme: light dark; --fg: #1a1a1a; --mut: #666; --up: #188038; --dn: #d93025; --bg: #fafafa; --card: #fff; --line: #e5e5e5; --accent: #188038; --star: #f5a623; }
-    @media (prefers-color-scheme: dark) { :root { --fg: #eaeaea; --mut: #999; --bg: #111; --card: #1a1a1a; --line: #2a2a2a; --accent: #4ade80; } }
+    /* Caramel theme: dark roast brown with a gold accent (always dark). */
+    :root { color-scheme: dark; --fg: #f1e6d8; --mut: #a89580; --up: #4ade80; --dn: #f87171; --bg: #17110d; --card: #221912; --line: #3a2b1f; --accent: #e8a951; --star: #f5a623; }
     * { box-sizing: border-box; }
     body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; margin: 0; padding: 24px; background: var(--bg); color: var(--fg); max-width: 1100px; margin-inline: auto; transition: max-width .2s ease; }
     body.wide { max-width: none; }
-    header.top { display: flex; align-items: baseline; gap: 16px; margin-bottom: 16px; flex-wrap: wrap; }
+    header.top { display: flex; align-items: center; gap: 16px; margin-bottom: 16px; flex-wrap: wrap; }
     h1 { font-size: 20px; margin: 0; }
+    /* Site title doubles as the homepage button. */
+    .home { display: inline-flex; align-items: center; gap: 8px; padding: 5px 14px 5px 8px; border: 1.5px solid color-mix(in srgb, var(--fg) 30%, transparent); border-radius: 10px; color: var(--fg); font-size: 18px; font-weight: 700; text-decoration: none; transition: border-color .15s, background .15s; }
+    .home:hover { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, transparent); text-decoration: none; }
+    .home img { width: 28px; height: 28px; object-fit: contain; }
     .count { color: var(--mut); font-size: 13px; }
     input[type="search"] { padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--fg); width: 260px; font-family: inherit; }
     input[type="search"]:focus { outline: 2px solid var(--accent); outline-offset: -1px; border-color: transparent; }
@@ -80,18 +85,14 @@
     table.sheet { font-size: 12px; min-width: 1200px; }
     table.sheet th, table.sheet td { padding: 6px 10px; white-space: nowrap; }
     table.sheet th { position: sticky; top: 0; background: var(--card); z-index: 1; }
-    table.sheet tr.g-rise td:nth-child(8), table.sheet tr.g-rise td:nth-child(9) { background: color-mix(in srgb, var(--card) 85%, #fff5d0); }
-    table.sheet tr.g-rise td:nth-child(11), table.sheet tr.g-rise td:nth-child(12) { background: color-mix(in srgb, var(--card) 85%, #d6e9ff); }
-    @media (prefers-color-scheme: dark) {
-      table.sheet tr.g-rise td:nth-child(8), table.sheet tr.g-rise td:nth-child(9) { background: color-mix(in srgb, var(--card) 85%, #3d3520); }
-      table.sheet tr.g-rise td:nth-child(11), table.sheet tr.g-rise td:nth-child(12) { background: color-mix(in srgb, var(--card) 85%, #1f2f4a); }
-    }
+    table.sheet tr.g-rise td:nth-child(8), table.sheet tr.g-rise td:nth-child(9) { background: color-mix(in srgb, var(--card) 85%, #3d3520); }
+    table.sheet tr.g-rise td:nth-child(11), table.sheet tr.g-rise td:nth-child(12) { background: color-mix(in srgb, var(--card) 85%, #1f2f4a); }
     .trend { display: inline-block; }
   </style>
 </head>
 <body>
   <header class="top">
-    <h1>Adopt Me Value Tracker</h1>
+    <h1><a class="home" href="index.html" title="Home"><img src="https://elvebredd.com/images/pets/Strawberry%20Shortcake%20Bat%20Dragon.png" alt="" width="28" height="28" />Adopt Me Value Tracker</a></h1>
     <span class="count" id="count"></span>
     <input id="q" type="search" placeholder="Search pets…" autofocus />
   </header>
