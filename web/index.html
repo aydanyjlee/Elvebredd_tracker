@@ -23,6 +23,24 @@
     .tabs button.on { background: color-mix(in srgb, var(--card) 70%, var(--accent)); color: var(--fg); font-weight: 600; }
     .tabs button .badge { font-size: 11px; opacity: .6; margin-left: 4px; }
 
+    /* Item-type filter (Pets, Eggs, Toys…), shown on the All and Sheet tabs. */
+    .types { display: flex; flex-wrap: wrap; gap: 6px; margin: -4px 0 14px; }
+    .types[hidden] { display: none; }
+    .types button { padding: 5px 12px; border: 1px solid var(--line); background: var(--card); color: var(--mut); cursor: pointer; font-size: 12px; font-family: inherit; border-radius: 999px; }
+    .types button:hover { color: var(--fg); border-color: color-mix(in srgb, var(--line) 50%, var(--fg)); }
+    .types button.on { background: color-mix(in srgb, var(--card) 70%, var(--accent)); border-color: transparent; color: var(--fg); font-weight: 600; }
+    .types button .badge { font-size: 11px; opacity: .6; margin-left: 4px; font-weight: 400; }
+    .types button:disabled { opacity: .4; cursor: default; }
+    .type-tag { color: var(--mut); font-size: 11px; text-transform: capitalize; }
+
+    /* Neon / Fly / Ride / Mega badges (colours match Adopt Me trading sites). */
+    .b { display: inline-flex; align-items: center; justify-content: center; width: 1.6em; height: 1.6em; border-radius: 50%; color: #fff; font-weight: 800; font-size: .78em; line-height: 1; letter-spacing: 0; text-transform: none; vertical-align: middle; text-shadow: 0 1px 1px rgba(0,0,0,.25); flex-shrink: 0; }
+    .b + .b { margin-left: 3px; }
+    .b-n { background: #87c33d; }
+    .b-f { background: #2e92c7; }
+    .b-r { background: #e72775; }
+    .b-m { background: #7a2ddb; border-radius: .38em; }
+
     .subhead { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; color: var(--mut); font-size: 13px; }
     .subhead .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--card); }
     .subhead .seg button { padding: 4px 10px; border: 0; background: transparent; color: var(--mut); cursor: pointer; font-size: 12px; font-family: inherit; }
@@ -48,19 +66,25 @@
     .empty { padding: 48px 24px; text-align: center; color: var(--mut); background: var(--card); border: 1px dashed var(--line); border-radius: 8px; }
 
     .movers-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    table.movers th, table.movers td { padding: 8px 10px; }
+    table.movers th { cursor: default; }
+    table.movers .sel { font-weight: 600; }
+    table.movers th.sel { color: var(--fg); }
     .movers-grid h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .5px; color: var(--mut); margin: 0 0 8px; }
-    @media (max-width: 760px) { .movers-grid { grid-template-columns: 1fr; } }
+    .movers-grid > div { min-width: 0; overflow-x: auto; }
+    /* Each movers table has 7 columns, so stack Gainers above Losers once two side by side would be cramped. */
+    @media (max-width: 1000px) { .movers-grid { grid-template-columns: 1fr; } }
 
     /* Sheet tab — compact, wide, movers-first like the Google Sheet. */
     .sheet-wrap { overflow-x: auto; }
     table.sheet { font-size: 12px; min-width: 1200px; }
     table.sheet th, table.sheet td { padding: 6px 10px; white-space: nowrap; }
     table.sheet th { position: sticky; top: 0; background: var(--card); z-index: 1; }
-    table.sheet tr.g-rise td:nth-child(7), table.sheet tr.g-rise td:nth-child(8) { background: color-mix(in srgb, var(--card) 85%, #fff5d0); }
-    table.sheet tr.g-rise td:nth-child(10), table.sheet tr.g-rise td:nth-child(11) { background: color-mix(in srgb, var(--card) 85%, #d6e9ff); }
+    table.sheet tr.g-rise td:nth-child(8), table.sheet tr.g-rise td:nth-child(9) { background: color-mix(in srgb, var(--card) 85%, #fff5d0); }
+    table.sheet tr.g-rise td:nth-child(11), table.sheet tr.g-rise td:nth-child(12) { background: color-mix(in srgb, var(--card) 85%, #d6e9ff); }
     @media (prefers-color-scheme: dark) {
-      table.sheet tr.g-rise td:nth-child(7), table.sheet tr.g-rise td:nth-child(8) { background: color-mix(in srgb, var(--card) 85%, #3d3520); }
-      table.sheet tr.g-rise td:nth-child(10), table.sheet tr.g-rise td:nth-child(11) { background: color-mix(in srgb, var(--card) 85%, #1f2f4a); }
+      table.sheet tr.g-rise td:nth-child(8), table.sheet tr.g-rise td:nth-child(9) { background: color-mix(in srgb, var(--card) 85%, #3d3520); }
+      table.sheet tr.g-rise td:nth-child(11), table.sheet tr.g-rise td:nth-child(12) { background: color-mix(in srgb, var(--card) 85%, #1f2f4a); }
     }
     .trend { display: inline-block; }
   </style>
@@ -78,6 +102,8 @@
     <button data-tab="movers">Movers</button>
     <button data-tab="sheet">Sheet</button>
   </div>
+
+  <div class="types" id="types" role="group" aria-label="Filter by item type"></div>
 
   <div id="body"><div class="empty">Loading pets…</div></div>
   <div id="more" aria-hidden="true"></div>
@@ -106,7 +132,7 @@
 
     let tab = "all";
     let sortKey = "currentValue", sortDir = -1, filter = "";
-    let moverRange = "change7d"; // change7d | change30d | change365d
+    let moverRange = "change7dAbs"; // change1d | change7dAbs | change30dAbs | change365dAbs (value changes, not %)
     let sheetSort = null; // {key, dir} once the user clicks a header; null = movers-first default
     let watch = loadWatch();
     document.getElementById("count-watch").textContent = watch.size;
@@ -115,7 +141,47 @@
     const nf = new Intl.NumberFormat(undefined, { maximumFractionDigits: 2 });
     const pct = (n) => n == null ? "" : `<span class="${n > 0 ? "up" : n < 0 ? "dn" : ""}">${n > 0 ? "+" : ""}${n.toFixed(1)}%</span>`;
     const fmt = (n) => n == null ? "" : nf.format(n);
+    // Value changes can be tiny on cheap items (e.g. +0.005), so allow one more decimal there.
+    const nfChange = new Intl.NumberFormat(undefined, { maximumFractionDigits: 3 });
     const matches = (p) => !filter || p._q.includes(filter);
+
+    // ---- item-type filter (All + Sheet tabs) ----
+    // Elvebredd's own type names -> button labels, in the order the Google Sheet tabs use.
+    const TYPE_LABELS = {
+      pets: "Pets", eggs: "Eggs", vehicles: "Vehicles", "pet wear": "Pet Wear", food: "Food",
+      other: "Others", gifts: "Gifts", strollers: "Strollers", toys: "Toys", stickers: "Stickers",
+    };
+    const TYPE_KEY = "elve.type.v1";
+    const typeLabel = (t) => TYPE_LABELS[t] || (t ? t[0].toUpperCase() + t.slice(1) : "Unknown");
+    // Known types first (in the order above), then anything new Elvebredd adds later.
+    const typeOrder = [...Object.keys(TYPE_LABELS), ...new Set(pets.map((p) => p.type).filter((t) => t && !(t in TYPE_LABELS)))]
+      .filter((t) => pets.some((p) => p.type === t));
+    let typeFilter = localStorage.getItem(TYPE_KEY) || "all";
+    if (typeFilter !== "all" && !typeOrder.includes(typeFilter)) typeFilter = "all";
+    const typeTabs = new Set(["all", "sheet", "movers"]);
+    const typeActive = () => typeTabs.has(tab) && typeFilter !== "all";
+    const inType = (p) => typeFilter === "all" || p.type === typeFilter;
+    const typesEl = document.getElementById("types");
+
+    function renderTypes() {
+      typesEl.hidden = !typeTabs.has(tab);
+      if (typesEl.hidden) return;
+      // Counts follow the search box, so you can see e.g. how many "dragon" toys vs pets there are.
+      const counts = {};
+      let total = 0;
+      for (const p of pets) if (matches(p)) { counts[p.type] = (counts[p.type] || 0) + 1; total++; }
+      const btn = (key, label, n) =>
+        `<button data-type="${key}" class="${typeFilter === key ? "on" : ""}" ${n === 0 && typeFilter !== key ? "disabled" : ""}>${label}<span class="badge">${n}</span></button>`;
+      typesEl.innerHTML = btn("all", "All types", total) + typeOrder.map((t) => btn(t, typeLabel(t), counts[t] || 0)).join("");
+    }
+    typesEl.addEventListener("click", (e) => {
+      const t = e.target.closest("button[data-type]")?.dataset.type;
+      if (!t || t === typeFilter) return;
+      typeFilter = t;
+      localStorage.setItem(TYPE_KEY, t);
+      window.scrollTo({ top: 0 });
+      render();
+    });
 
     // ---- batched rows: build the first rows now, the rest as the user scrolls ----
     const FIRST_ROWS = 80, MORE_ROWS = 200;
@@ -147,7 +213,7 @@
         <td><button class="star ${watch.has(p.slug) ? "on" : ""}" data-star="${p.slug}" title="Toggle watchlist">★</button></td>
         <td><a class="pet" href="pet.html?slug=${p.slug}">
           <img src="https://elvebredd.com${p.image}" alt="" width="32" height="32" loading="lazy" decoding="async" />
-          <span>${p.name}</span>
+          <span>${p.name}${typeActive() ? "" : ` <span class="type-tag">· ${typeLabel(p.type)}</span>`}</span>
         </a></td>
         <td class="num">${fmt(p.currentValue)}</td>
         <td class="num">${pct(p.change7d)}</td>
@@ -214,6 +280,7 @@
                     <td class="num">${fmt(p.neonValue)}</td>
                     <td class="num">${fmt(p.megaValue)}</td>
                     <td style="color:var(--mut)">${p.category ?? "—"}</td>
+                    <td style="color:var(--mut)">${typeLabel(p.type)}</td>
                     <td class="num">${fmt(p.value1dAgo)}</td>
                     <td class="num ${dirClass(p.change1d)}">${signed(p.change1d)}</td>
                     <td>${trendCell(p.change1d, p.change1dPct)}</td>
@@ -231,12 +298,13 @@
       document.getElementById("count-watch").textContent = watch.size;
       document.querySelectorAll("#tabs button").forEach((b) => b.classList.toggle("on", b.dataset.tab === tab));
       document.body.classList.toggle("wide", tab === "sheet");
+      renderTypes();
 
       if (tab === "sheet") {
         // If nothing moved in the last 24h, fall back to 7D movers so the view isn't just value-sorted.
         const activeMoverKey = anyMoved1D ? "change1d" : "change7dAbs";
         const rows = pets
-          .filter(matches)
+          .filter((p) => inType(p) && matches(p))
           .sort((a, b) => sheetSort ? comparator(a, b, sheetSort.key, sheetSort.dir) : moverSort(a, b, activeMoverKey));
         const indicator = (k) => sheetSort?.key === k ? (sheetSort.dir === 1 ? " ▲" : " ▼") : "";
         const sortNote = sheetSort
@@ -251,13 +319,14 @@
               <thead><tr>
                 <th data-sheetsort="name">Name${indicator("name")}</th>
                 <th data-sheetsort="currentValue" class="num">Value${indicator("currentValue")}</th>
-                <th data-sheetsort="neonValue" class="num">Neon Value${indicator("neonValue")}</th>
-                <th data-sheetsort="megaValue" class="num">Mega Value${indicator("megaValue")}</th>
+                <th data-sheetsort="neonValue" class="num" title="Neon value"><span class="b b-n">N</span> Value${indicator("neonValue")}</th>
+                <th data-sheetsort="megaValue" class="num" title="Mega value"><span class="b b-m">M</span> Value${indicator("megaValue")}</th>
                 <th data-sheetsort="category">Category${indicator("category")}</th>
-                <th data-sheetsort="value1dAgo" class="num">Value 1D Ago (${dayLabel(1)})${indicator("value1dAgo")}</th>
+                <th data-sheetsort="type">Type${indicator("type")}</th>
+                <th data-sheetsort="value1dAgo" class="num" title="Value 1 day ago (${dayLabel(1)})">Hist (1D)${indicator("value1dAgo")}</th>
                 <th data-sheetsort="change1d" class="num">1D Change${indicator("change1d")}</th>
                 <th data-sheetsort="change1dPct">1D Trend${indicator("change1dPct")}</th>
-                <th data-sheetsort="value7dAgo" class="num">Value 7D Ago (${dayLabel(7)})${indicator("value7dAgo")}</th>
+                <th data-sheetsort="value7dAgo" class="num" title="Value 7 days ago (${dayLabel(7)})">Hist (7D)${indicator("value7dAgo")}</th>
                 <th data-sheetsort="change7dAbs" class="num">7D Change${indicator("change7dAbs")}</th>
                 <th data-sheetsort="change7d">7D Trend${indicator("change7d")}</th>
                 <th data-sheetsort="lastScrapedAt">Last Updated${indicator("lastScrapedAt")}</th>
@@ -265,12 +334,13 @@
               <tbody></tbody>
             </table>
           </div>`;
-        mountRows(body.querySelector("tbody"), rows, sheetRow);
+        if (rows.length === 0) body.querySelector(".sheet-wrap").outerHTML = emptyView(`No ${typeLabel(typeFilter)} match.`);
+        else mountRows(body.querySelector("tbody"), rows, sheetRow);
         return;
       }
 
       if (tab === "all" || tab === "watchlist") {
-        const subset = tab === "all" ? pets : pets.filter((p) => watch.has(p.slug));
+        const subset = tab === "all" ? pets.filter(inType) : pets.filter((p) => watch.has(p.slug));
         if (tab === "watchlist" && subset.length === 0) {
           body.innerHTML = emptyView("No pets saved yet. Click the ★ next to a pet to add it here.");
           return;
@@ -283,29 +353,48 @@
       }
 
       // Movers: top 15 gainers + top 15 losers by selected range (small, so built in one go)
-      const withChange = pets.filter((p) => p[moverRange] != null && matches(p));
-      const sorted = withChange.sort((a, b) => b[moverRange] - a[moverRange]);
-      const gainers = sorted.slice(0, 15);
-      const losers = sorted.slice(-15).reverse();
-      const label = { change7d: "7 days", change30d: "30 days", change365d: "1 year" }[moverRange];
-      const moversTable = (rows) => rows.length ? tableView(rows.map(petRow).join("")) : emptyView();
+      // Only things that actually went up count as gainers, and only things that went down as losers,
+      // so a small type (e.g. 41 eggs, mostly unchanged) doesn't pad either list with unchanged rows.
+      // Ranked and shown by how much the value changed (e.g. +5 / -2), not by percentage.
+      const withChange = pets.filter((p) => p[moverRange] != null && inType(p) && matches(p));
+      const gainers = withChange.filter((p) => p[moverRange] > 0).sort((a, b) => b[moverRange] - a[moverRange]).slice(0, 15);
+      const losers = withChange.filter((p) => p[moverRange] < 0).sort((a, b) => a[moverRange] - b[moverRange]).slice(0, 15);
+      const RANGES = [["change1d", "1D", "day"], ["change7dAbs", "7D", "7 days"], ["change30dAbs", "30D", "30 days"], ["change365dAbs", "1Y", "year"]];
+      const label = RANGES.find(([k]) => k === moverRange)[2];
+      const what = typeFilter === "all" ? "items" : typeLabel(typeFilter);
+      const change = (n) => n == null ? "" : `<span class="${dirClass(n)}">${n > 0 ? "+" : ""}${nfChange.format(n)}</span>`;
+      const moverRow = (p) => `
+      <tr>
+        <td><button class="star ${watch.has(p.slug) ? "on" : ""}" data-star="${p.slug}" title="Toggle watchlist">★</button></td>
+        <td><a class="pet" href="pet.html?slug=${p.slug}">
+          <img src="https://elvebredd.com${p.image}" alt="" width="32" height="32" loading="lazy" decoding="async" />
+          <span>${p.name}${typeActive() ? "" : ` <span class="type-tag">· ${typeLabel(p.type)}</span>`}</span>
+        </a></td>
+        <td class="num">${fmt(p.currentValue)}</td>
+        ${RANGES.map(([k]) => `<td class="num${k === moverRange ? " sel" : ""}">${change(p[k])}</td>`).join("")}
+      </tr>`;
+      const moversTable = (rows, msg) => rows.length ? `<table class="movers">
+          <thead><tr>
+            <th style="width:30px"></th><th>Pet</th><th class="num">Value</th>
+            ${RANGES.map(([k, short]) => `<th class="num${k === moverRange ? " sel" : ""}">${short}</th>`).join("")}
+          </tr></thead>
+          <tbody>${rows.map(moverRow).join("")}</tbody>
+        </table>` : emptyView(msg);
       body.innerHTML = `
         <div class="subhead">
-          <span>Biggest movers over the last ${label}</span>
+          <span>Biggest value changes over the last ${label}${typeFilter === "all" ? "" : ` · ${typeLabel(typeFilter)}`}</span>
           <div class="seg" id="mover-seg">
-            <button data-mr="change7d" class="${moverRange==='change7d'?'on':''}">7D</button>
-            <button data-mr="change30d" class="${moverRange==='change30d'?'on':''}">30D</button>
-            <button data-mr="change365d" class="${moverRange==='change365d'?'on':''}">1Y</button>
+            ${RANGES.map(([k, short]) => `<button data-mr="${k}" class="${moverRange === k ? "on" : ""}">${short}</button>`).join("")}
           </div>
         </div>
         <div class="movers-grid">
           <div>
             <h2>▲ Top Gainers</h2>
-            ${moversTable(gainers)}
+            ${moversTable(gainers, `No ${what} went up over the last ${label}.`)}
           </div>
           <div>
             <h2>▼ Top Losers</h2>
-            ${moversTable(losers)}
+            ${moversTable(losers, `No ${what} went down over the last ${label}.`)}
           </div>
         </div>`;
     }

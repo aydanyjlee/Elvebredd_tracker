@@ -359,6 +359,7 @@ async function writeIndex(categories) {
       pets.push({
         slug: pet.slug,
         name: pet.name,
+        type: pet.itemType ?? null, // pets | eggs | vehicles | pet wear | food | toys | strollers | gifts | stickers | other
         image: pet.image,
         category: categories?.[pet.name] || null,
         currentValue: def?.currentValue ?? null,
@@ -368,10 +369,12 @@ async function writeIndex(categories) {
         change1d,
         change1dPct: round(change1dPct, 2),
         value7dAgo: def?.comparisons?.["7d"]?.value ?? null,
-        change7dAbs: def?.comparisons?.["7d"]?.change ?? null,
+        change7dAbs: round(def?.comparisons?.["7d"]?.change, 4),
         change7d: round(def?.comparisons?.["7d"]?.percent, 2),     // % change (back-compat)
         change30d: round(def?.comparisons?.["30d"]?.percent, 2),
         change365d: round(def?.comparisons?.["365d"]?.percent, 2),
+        change30dAbs: round(def?.comparisons?.["30d"]?.change, 4),   // value change (Movers tab)
+        change365dAbs: round(def?.comparisons?.["365d"]?.change, 4),
         lastScrapedAt: pet.scrapedAt,
       });
     } catch { /* skip broken file */ }

@@ -20,6 +20,14 @@
     header.pet img { width: 72px; height: 72px; object-fit: contain; }
     header.pet h1 { margin: 0; font-size: 28px; display: inline; }
     .loading { color: var(--mut); padding: 48px 0; }
+    /* Neon / Fly / Ride / Mega badges (colours match Adopt Me trading sites). */
+    .b { display: inline-flex; align-items: center; justify-content: center; width: 1.6em; height: 1.6em; border-radius: 50%; color: #fff; font-weight: 800; font-size: .78em; line-height: 1; letter-spacing: 0; text-transform: none; vertical-align: middle; text-shadow: 0 1px 1px rgba(0,0,0,.25); flex-shrink: 0; }
+    .b + .b { margin-left: 3px; }
+    .b-n { background: #87c33d; }
+    .b-f { background: #2e92c7; }
+    .b-r { background: #e72775; }
+    .b-m { background: #7a2ddb; border-radius: .38em; }
+    .variant { display: inline-flex; align-items: center; gap: 3px; font-size: 1.2em; }
     .err { color: var(--dn); padding: 24px; background: var(--card); border-radius: 8px; }
     .star { background: transparent; border: 0; cursor: pointer; padding: 0 0 0 10px; font-size: 24px; line-height: 1; color: var(--line); vertical-align: middle; }
     .star:hover { color: var(--star); }
@@ -108,6 +116,16 @@
       return `<span class="${n > 0 ? "up" : n < 0 ? "dn" : ""}">${n > 0 ? "+" : ""}${n.toFixed(1)}%</span>`;
     }
     const nf = new Intl.NumberFormat(undefined, { maximumFractionDigits: 2 });
+    // "neon fly ride" -> N F R badges; "default no potion" -> "Normal".
+    const BADGES = { neon: ["n", "N", "Neon"], mega: ["m", "M", "Mega"], fly: ["f", "F", "Fly"], ride: ["r", "R", "Ride"] };
+    function variantHtml(label) {
+      const words = String(label || "").toLowerCase().split(/\s+/);
+      const badges = words.filter((w) => BADGES[w]).map((w) => {
+        const [cls, letter, name] = BADGES[w];
+        return `<span class="b b-${cls}" title="${name}">${letter}</span>`;
+      });
+      return `<span class="variant" title="${label}">${badges.length ? badges.join("") : "Normal"}</span>`;
+    }
     function fmt(n) { return n == null ? "—" : nf.format(n); }
 
     // Derived stats from a variant's chart history (step-series of value changes).
@@ -138,7 +156,7 @@
           <div>
             <h1>${pet.name}</h1>
             <button class="star ${starred ? "on" : ""}" id="star" title="${starred ? "Remove from watchlist" : "Add to watchlist"}">★</button>
-            <div style="color:var(--mut);font-size:13px;margin-top:4px">${selectedVariant.label}</div>
+            <div style="color:var(--mut);font-size:13px;margin-top:4px">${variantHtml(selectedVariant.label)}</div>
           </div>
         </header>
 
@@ -187,7 +205,7 @@
             </div>
           </div>
           <div class="chart-canvas-wrap"><canvas id="chart"></canvas></div>
-          ${selectedVariant.chart.length === 0 ? `<div style="color:var(--mut);font-size:13px;margin-top:10px">No chart history for this variant — switch to <em>default no potion</em> below for the full history.</div>` : ""}
+          ${selectedVariant.chart.length === 0 ? `<div style="color:var(--mut);font-size:13px;margin-top:10px">No chart history for this variant — switch to <em>Normal</em> below for the full history.</div>` : ""}
         </div>
 
         <section>
@@ -197,7 +215,7 @@
             <tbody>
               ${pet.variants.map((v) => `
                 <tr class="selectable ${v.variantCode===selectedVariant.variantCode?"active":""}" data-vc="${v.variantCode}">
-                  <td>${v.label}</td>
+                  <td>${variantHtml(v.label)}</td>
                   <td class="num">${fmt(v.currentValue)}</td>
                   <td class="num" style="color:var(--mut)">${v.chart.length}</td>
                 </tr>
@@ -313,7 +331,7 @@
         pointRadius: 0,
         pointHoverRadius: 4,
         borderWidth: 2,
-        label: selectedVariant.label,
+        label: "Value",
       }];
       if (mode === "value" && stats.ath) {
         const xs = [data[0].x, data[data.length - 1].x];
