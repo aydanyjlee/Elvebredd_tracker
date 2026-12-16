@@ -4,6 +4,10 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Pet — Adopt Me Value Tracker</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link rel="preconnect" href="https://elvebredd.com" />
+  <link rel="preload" as="script" href="https://cdn.jsdelivr.net/npm/chart.js@4.4.6/dist/chart.umd.min.js" />
+  <link rel="preload" as="script" href="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns@3.0.0/dist/chartjs-adapter-date-fns.bundle.min.js" />
   <style>
     :root { color-scheme: light dark; --fg: #1a1a1a; --mut: #666; --up: #188038; --dn: #d93025; --bg: #fafafa; --card: #fff; --line: #e5e5e5; --accent: #188038; --star: #f5a623; }
     @media (prefers-color-scheme: dark) { :root { --fg: #eaeaea; --mut: #999; --bg: #111; --card: #1a1a1a; --line: #2a2a2a; --accent: #4ade80; } }
@@ -15,6 +19,7 @@
     header.pet { display: flex; align-items: center; gap: 18px; margin: 16px 0 24px; }
     header.pet img { width: 72px; height: 72px; object-fit: contain; }
     header.pet h1 { margin: 0; font-size: 28px; display: inline; }
+    .loading { color: var(--mut); padding: 48px 0; }
     .err { color: var(--dn); padding: 24px; background: var(--card); border-radius: 8px; }
     .star { background: transparent; border: 0; cursor: pointer; padding: 0 0 0 10px; font-size: 24px; line-height: 1; color: var(--line); vertical-align: middle; }
     .star:hover { color: var(--star); }
@@ -50,10 +55,8 @@
 </head>
 <body>
   <a href="index.html" class="back">← All pets</a>
-  <div id="root"></div>
+  <div id="root"><div class="loading">Loading…</div></div>
 
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.6/dist/chart.umd.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns@3.0.0/dist/chartjs-adapter-date-fns.bundle.min.js"></script>
   <script type="module">
     const WATCH_KEY = "elve.watchlist.v1";
     const loadWatch = () => new Set(JSON.parse(localStorage.getItem(WATCH_KEY) || "[]"));
@@ -68,9 +71,24 @@
       throw new Error("no slug");
     }
 
+    // Start the data request and the chart library download at the same time. The cards and
+    // tables render as soon as the JSON arrives; the chart fills in once Chart.js is ready.
+    const petReq = fetch(`../data/pets/${encodeURIComponent(slug)}.json`);
+    const loadScript = (src) => new Promise((resolve, reject) => {
+      const s = document.createElement("script");
+      s.src = src;
+      s.onload = resolve;
+      s.onerror = () => reject(new Error(`Couldn't load ${src}`));
+      document.head.append(s);
+    });
+    // Both files are already downloading via <link rel="preload"> in <head>; this just runs them in order.
+    const chartLib = loadScript("https://cdn.jsdelivr.net/npm/chart.js@4.4.6/dist/chart.umd.min.js")
+      .then(() => loadScript("https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns@3.0.0/dist/chartjs-adapter-date-fns.bundle.min.js"));
+    chartLib.catch(() => {});
+
     let pet;
     try {
-      const res = await fetch(`../data/pets/${slug}.json`);
+      const res = await petReq;
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       pet = await res.json();
     } catch (err) {
@@ -89,7 +107,8 @@
       if (n == null) return "";
       return `<span class="${n > 0 ? "up" : n < 0 ? "dn" : ""}">${n > 0 ? "+" : ""}${n.toFixed(1)}%</span>`;
     }
-    function fmt(n) { return n == null ? "—" : Number(n).toLocaleString(undefined, { maximumFractionDigits: 2 }); }
+    const nf = new Intl.NumberFormat(undefined, { maximumFractionDigits: 2 });
+    function fmt(n) { return n == null ? "—" : nf.format(n); }
 
     // Derived stats from a variant's chart history (step-series of value changes).
     function computeStats(variant) {
@@ -115,7 +134,7 @@
       const starred = loadWatch().has(pet.slug);
       root.innerHTML = `
         <header class="pet">
-          <img src="https://elvebredd.com${pet.image}" alt="" />
+          <img src="https://elvebredd.com${pet.image}" alt="" width="72" height="72" fetchpriority="high" />
           <div>
             <h1>${pet.name}</h1>
             <button class="star ${starred ? "on" : ""}" id="star" title="${starred ? "Remove from watchlist" : "Add to watchlist"}">★</button>
@@ -238,9 +257,21 @@
     }
 
     let chart;
+    let waitingForLib = false;
     function drawChart() {
       const canvas = document.getElementById("chart");
       if (!canvas) return;
+      if (!window.Chart) {
+        // Library still downloading: draw once it lands (reads whatever range/mode/variant is current then).
+        if (!waitingForLib) {
+          waitingForLib = true;
+          chartLib.then(drawChart, (err) => {
+            const wrap = document.querySelector(".chart-canvas-wrap");
+            if (wrap) wrap.innerHTML = `<div class="err">${err.message}</div>`;
+          });
+        }
+        return;
+      }
       if (chart) { chart.destroy(); chart = null; }
 
       const now = Date.now();

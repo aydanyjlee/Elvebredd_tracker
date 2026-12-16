@@ -4,6 +4,8 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Adopt Me Value Tracker</title>
+  <link rel="preload" href="../data/index.json" as="fetch" crossorigin />
+  <link rel="preconnect" href="https://elvebredd.com" />
   <style>
     :root { color-scheme: light dark; --fg: #1a1a1a; --mut: #666; --up: #188038; --dn: #d93025; --bg: #fafafa; --card: #fff; --line: #e5e5e5; --accent: #188038; --star: #f5a623; }
     @media (prefers-color-scheme: dark) { :root { --fg: #eaeaea; --mut: #999; --bg: #111; --card: #1a1a1a; --line: #2a2a2a; --accent: #4ade80; } }
@@ -77,16 +79,28 @@
     <button data-tab="sheet">Sheet</button>
   </div>
 
-  <div id="body"></div>
+  <div id="body"><div class="empty">Loading pets…</div></div>
+  <div id="more" aria-hidden="true"></div>
 
   <script type="module">
     const WATCH_KEY = "elve.watchlist.v1";
     const loadWatch = () => new Set(JSON.parse(localStorage.getItem(WATCH_KEY) || "[]"));
     const saveWatch = (s) => localStorage.setItem(WATCH_KEY, JSON.stringify([...s]));
 
-    const res = await fetch(new URL("../data/index.json", location.href));
-    const index = await res.json();
+    const body = document.getElementById("body");
+
+    // Same URL as the <link rel="preload"> in <head>, so this reuses the request already in flight.
+    let index;
+    try {
+      const res = await fetch(new URL("../data/index.json", location.href));
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      index = await res.json();
+    } catch (err) {
+      body.innerHTML = `<div class="empty">Couldn't load data/index.json: ${err.message}</div>`;
+      throw err;
+    }
     const pets = index.pets;
+    for (const p of pets) p._q = p.name.toLowerCase(); // pre-lowercased once, not on every keystroke
     document.getElementById("count").textContent = `${index.count} pets · updated ${new Date(index.generatedAt).toLocaleString()}`;
     document.getElementById("count-all").textContent = pets.length;
 
@@ -97,16 +111,42 @@
     let watch = loadWatch();
     document.getElementById("count-watch").textContent = watch.size;
 
-    const body = document.getElementById("body");
-
+    // One shared formatter: Number#toLocaleString builds a new one on every call, which adds up over thousands of cells.
+    const nf = new Intl.NumberFormat(undefined, { maximumFractionDigits: 2 });
     const pct = (n) => n == null ? "" : `<span class="${n > 0 ? "up" : n < 0 ? "dn" : ""}">${n > 0 ? "+" : ""}${n.toFixed(1)}%</span>`;
-    const fmt = (n) => n == null ? "" : Number(n).toLocaleString(undefined, { maximumFractionDigits: 2 });
+    const fmt = (n) => n == null ? "" : nf.format(n);
+    const matches = (p) => !filter || p._q.includes(filter);
+
+    // ---- batched rows: build the first rows now, the rest as the user scrolls ----
+    const FIRST_ROWS = 80, MORE_ROWS = 200;
+    const sentinel = document.getElementById("more");
+    let pending = null; // { tbody, rows, rowFn, i }
+    const io = new IntersectionObserver((entries) => {
+      if (entries.some((e) => e.isIntersecting)) appendRows(MORE_ROWS);
+    }, { rootMargin: "1500px 0px" });
+
+    function mountRows(tbody, rows, rowFn) {
+      pending = { tbody, rows, rowFn, i: 0 };
+      appendRows(FIRST_ROWS);
+    }
+    function appendRows(n) {
+      if (!pending) return;
+      const { tbody, rows, rowFn } = pending;
+      const end = Math.min(rows.length, pending.i + n);
+      let html = "";
+      for (let i = pending.i; i < end; i++) html += rowFn(rows[i]);
+      tbody.insertAdjacentHTML("beforeend", html);
+      pending.i = end;
+      io.unobserve(sentinel);
+      if (end < rows.length) io.observe(sentinel); // re-observing re-checks, so it keeps filling while the sentinel is near
+      else pending = null;
+    }
 
     const petRow = (p) => `
       <tr>
         <td><button class="star ${watch.has(p.slug) ? "on" : ""}" data-star="${p.slug}" title="Toggle watchlist">★</button></td>
         <td><a class="pet" href="pet.html?slug=${p.slug}">
-          <img src="https://elvebredd.com${p.image}" alt="" loading="lazy" />
+          <img src="https://elvebredd.com${p.image}" alt="" width="32" height="32" loading="lazy" decoding="async" />
           <span>${p.name}</span>
         </a></td>
         <td class="num">${fmt(p.currentValue)}</td>
@@ -115,9 +155,7 @@
         <td class="num">${pct(p.change365d)}</td>
       </tr>`;
 
-    const tableView = (rows, { emptyMsg } = {}) => rows.length === 0
-      ? `<div class="empty">${emptyMsg || "No pets match."}</div>`
-      : `<table>
+    const tableView = (rowsHtml) => `<table>
           <thead><tr>
             <th style="width:30px"></th>
             <th data-sort="name">Pet</th>
@@ -126,27 +164,25 @@
             <th data-sort="change30d" class="num">30d</th>
             <th data-sort="change365d" class="num">1y</th>
           </tr></thead>
-          <tbody>${rows.map(petRow).join("")}</tbody>
+          <tbody>${rowsHtml}</tbody>
         </table>`;
+    const emptyView = (msg) => `<div class="empty">${msg || "No pets match."}</div>`;
 
-    function sortedRows(subset) {
-      return [...subset]
-        .filter((p) => !filter || p.name.toLowerCase().includes(filter))
-        .sort((a, b) => {
-          const av = a[sortKey], bv = b[sortKey];
-          if (av == null && bv == null) return 0;
-          if (av == null) return 1;
-          if (bv == null) return -1;
-          if (typeof av === "string") return sortDir * av.localeCompare(bv);
-          return sortDir * (av - bv);
-        });
+    function comparator(a, b, key, dir) {
+      const av = a[key], bv = b[key];
+      if (av == null && bv == null) return 0;
+      if (av == null) return 1;
+      if (bv == null) return -1;
+      if (typeof av === "string") return dir * av.localeCompare(bv);
+      return dir * (av - bv);
     }
+    const sortedRows = (subset) => subset.filter(matches).sort((a, b) => comparator(a, b, sortKey, sortDir));
 
     // Format "2026-12-15 08:49" from an ISO timestamp.
+    const pad = (n) => String(n).padStart(2, "0");
     function tsFmt(iso) {
       if (!iso) return "";
       const d = new Date(iso);
-      const pad = (n) => String(n).padStart(2, "0");
       return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
     }
     // "Dec 15" style label for the "X days ago" columns.
@@ -169,26 +205,38 @@
       if (ga === 1) return a[key] - b[key];
       return (b.currentValue ?? 0) - (a.currentValue ?? 0);
     }
-    function comparator(a, b, key, dir) {
-      const av = a[key], bv = b[key];
-      if (av == null && bv == null) return 0;
-      if (av == null) return 1;
-      if (bv == null) return -1;
-      if (typeof av === "string") return dir * av.localeCompare(bv);
-      return dir * (av - bv);
-    }
+    const signed = (n) => n == null ? "" : (n > 0 ? "+" : "") + fmt(n);
+    const dirClass = (n) => n > 0 ? "up" : n < 0 ? "dn" : "";
+    const sheetRow = (p) => `
+                  <tr class="${p.change1d > 0 || p.change7dAbs > 0 ? "g-rise" : ""}">
+                    <td><a href="pet.html?slug=${p.slug}">${p.name}</a></td>
+                    <td class="num">${fmt(p.currentValue)}</td>
+                    <td class="num">${fmt(p.neonValue)}</td>
+                    <td class="num">${fmt(p.megaValue)}</td>
+                    <td style="color:var(--mut)">${p.category ?? "—"}</td>
+                    <td class="num">${fmt(p.value1dAgo)}</td>
+                    <td class="num ${dirClass(p.change1d)}">${signed(p.change1d)}</td>
+                    <td>${trendCell(p.change1d, p.change1dPct)}</td>
+                    <td class="num">${fmt(p.value7dAgo)}</td>
+                    <td class="num ${dirClass(p.change7dAbs)}">${signed(p.change7dAbs)}</td>
+                    <td>${trendCell(p.change7dAbs, p.change7d)}</td>
+                    <td style="color:var(--mut)">${tsFmt(p.lastScrapedAt)}</td>
+                  </tr>`;
+    // Doesn't depend on the filter or sort, so work it out once.
+    const anyMoved1D = pets.some((p) => p.change1d != null && p.change1d !== 0);
 
     function render() {
+      pending = null;
+      io.unobserve(sentinel);
       document.getElementById("count-watch").textContent = watch.size;
       document.querySelectorAll("#tabs button").forEach((b) => b.classList.toggle("on", b.dataset.tab === tab));
       document.body.classList.toggle("wide", tab === "sheet");
 
       if (tab === "sheet") {
         // If nothing moved in the last 24h, fall back to 7D movers so the view isn't just value-sorted.
-        const anyMoved1D = pets.some((p) => p.change1d != null && p.change1d !== 0);
         const activeMoverKey = anyMoved1D ? "change1d" : "change7dAbs";
-        const rows = [...pets]
-          .filter((p) => !filter || p.name.toLowerCase().includes(filter))
+        const rows = pets
+          .filter(matches)
           .sort((a, b) => sheetSort ? comparator(a, b, sheetSort.key, sheetSort.dir) : moverSort(a, b, activeMoverKey));
         const indicator = (k) => sheetSort?.key === k ? (sheetSort.dir === 1 ? " ▲" : " ▼") : "";
         const sortNote = sheetSort
@@ -214,101 +262,122 @@
                 <th data-sheetsort="change7d">7D Trend${indicator("change7d")}</th>
                 <th data-sheetsort="lastScrapedAt">Last Updated${indicator("lastScrapedAt")}</th>
               </tr></thead>
-              <tbody>
-                ${rows.map((p) => `
-                  <tr class="${p.change1d > 0 || p.change7dAbs > 0 ? "g-rise" : ""}">
-                    <td><a href="pet.html?slug=${p.slug}">${p.name}</a></td>
-                    <td class="num">${fmt(p.currentValue)}</td>
-                    <td class="num">${fmt(p.neonValue)}</td>
-                    <td class="num">${fmt(p.megaValue)}</td>
-                    <td style="color:var(--mut)">${p.category ?? "—"}</td>
-                    <td class="num">${fmt(p.value1dAgo)}</td>
-                    <td class="num ${p.change1d > 0 ? "up" : p.change1d < 0 ? "dn" : ""}">${p.change1d == null ? "" : (p.change1d > 0 ? "+" : "") + fmt(p.change1d)}</td>
-                    <td>${trendCell(p.change1d, p.change1dPct)}</td>
-                    <td class="num">${fmt(p.value7dAgo)}</td>
-                    <td class="num ${p.change7dAbs > 0 ? "up" : p.change7dAbs < 0 ? "dn" : ""}">${p.change7dAbs == null ? "" : (p.change7dAbs > 0 ? "+" : "") + fmt(p.change7dAbs)}</td>
-                    <td>${trendCell(p.change7dAbs, p.change7d)}</td>
-                    <td style="color:var(--mut)">${tsFmt(p.lastScrapedAt)}</td>
-                  </tr>
-                `).join("")}
-              </tbody>
+              <tbody></tbody>
             </table>
           </div>`;
-        body.querySelectorAll("th[data-sheetsort]").forEach((th) => {
-          th.addEventListener("click", () => {
-            const key = th.dataset.sheetsort;
-            if (sheetSort?.key === key) sheetSort.dir = -sheetSort.dir;
-            else sheetSort = { key, dir: key === "name" || key === "category" ? 1 : -1 };
-            render();
-          });
-        });
-        body.querySelector("#reset-sort")?.addEventListener("click", (e) => {
-          e.preventDefault(); sheetSort = null; render();
-        });
+        mountRows(body.querySelector("tbody"), rows, sheetRow);
         return;
       }
 
-      if (tab === "all") {
-        body.innerHTML = tableView(sortedRows(pets));
-      } else if (tab === "watchlist") {
-        const subset = pets.filter((p) => watch.has(p.slug));
-        body.innerHTML = subset.length === 0
-          ? `<div class="empty">No pets saved yet. Click the ★ next to a pet to add it here.</div>`
-          : tableView(sortedRows(subset));
-      } else {
-        // Movers: top 15 gainers + top 15 losers by selected range
-        const withChange = pets.filter((p) => p[moverRange] != null && !filter || (p.name.toLowerCase().includes(filter) && p[moverRange] != null));
-        const sorted = [...withChange].sort((a, b) => b[moverRange] - a[moverRange]);
-        const gainers = sorted.slice(0, 15);
-        const losers = sorted.slice(-15).reverse();
-        const label = { change7d: "7 days", change30d: "30 days", change365d: "1 year" }[moverRange];
-        body.innerHTML = `
-          <div class="subhead">
-            <span>Biggest movers over the last ${label}</span>
-            <div class="seg" id="mover-seg">
-              <button data-mr="change7d" class="${moverRange==='change7d'?'on':''}">7D</button>
-              <button data-mr="change30d" class="${moverRange==='change30d'?'on':''}">30D</button>
-              <button data-mr="change365d" class="${moverRange==='change365d'?'on':''}">1Y</button>
-            </div>
-          </div>
-          <div class="movers-grid">
-            <div>
-              <h2>▲ Top Gainers</h2>
-              ${tableView(gainers)}
-            </div>
-            <div>
-              <h2>▼ Top Losers</h2>
-              ${tableView(losers)}
-            </div>
-          </div>`;
-        document.getElementById("mover-seg").addEventListener("click", (e) => {
-          const mr = e.target.dataset?.mr;
-          if (!mr) return;
-          moverRange = mr; render();
-        });
+      if (tab === "all" || tab === "watchlist") {
+        const subset = tab === "all" ? pets : pets.filter((p) => watch.has(p.slug));
+        if (tab === "watchlist" && subset.length === 0) {
+          body.innerHTML = emptyView("No pets saved yet. Click the ★ next to a pet to add it here.");
+          return;
+        }
+        const rows = sortedRows(subset);
+        if (rows.length === 0) { body.innerHTML = emptyView(); return; }
+        body.innerHTML = tableView("");
+        mountRows(body.querySelector("tbody"), rows, petRow);
+        return;
       }
 
-      // Wire up stars + sortable headers (fresh each render)
-      body.querySelectorAll("button.star").forEach((b) => {
-        b.addEventListener("click", (e) => {
-          e.preventDefault(); e.stopPropagation();
-          const slug = b.dataset.star;
-          if (watch.has(slug)) watch.delete(slug); else watch.add(slug);
-          saveWatch(watch); render();
-        });
-      });
-      body.querySelectorAll("th[data-sort]").forEach((th) => {
-        th.addEventListener("click", () => {
-          const k = th.dataset.sort;
-          sortDir = sortKey === k ? -sortDir : (k === "name" ? 1 : -1);
-          sortKey = k; render();
-        });
-      });
+      // Movers: top 15 gainers + top 15 losers by selected range (small, so built in one go)
+      const withChange = pets.filter((p) => p[moverRange] != null && matches(p));
+      const sorted = withChange.sort((a, b) => b[moverRange] - a[moverRange]);
+      const gainers = sorted.slice(0, 15);
+      const losers = sorted.slice(-15).reverse();
+      const label = { change7d: "7 days", change30d: "30 days", change365d: "1 year" }[moverRange];
+      const moversTable = (rows) => rows.length ? tableView(rows.map(petRow).join("")) : emptyView();
+      body.innerHTML = `
+        <div class="subhead">
+          <span>Biggest movers over the last ${label}</span>
+          <div class="seg" id="mover-seg">
+            <button data-mr="change7d" class="${moverRange==='change7d'?'on':''}">7D</button>
+            <button data-mr="change30d" class="${moverRange==='change30d'?'on':''}">30D</button>
+            <button data-mr="change365d" class="${moverRange==='change365d'?'on':''}">1Y</button>
+          </div>
+        </div>
+        <div class="movers-grid">
+          <div>
+            <h2>▲ Top Gainers</h2>
+            ${moversTable(gainers)}
+          </div>
+          <div>
+            <h2>▼ Top Losers</h2>
+            ${moversTable(losers)}
+          </div>
+        </div>`;
     }
 
+    // One click listener for everything inside #body, instead of one per star / header on every render.
+    body.addEventListener("click", (e) => {
+      const star = e.target.closest("button.star");
+      if (star) {
+        e.preventDefault(); e.stopPropagation();
+        const slug = star.dataset.star;
+        if (watch.has(slug)) watch.delete(slug); else watch.add(slug);
+        saveWatch(watch);
+        if (tab === "watchlist") { render(); return; }
+        // Elsewhere just flip the star in place; no need to rebuild the table.
+        const on = watch.has(slug);
+        body.querySelectorAll(`button.star[data-star="${CSS.escape(slug)}"]`).forEach((b) => b.classList.toggle("on", on));
+        document.getElementById("count-watch").textContent = watch.size;
+        return;
+      }
+      const th = e.target.closest("th[data-sort]");
+      if (th) {
+        const k = th.dataset.sort;
+        sortDir = sortKey === k ? -sortDir : (k === "name" ? 1 : -1);
+        sortKey = k; render();
+        return;
+      }
+      const sth = e.target.closest("th[data-sheetsort]");
+      if (sth) {
+        const key = sth.dataset.sheetsort;
+        if (sheetSort?.key === key) sheetSort.dir = -sheetSort.dir;
+        else sheetSort = { key, dir: key === "name" || key === "category" ? 1 : -1 };
+        render();
+        return;
+      }
+      if (e.target.closest("#reset-sort")) {
+        e.preventDefault(); sheetSort = null; render();
+        return;
+      }
+      const mr = e.target.closest("[data-mr]")?.dataset.mr;
+      if (mr) { moverRange = mr; render(); }
+    });
+
+    // Warm the cache for a pet page as soon as the pointer or keyboard focus lands on its link.
+    const warmed = new Set();
+    const warm = (e) => {
+      const a = e.target.closest?.('a[href^="pet.html?slug="]');
+      if (!a) return;
+      const slug = new URL(a.href).searchParams.get("slug");
+      if (!slug || warmed.has(slug)) return;
+      warmed.add(slug);
+      fetch(new URL(`../data/pets/${encodeURIComponent(slug)}.json`, location.href), { priority: "low" }).catch(() => warmed.delete(slug));
+    };
+    body.addEventListener("pointerover", warm);
+    body.addEventListener("focusin", warm);
+    // Fetch the pet page's chart library in idle time, so opening any pet doesn't wait on it.
+    (window.requestIdleCallback || ((cb) => setTimeout(cb, 1500)))(() => {
+      for (const href of [
+        "https://cdn.jsdelivr.net/npm/chart.js@4.4.6/dist/chart.umd.min.js",
+        "https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns@3.0.0/dist/chartjs-adapter-date-fns.bundle.min.js",
+      ]) {
+        const l = document.createElement("link");
+        l.rel = "prefetch"; l.as = "script"; l.href = href;
+        document.head.append(l);
+      }
+    });
+
+    // Re-filter at most once per short pause in typing, not on every keystroke.
+    let searchTimer;
     document.getElementById("q").addEventListener("input", (e) => {
-      filter = e.target.value.toLowerCase();
-      render();
+      clearTimeout(searchTimer);
+      const v = e.target.value.toLowerCase();
+      searchTimer = setTimeout(() => { filter = v; render(); }, 80);
     });
     document.getElementById("tabs").addEventListener("click", (e) => {
       const t = e.target.closest("button[data-tab]")?.dataset.tab;

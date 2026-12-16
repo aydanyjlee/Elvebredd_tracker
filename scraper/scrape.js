@@ -353,7 +353,7 @@ async function writeIndex(categories) {
       for (const p of chart) if (p.ts <= dayAgo) value1dAgo = p.value;
       // If every point is within the last 24h, treat the oldest as the baseline.
       if (value1dAgo == null && chart.length > 0) value1dAgo = chart[0].value;
-      const change1d = (def?.currentValue != null && value1dAgo != null) ? def.currentValue - value1dAgo : null;
+      const change1d = (def?.currentValue != null && value1dAgo != null) ? round(def.currentValue - value1dAgo, 4) : null;
       const change1dPct = (change1d != null && value1dAgo) ? (change1d / value1dAgo) * 100 : null;
 
       pets.push({
@@ -366,22 +366,38 @@ async function writeIndex(categories) {
         megaValue: mega?.currentValue ?? null,
         value1dAgo,
         change1d,
-        change1dPct,
+        change1dPct: round(change1dPct, 2),
         value7dAgo: def?.comparisons?.["7d"]?.value ?? null,
         change7dAbs: def?.comparisons?.["7d"]?.change ?? null,
-        change7d: def?.comparisons?.["7d"]?.percent ?? null,     // % change (back-compat)
-        change30d: def?.comparisons?.["30d"]?.percent ?? null,
-        change365d: def?.comparisons?.["365d"]?.percent ?? null,
+        change7d: round(def?.comparisons?.["7d"]?.percent, 2),     // % change (back-compat)
+        change30d: round(def?.comparisons?.["30d"]?.percent, 2),
+        change365d: round(def?.comparisons?.["365d"]?.percent, 2),
         lastScrapedAt: pet.scrapedAt,
       });
     } catch { /* skip broken file */ }
   }
   pets.sort((a, b) => a.name.localeCompare(b.name));
-  await writeJson(path.join(DATA_DIR, "index.json"), {
+  await writeIndexJson(path.join(DATA_DIR, "index.json"), {
     generatedAt: new Date().toISOString(),
     count: pets.length,
     pets,
   });
+}
+
+// Round to `dp` decimals; keeps null/undefined as null. Percentages only show 1 decimal in the UI,
+// so carrying 15 digits just makes index.json bigger for the site to download.
+function round(x, dp) {
+  if (x == null || !Number.isFinite(x)) return x ?? null;
+  const m = 10 ** dp;
+  return Math.round(x * m) / m;
+}
+
+// index.json is fetched by every visitor, so write it compactly: one pet per line.
+// That's ~30% smaller than pretty-printing and still gives line-by-line git diffs.
+async function writeIndexJson(file, { generatedAt, count, pets }) {
+  await fs.mkdir(path.dirname(file), { recursive: true });
+  const rows = pets.map((p) => JSON.stringify(p)).join(",\n");
+  await fs.writeFile(file, `{"generatedAt":${JSON.stringify(generatedAt)},"count":${count},"pets":[\n${rows}\n]}\n`);
 }
 
 async function readJson(file, fallback) {
