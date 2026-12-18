@@ -4,24 +4,24 @@
   "name": "Strawberry Plushie Rider",
   "image": "/images/pets/Strawberry Plushie Rider.png",
   "itemType": "pet wear",
-  "scrapedAt": "2026-12-16T13:29:54.587Z",
+  "scrapedAt": "2026-12-18T05:11:29.771Z",
   "variants": [
     {
       "id": "10358",
       "variantCode": 0,
       "mutation": "",
       "label": "default no potion",
-      "currentValue": 114,
+      "currentValue": 120,
       "comparisons": {
         "7d": {
           "value": 110,
-          "change": 4,
-          "percent": 3.6363636363636362
+          "change": 10,
+          "percent": 9.090909090909092
         },
         "30d": {
           "value": 110,
-          "change": 4,
-          "percent": 3.6363636363636362
+          "change": 10,
+          "percent": 9.090909090909092
         },
         "365d": {
           "value": null,
@@ -104,11 +104,24 @@
           "ts": 1797290628792,
           "value": 114,
           "batchId": "2433"
+        },
+        {
+          "ts": 1797554116462,
+          "value": 120,
+          "batchId": "2436"
         }
       ],
       "history": [
         {
-          "id": "11209782",
+          "id": "11891107",
+          "batchId": "2436",
+          "previousValue": 114,
+          "newValue": 120,
+          "change": 6,
+          "effectiveAt": "2026-12-18T00:35:16.462+00:00"
+        },
+        {
+          "id": "11890299",
           "batchId": "2433",
           "previousValue": 110,
           "newValue": 114,
@@ -116,20 +129,12 @@
           "effectiveAt": "2026-12-14T23:23:48.792+00:00"
         },
         {
-          "id": "11166774",
+          "id": "11847291",
           "batchId": "2298",
           "previousValue": 120,
           "newValue": 110,
           "change": -10,
           "effectiveAt": "2026-09-02T13:15:13+00:00"
-        },
-        {
-          "id": "11160092",
-          "batchId": "2277",
-          "previousValue": 140,
-          "newValue": 120,
-          "change": -20,
-          "effectiveAt": "2026-08-20T00:57:02+00:00"
         }
       ]
     }

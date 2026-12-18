@@ -4,29 +4,29 @@
   "name": "Rainbow Maker",
   "image": "/images/pets/Rainbow Maker.png",
   "itemType": "pet wear",
-  "scrapedAt": "2026-12-16T13:29:54.977Z",
+  "scrapedAt": "2026-12-18T05:11:29.879Z",
   "variants": [
     {
       "id": "6843",
       "variantCode": 0,
       "mutation": "",
       "label": "default no potion",
-      "currentValue": 86,
+      "currentValue": 89,
       "comparisons": {
         "7d": {
-          "value": 79,
-          "change": 7,
-          "percent": 8.860759493670885
+          "value": 80,
+          "change": 9,
+          "percent": 11.25
         },
         "30d": {
           "value": 72.5,
-          "change": 13.5,
-          "percent": 18.620689655172416
+          "change": 16.5,
+          "percent": 22.758620689655174
         },
         "365d": {
           "value": 45,
-          "change": 41,
-          "percent": 91.11111111111111
+          "change": 44,
+          "percent": 97.77777777777777
         }
       },
       "chart": [
@@ -354,11 +354,24 @@
           "ts": 1797391126668,
           "value": 86,
           "batchId": "2434"
+        },
+        {
+          "ts": 1797554116462,
+          "value": 89,
+          "batchId": "2436"
         }
       ],
       "history": [
         {
-          "id": "11209984",
+          "id": "11891027",
+          "batchId": "2436",
+          "previousValue": 86,
+          "newValue": 89,
+          "change": 3,
+          "effectiveAt": "2026-12-18T00:35:16.462+00:00"
+        },
+        {
+          "id": "11890576",
           "batchId": "2434",
           "previousValue": 84,
           "newValue": 86,
@@ -366,20 +379,12 @@
           "effectiveAt": "2026-12-16T03:18:46.668+00:00"
         },
         {
-          "id": "11209710",
+          "id": "11890227",
           "batchId": "2433",
           "previousValue": 82,
           "newValue": 84,
           "change": 2,
           "effectiveAt": "2026-12-14T23:23:48.792+00:00"
-        },
-        {
-          "id": "11209247",
-          "batchId": "2432",
-          "previousValue": 81,
-          "newValue": 82,
-          "change": 1,
-          "effectiveAt": "2026-12-13T20:49:08.125+00:00"
         }
       ]
     }

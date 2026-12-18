@@ -4,29 +4,29 @@
   "name": "Royal Moon Egg",
   "image": "/images/pets/Royal Moon Egg.png",
   "itemType": "eggs",
-  "scrapedAt": "2026-12-16T13:29:20.254Z",
+  "scrapedAt": "2026-12-18T05:10:56.327Z",
   "variants": [
     {
       "id": "6893",
       "variantCode": 0,
       "mutation": "",
       "label": "default no potion",
-      "currentValue": 0.4,
+      "currentValue": 0.67,
       "comparisons": {
         "7d": {
           "value": 0.4,
-          "change": 0,
-          "percent": 0
+          "change": 0.27,
+          "percent": 67.5
         },
         "30d": {
           "value": 0.4,
-          "change": 0,
-          "percent": 0
+          "change": 0.27,
+          "percent": 67.5
         },
         "365d": {
           "value": 0.4,
-          "change": 0,
-          "percent": 0
+          "change": 0.27,
+          "percent": 67.5
         }
       },
       "chart": [
@@ -39,11 +39,24 @@
           "ts": 1749047443760,
           "value": 0.4,
           "batchId": "1034"
+        },
+        {
+          "ts": 1797554116462,
+          "value": 0.67,
+          "batchId": "2436"
         }
       ],
       "history": [
         {
-          "id": "11029754",
+          "id": "11891030",
+          "batchId": "2436",
+          "previousValue": 0.4,
+          "newValue": 0.67,
+          "change": 0.27,
+          "effectiveAt": "2026-12-18T00:35:16.462+00:00"
+        },
+        {
+          "id": "11710271",
           "batchId": "1034",
           "previousValue": 0.75,
           "newValue": 0.4,
@@ -51,7 +64,7 @@
           "effectiveAt": "2025-06-04T14:30:43.76+00:00"
         },
         {
-          "id": "11017237",
+          "id": "11697754",
           "batchId": "775",
           "previousValue": null,
           "newValue": 0.75,
