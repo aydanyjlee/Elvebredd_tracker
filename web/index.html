@@ -82,11 +82,25 @@
 
     /* Sheet tab — compact, wide, movers-first like the Google Sheet. */
     .sheet-wrap { overflow-x: auto; }
-    table.sheet { font-size: 12px; min-width: 1200px; }
-    table.sheet th, table.sheet td { padding: 6px 10px; white-space: nowrap; }
-    table.sheet th { position: sticky; top: 0; background: var(--card); z-index: 1; }
-    table.sheet tr.g-rise td:nth-child(8), table.sheet tr.g-rise td:nth-child(9) { background: color-mix(in srgb, var(--card) 85%, #3d3520); }
-    table.sheet tr.g-rise td:nth-child(11), table.sheet tr.g-rise td:nth-child(12) { background: color-mix(in srgb, var(--card) 85%, #1f2f4a); }
+    /* Columns are only as wide as their content; the table sits in the middle when the screen is wider. */
+    table.sheet { width: auto; margin-inline: auto; font-size: 12px; border-collapse: separate; border-spacing: 0; overflow: visible; }
+    table.sheet th, table.sheet td { padding: 5px 9px; white-space: nowrap; }
+    table.sheet th { position: sticky; top: 0; background: var(--card); z-index: 2; }
+    table.sheet th.num { text-align: right; }
+    /* Every other row a touch lighter. Cells read the row colour so the frozen Name cell matches its row. */
+    table.sheet tbody tr { --row: var(--card); }
+    table.sheet tbody tr:nth-child(even) { --row: color-mix(in srgb, var(--card) 93%, var(--fg)); }
+    table.sheet tbody tr:hover { --row: color-mix(in srgb, var(--card) 84%, var(--fg)); }
+    table.sheet td { background: var(--row); }
+    table.sheet tr.g-rise td.hl-1d { background: color-mix(in srgb, var(--row) 85%, #3d3520); }
+    table.sheet tr.g-rise td.hl-7d { background: color-mix(in srgb, var(--row) 85%, #1f2f4a); }
+    /* Name column stays put when scrolling sideways on small screens. */
+    table.sheet th:first-child, table.sheet td:first-child { position: sticky; left: 0; z-index: 1; box-shadow: inset -1px 0 0 var(--line); }
+    table.sheet th:first-child { z-index: 3; }
+    table.sheet thead th:first-child { border-top-left-radius: 8px; }
+    table.sheet thead th:last-child { border-top-right-radius: 8px; }
+    table.sheet tbody tr:last-child td:first-child { border-bottom-left-radius: 8px; }
+    table.sheet tbody tr:last-child td:last-child { border-bottom-right-radius: 8px; }
     .trend { display: inline-block; }
   </style>
 </head>
@@ -281,13 +295,12 @@
                     <td class="num">${fmt(p.neonValue)}</td>
                     <td class="num">${fmt(p.megaValue)}</td>
                     <td style="color:var(--mut)">${p.category ?? "—"}</td>
-                    <td style="color:var(--mut)">${typeLabel(p.type)}</td>
                     <td class="num">${fmt(p.value1dAgo)}</td>
-                    <td class="num ${dirClass(p.change1d)}">${signed(p.change1d)}</td>
-                    <td>${trendCell(p.change1d, p.change1dPct)}</td>
+                    <td class="num hl-1d ${dirClass(p.change1d)}">${signed(p.change1d)}</td>
+                    <td class="hl-1d">${trendCell(p.change1d, p.change1dPct)}</td>
                     <td class="num">${fmt(p.value7dAgo)}</td>
-                    <td class="num ${dirClass(p.change7dAbs)}">${signed(p.change7dAbs)}</td>
-                    <td>${trendCell(p.change7dAbs, p.change7d)}</td>
+                    <td class="num hl-7d ${dirClass(p.change7dAbs)}">${signed(p.change7dAbs)}</td>
+                    <td class="hl-7d">${trendCell(p.change7dAbs, p.change7d)}</td>
                     <td style="color:var(--mut)">${tsFmt(p.lastScrapedAt)}</td>
                   </tr>`;
     // Doesn't depend on the filter or sort, so work it out once.
@@ -323,7 +336,6 @@
                 <th data-sheetsort="neonValue" class="num" title="Neon value"><span class="b b-n">N</span> Value${indicator("neonValue")}</th>
                 <th data-sheetsort="megaValue" class="num" title="Mega value"><span class="b b-m">M</span> Value${indicator("megaValue")}</th>
                 <th data-sheetsort="category">Category${indicator("category")}</th>
-                <th data-sheetsort="type">Type${indicator("type")}</th>
                 <th data-sheetsort="value1dAgo" class="num" title="Value 1 day ago (${dayLabel(1)})">Hist (1D)${indicator("value1dAgo")}</th>
                 <th data-sheetsort="change1d" class="num">1D Change${indicator("change1d")}</th>
                 <th data-sheetsort="change1dPct">1D Trend${indicator("change1dPct")}</th>

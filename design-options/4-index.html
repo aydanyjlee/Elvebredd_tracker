@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8" />
+<title>Index</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;900&display=block" rel="stylesheet" />
+<style>
+  :root { --bg: #f6f5f1; --ink: #121212; --soft: #77756f; --rule: #121212; --hair: #dcd9d1; --sig: #ff4f00; --up: #0b7a3e; --dn: #d4351c; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: "Archivo", sans-serif; font-variant-numeric: tabular-nums; display: grid; grid-template-columns: 250px minmax(0, 1fr); min-height: 100vh; }
+  aside { border-right: 1px solid var(--rule); padding: 28px 24px; display: flex; flex-direction: column; gap: 34px; }
+  .mark { font-weight: 900; font-size: 30px; line-height: .92; letter-spacing: -1.2px; }
+  .mark img { width: 42px; height: 42px; display: block; margin-bottom: 12px; }
+  .mark span { color: var(--sig); }
+  .grp h4 { margin: 0 0 8px; font-size: 11px; font-weight: 500; letter-spacing: 1.5px; text-transform: uppercase; color: var(--soft); }
+  .grp a { display: flex; justify-content: space-between; padding: 5px 0 5px 12px; font-size: 15px; color: var(--ink); text-decoration: none; border-left: 3px solid transparent; margin-left: -12px; }
+  .grp a.on { border-left-color: var(--sig); font-weight: 700; }
+  .grp a span:last-child { color: var(--soft); font-size: 13px; }
+  main { padding: 28px 44px 40px; }
+  .head { display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--rule); padding-bottom: 16px; }
+  .head .crumb { font-size: 14px; color: var(--soft); }
+  .head .crumb b { color: var(--ink); }
+  .head input { width: 340px; border: 1px solid var(--rule); background: transparent; padding: 10px 12px; font: 15px "Archivo", sans-serif; }
+  .stats { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; border-bottom: 1px solid var(--rule); }
+  .stats > div { padding: 22px 22px 20px 0; }
+  .stats > div + div { border-left: 1px solid var(--hair); padding-left: 22px; }
+  .stats .lbl { font-size: 12px; text-transform: uppercase; letter-spacing: 1px; color: var(--soft); }
+  .stats .num { font-size: 64px; font-weight: 900; letter-spacing: -1px; line-height: 1; margin-top: 10px; }
+  .stats .num.sm { font-size: 40px; letter-spacing: -.5px; }
+  .stats .sub { font-size: 13px; color: var(--soft); margin-top: 6px; }
+  table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+  th { font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: 1px; color: var(--soft); text-align: right; padding: 14px 0 10px 20px; border-bottom: 1px solid var(--rule); }
+  th:nth-child(-n+2) { text-align: left; padding-left: 0; }
+  th.sort { color: var(--sig); }
+  td { padding: 10px 0 10px 20px; border-bottom: 1px solid var(--hair); text-align: right; font-size: 16px; }
+  td.rk { text-align: left; padding-left: 0; width: 52px; font-weight: 700; color: var(--soft); font-size: 14px; }
+  td.nm { text-align: left; padding-left: 0; }
+  td.nm div { display: flex; align-items: center; gap: 14px; font-weight: 500; }
+  td.nm img { width: 36px; height: 36px; object-fit: contain; }
+  td.nm small { color: var(--soft); font-weight: 400; font-size: 13px; }
+  td.v { font-weight: 700; font-size: 20px; letter-spacing: -.3px; }
+  .up { color: var(--up); } .dn { color: var(--dn); } .flat { color: var(--soft); }
+</style></head>
+<body>
+<script type="module">
+  import { load } from "./data.js";
+  const D = await load();
+  const { img, nf, pct, cls } = D;
+  const top = D.byVal.slice(0, 13);
+  const rose = D.P.filter((p) => p.change7dAbs > 0).length, fell = D.P.filter((p) => p.change7dAbs < 0).length;
+  const best = D.gain[0];
+  document.body.innerHTML = `
+    <aside>
+      <div class="mark"><img src="${D.mascot}" alt="">Adopt Me<br>Value<br>Index<span>.</span></div>
+      <div class="grp"><h4>View</h4>
+        <a class="on"><span>All items</span><span>${nf.format(D.d.count)}</span></a><a><span>Watchlist</span><span>0</span></a><a><span>Movers</span><span></span></a><a><span>Sheet</span><span></span></a></div>
+      <div class="grp"><h4>Type</h4>
+        <a class="on"><span>All types</span><span>${nf.format(D.d.count)}</span></a>${D.types.map(([t, n]) => `<a><span>${D.label[t]}</span><span>${n}</span></a>`).join("")}</div>
+    </aside>
+    <main>
+      <div class="head"><div class="crumb"><b>All items</b> · All types · updated 16 Dec 2026, 10:04</div><input placeholder="Search by name"></div>
+      <div class="stats">
+        <div><div class="lbl">Items tracked</div><div class="num">${nf.format(D.d.count)}</div><div class="sub">from Elvebredd, daily</div></div>
+        <div><div class="lbl">Rose this week</div><div class="num sm up">${rose}</div><div class="sub">items up in value</div></div>
+        <div><div class="lbl">Fell this week</div><div class="num sm dn">${fell}</div><div class="sub">items down in value</div></div>
+        <div><div class="lbl">Top climber</div><div class="num sm">+${nf.format(best.change7dAbs)}</div><div class="sub">${best.name}</div></div>
+      </div>
+      <table><thead><tr><th>No.</th><th>Item</th><th class="sort">Value ↓</th><th>7 days</th><th>30 days</th><th>1 year</th></tr></thead>
+      <tbody>${top.map((p, i) => `<tr><td class="rk">${String(i + 1).padStart(2, "0")}</td>
+        <td class="nm"><div><img src="${img(p)}" alt=""><span>${p.name} <small>${D.label[p.type]}</small></span></div></td>
+        <td class="v">${nf.format(p.currentValue)}</td>
+        <td class="${cls(p.change7d)}">${pct(p.change7d)}</td>
+        <td class="${cls(p.change30d)}">${pct(p.change30d)}</td>
+        <td class="${cls(p.change365d)}">${pct(p.change365d)}</td></tr>`).join("")}</tbody></table>
+    </main>`;
+</script></body></html>

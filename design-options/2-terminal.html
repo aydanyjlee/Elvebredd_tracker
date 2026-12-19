@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8" />
+<title>Terminal</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=block" rel="stylesheet" />
+<style>
+  :root { --bg: #0d0c0a; --panel: #13120f; --rule: #34302a; --fg: #e9dfcc; --dim: #8a8172; --amber: #ffb43a; --up: #7fd88f; --dn: #ff6e5a; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 13px/1.45 "JetBrains Mono", monospace; }
+  .tape { display: flex; gap: 28px; white-space: nowrap; overflow: hidden; padding: 7px 18px; border-bottom: 1px solid var(--rule); color: var(--dim); font-size: 12px; }
+  .tape b { color: var(--fg); font-weight: 500; }
+  .bar { display: flex; align-items: center; gap: 18px; padding: 14px 18px; border-bottom: 1px solid var(--rule); }
+  .logo { color: var(--amber); font-weight: 700; letter-spacing: 1px; display: flex; align-items: center; gap: 10px; }
+  .logo img { width: 26px; height: 26px; image-rendering: pixelated; }
+  .cmd { flex: 1; display: flex; align-items: center; gap: 8px; border: 1px solid var(--rule); padding: 7px 10px; background: var(--panel); color: var(--dim); }
+  .cmd .p { color: var(--amber); }
+  .cmd .cur { display: inline-block; width: 8px; height: 15px; background: var(--amber); }
+  .keys { display: flex; gap: 2px; }
+  .keys span { padding: 4px 10px; color: var(--dim); }
+  .keys span i { font-style: normal; color: var(--amber); margin-right: 6px; }
+  .keys span.on { background: var(--amber); color: var(--bg); font-weight: 700; }
+  .keys span.on i { color: var(--bg); }
+  .grid { display: grid; grid-template-columns: minmax(0, 1fr) 420px; }
+  .pane { border-right: 1px solid var(--rule); }
+  .pane:last-child { border-right: 0; }
+  .ph { display: flex; justify-content: space-between; padding: 8px 18px; border-bottom: 1px solid var(--rule); color: var(--amber); font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; }
+  .ph span:last-child { color: var(--dim); }
+  .filters { padding: 8px 18px; border-bottom: 1px solid var(--rule); color: var(--dim); font-size: 12px; }
+  .filters span { margin-right: 14px; }
+  .filters span.on { color: var(--fg); }
+  .filters span.on::before { content: "["; color: var(--amber); } .filters span.on::after { content: "]"; color: var(--amber); }
+  table { width: 100%; border-collapse: collapse; }
+  th { text-align: right; font-weight: 400; color: var(--dim); font-size: 11px; padding: 7px 18px 7px 0; border-bottom: 1px solid var(--rule); letter-spacing: 1px; }
+  th:first-child, th:nth-child(2) { text-align: left; }
+  td { padding: 6px 18px 6px 0; border-bottom: 1px dotted #24211c; text-align: right; white-space: nowrap; }
+  td:first-child { color: var(--dim); text-align: right; width: 44px; padding-left: 18px; padding-right: 12px; }
+  td.nm { text-align: left; display: flex; align-items: center; gap: 10px; }
+  td.nm img { width: 20px; height: 20px; object-fit: contain; image-rendering: pixelated; }
+  tr.sel td { background: #2a2214; } tr.sel td:first-child { color: var(--amber); }
+  .up { color: var(--up); } .dn { color: var(--dn); } .flat { color: var(--dim); }
+  .mv { display: grid; grid-template-columns: 1fr 64px 120px; gap: 10px; align-items: center; padding: 6px 18px; border-bottom: 1px dotted #24211c; }
+  .mv .b { height: 9px; }
+  .mv .b i { display: block; height: 100%; }
+  .mv .n { text-align: right; }
+  .status { position: fixed; bottom: 0; left: 0; right: 0; display: flex; gap: 26px; padding: 6px 18px; background: var(--amber); color: var(--bg); font-size: 12px; font-weight: 500; }
+  .status span:last-child { margin-left: auto; }
+</style></head>
+<body><div id="app"></div>
+<script type="module">
+  import { load } from "./data.js";
+  const D = await load();
+  const { img, nf, pct, cls } = D;
+  const sgn = (n) => (n > 0 ? "+" : n < 0 ? "−" : "") + nf.format(Math.abs(n));
+  const top = D.byVal.slice(0, 26);
+  const g = D.gain.slice(0, 9), l = D.lose.slice(0, 9);
+  const max = Math.max(...g.map((p) => p.change7dAbs), ...l.map((p) => -p.change7dAbs));
+  const mv = (p) => `<div class="mv"><span>${p.name.toUpperCase()}</span><span class="n ${cls(p.change7dAbs)}">${sgn(p.change7dAbs)}</span>
+    <span class="b"><i style="width:${Math.max(4, Math.abs(p.change7dAbs) / max * 100)}%;background:${p.change7dAbs > 0 ? "var(--up)" : "var(--dn)"}"></i></span></div>`;
+  document.getElementById("app").innerHTML = `
+    <div class="tape">${D.byVal.slice(0, 12).map((p) => `<span><b>${p.name.toUpperCase()}</b> ${nf.format(p.currentValue)} <span class="${cls(p.change7d)}">${p.change7d > 0 ? "▲" : p.change7d < 0 ? "▼" : "■"}${pct(p.change7d)}</span></span>`).join("")}</div>
+    <div class="bar">
+      <div class="logo"><img src="${D.mascot}" alt="">AMVT</div>
+      <div class="cmd"><span class="p">find&gt;</span> type a pet name <span class="cur"></span></div>
+      <div class="keys"><span class="on"><i>F1</i>ALL</span><span><i>F2</i>WATCH</span><span><i>F3</i>MOVERS</span><span><i>F4</i>SHEET</span></div>
+    </div>
+    <div class="grid">
+      <div class="pane">
+        <div class="ph"><span>Value board · sorted by value ↓</span><span>${nf.format(D.d.count)} rows</span></div>
+        <div class="filters"><span class="on">ALL</span>${D.types.map(([t, n]) => `<span>${D.label[t].toUpperCase()} ${n}</span>`).join("")}</div>
+        <table><thead><tr><th>#</th><th>ITEM</th><th>TYPE</th><th>VALUE</th><th>7D</th><th>30D</th><th>1Y</th></tr></thead>
+        <tbody>${top.map((p, i) => `<tr class="${i === 2 ? "sel" : ""}"><td>${String(i + 1).padStart(3, "0")}</td>
+          <td class="nm"><img src="${img(p)}" alt="">${p.name.toUpperCase()}</td>
+          <td class="flat">${D.label[p.type].toUpperCase()}</td>
+          <td>${nf.format(p.currentValue)}</td>
+          <td class="${cls(p.change7d)}">${pct(p.change7d)}</td>
+          <td class="${cls(p.change30d)}">${pct(p.change30d)}</td>
+          <td class="${cls(p.change365d)}">${pct(p.change365d)}</td></tr>`).join("")}</tbody></table>
+      </div>
+      <div class="pane">
+        <div class="ph"><span>Gainers · 7d</span><span>by value</span></div>${g.map(mv).join("")}
+        <div class="ph" style="border-top:1px solid var(--rule);margin-top:-1px"><span>Losers · 7d</span><span>by value</span></div>${l.map(mv).join("")}
+      </div>
+    </div>
+    <div class="status"><span>${nf.format(D.d.count)} ITEMS</span><span>SRC ELVEBREDD</span><span>LAST SYNC 2026-12-16 10:04:58</span><span>↑↓ MOVE · ENTER OPEN · W WATCH · / FIND</span></div>`;
+</script></body></html>

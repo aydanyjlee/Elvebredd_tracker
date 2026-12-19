@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8" />
+<title>Shortcake</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=DM+Mono:wght@400;500&display=block" rel="stylesheet" />
+<style>
+  :root { --cream: #fff5ee; --sponge: #f8e3cf; --choc: #3a2016; --soft: #8a6a5a; --berry: #e0485e; --rule: #ecd5c4; --up: #2c8a55; --dn: #c4372c; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--cream); color: var(--choc); font-family: "Bricolage Grotesque", sans-serif; }
+  .top { display: flex; align-items: center; gap: 36px; padding: 22px 56px; }
+  .brand { font-weight: 800; font-size: 22px; letter-spacing: -.5px; }
+  .brand span { color: var(--berry); }
+  .top nav { display: flex; gap: 26px; font-size: 16px; color: var(--soft); }
+  .top nav .on { color: var(--choc); font-weight: 600; box-shadow: inset 0 -3px 0 var(--berry); padding-bottom: 3px; }
+  .top input { margin-left: auto; width: 300px; padding: 11px 18px; border-radius: 30px; border: 2px solid var(--choc); background: #fff; font: 15px "Bricolage Grotesque", sans-serif; }
+  .hero { display: grid; grid-template-columns: 1.25fr 1fr; background: var(--sponge); margin: 0 56px; border-radius: 28px; overflow: hidden; }
+  .hero .l { padding: 44px 48px; position: relative; }
+  .hero h1 { font-size: 64px; line-height: .95; letter-spacing: -2.5px; font-weight: 800; margin: 0 0 18px; max-width: 520px; }
+  .hero h1 em { font-style: normal; color: var(--berry); }
+  .hero p { font-size: 18px; color: var(--soft); margin: 0; max-width: 430px; line-height: 1.45; }
+  .hero .mascot { position: absolute; right: 10px; bottom: -6px; width: 190px; transform: rotate(-8deg); }
+  .hero .r { background: var(--choc); color: var(--cream); padding: 34px 40px; display: grid; grid-template-columns: 150px 1fr; gap: 20px; align-items: center; }
+  .hero .r img { width: 150px; height: 150px; object-fit: contain; background: #4e2d20; border-radius: 50%; padding: 14px; }
+  .kicker { font: 500 12px "DM Mono", monospace; letter-spacing: 1.5px; text-transform: uppercase; color: #f4a7b2; }
+  .hero .r h2 { font-size: 30px; margin: 6px 0 4px; letter-spacing: -.8px; }
+  .big { font-size: 44px; font-weight: 800; letter-spacing: -1.5px; }
+  .big small { font-size: 18px; color: #9fe0b8; font-weight: 600; margin-left: 8px; letter-spacing: 0; }
+  .body { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 48px; padding: 40px 56px; }
+  .side h3 { font: 500 12px "DM Mono", monospace; letter-spacing: 1.5px; text-transform: uppercase; color: var(--soft); margin: 0 0 12px; }
+  .side ul { list-style: none; padding: 0; margin: 0; }
+  .side li { position: relative; display: flex; justify-content: space-between; padding: 7px 0; font-size: 16px; color: var(--soft); }
+  .side li.on { color: var(--choc); font-weight: 600; }
+  .side li.on::before { content: ""; position: absolute; left: -16px; top: 14px; width: 8px; height: 8px; border-radius: 50%; background: var(--berry); }
+  .side li span:last-child { font: 13px "DM Mono", monospace; }
+  .list-h { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 8px; }
+  .list-h h2 { margin: 0; font-size: 28px; letter-spacing: -.8px; }
+  .list-h span { color: var(--soft); font-size: 14px; }
+  .row { display: grid; grid-template-columns: 64px minmax(0, 1fr) 120px 90px 90px 90px; align-items: center; gap: 16px; padding: 10px 0; border-top: 2px dashed var(--rule); }
+  .row.h { border-top: 0; font: 500 11px "DM Mono", monospace; letter-spacing: 1px; text-transform: uppercase; color: var(--soft); padding: 6px 0; }
+  .row img { width: 56px; height: 56px; object-fit: contain; }
+  .row .nm { font-size: 19px; font-weight: 600; letter-spacing: -.3px; }
+  .row .nm small { display: block; font-weight: 400; font-size: 13px; color: var(--soft); letter-spacing: 0; }
+  .row .v { font-size: 24px; font-weight: 800; text-align: right; letter-spacing: -.5px; }
+  .row .c { font: 15px "DM Mono", monospace; text-align: right; }
+  .row.h > :nth-child(n+3) { text-align: right; }
+  .up { color: var(--up); } .dn { color: var(--dn); } .flat { color: var(--soft); }
+</style></head>
+<body><div id="app"></div>
+<script type="module">
+  import { load } from "./data.js";
+  const D = await load();
+  const { img, nf, pct, cls } = D;
+  const star = D.gain.find((p) => p.type === "pets") || D.gain[0];
+  const starPct = star.value7dAgo ? star.change7dAbs / star.value7dAgo * 100 : star.change7d;
+  const top = D.byVal.filter((p) => p.type === "pets").slice(0, 9);
+  const pets = D.types.find(([t]) => t === "pets")[1];
+  document.getElementById("app").innerHTML = `
+    <header class="top">
+      <div class="brand">Shortcake<span>.</span>values</div>
+      <nav><span class="on">Browse</span><span>My watchlist</span><span>Movers</span><span>Spreadsheet</span></nav>
+      <input placeholder="Search 3,444 items">
+    </header>
+    <section class="hero">
+      <div class="l">
+        <h1>What's your pet <em>really</em> worth today?</h1>
+        <p>Every Adopt Me value from Elvebredd, checked each day. ${nf.format(D.d.count)} items, updated 16 Dec at 10:04.</p>
+        <img class="mascot" src="${D.mascot}" alt="">
+      </div>
+      <div class="r">
+        <img src="${img(star)}" alt="">
+        <div>
+          <div class="kicker">Climber of the week</div>
+          <h2>${star.name}</h2>
+          <div class="big">${nf.format(star.currentValue)}<small>↑ ${pct(starPct)}</small></div>
+        </div>
+      </div>
+    </section>
+    <div class="body">
+      <aside class="side">
+        <h3>Show me</h3>
+        <ul><li><span>Everything</span><span>${nf.format(D.d.count)}</span></li>${D.types.map(([t, n]) => `<li class="${t === "pets" ? "on" : ""}"><span>${D.label[t]}</span><span>${n}</span></li>`).join("")}</ul>
+      </aside>
+      <main>
+        <div class="list-h"><h2>Top pets right now</h2><span>${pets} pets · sorted by value</span></div>
+        <div class="row h"><span></span><span>Pet</span><span>Value</span><span>Week</span><span>Month</span><span>Year</span></div>
+        ${top.map((p) => `<div class="row">
+          <img src="${img(p)}" alt="">
+          <div class="nm">${p.name}<small>${p.neonValue ? `Neon ${nf.format(p.neonValue)} · Mega ${nf.format(p.megaValue ?? 0)}` : "Pet"}</small></div>
+          <div class="v">${nf.format(p.currentValue)}</div>
+          <div class="c ${cls(p.change7d)}">${pct(p.change7d)}</div>
+          <div class="c ${cls(p.change30d)}">${pct(p.change30d)}</div>
+          <div class="c ${cls(p.change365d)}">${pct(p.change365d)}</div></div>`).join("")}
+      </main>
+    </div>`;
+</script></body></html>

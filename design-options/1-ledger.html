@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8" />
+<title>Ledger</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=block" rel="stylesheet" />
+<style>
+  :root { --paper: #f3ede2; --ink: #1d1a16; --soft: #6b6255; --hair: #d4c9b6; --up: #1f6b3a; --dn: #9b2a1f; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font-family: "Newsreader", Georgia, serif; font-size: 17px; }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 28px 40px 60px; }
+  .mast { display: grid; grid-template-columns: 1fr auto; align-items: end; padding-bottom: 14px; border-bottom: 3px double var(--ink); }
+  .mast h1 { margin: 0; font-size: 56px; font-weight: 600; letter-spacing: -1.5px; line-height: 1; display: flex; align-items: center; gap: 14px; }
+  .mast h1 img { width: 54px; height: 54px; }
+  .mast h1 em { font-weight: 400; }
+  .dateline { text-align: right; font-size: 14px; color: var(--soft); line-height: 1.5; }
+  .dateline b { color: var(--ink); font-weight: 600; }
+  nav { display: flex; align-items: center; gap: 28px; padding: 12px 0; border-bottom: 1px solid var(--ink); font-size: 16px; }
+  nav a { color: var(--soft); text-decoration: none; }
+  nav a.on { color: var(--ink); font-weight: 600; text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px; }
+  nav .search { margin-left: auto; border: 0; border-bottom: 1px solid var(--ink); background: transparent; font: italic 16px "Newsreader", serif; width: 260px; padding: 4px 0; color: var(--ink); }
+  .types { font-family: "IBM Plex Mono", monospace; font-size: 12px; letter-spacing: .5px; text-transform: uppercase; color: var(--soft); padding: 10px 0 0; }
+  .types span { margin-right: 18px; }
+  .types span.on { color: var(--ink); border-bottom: 1px solid var(--ink); }
+  .cols { display: grid; grid-template-columns: minmax(0, 2.1fr) minmax(0, 1fr); gap: 40px; margin-top: 26px; }
+  h2 { font-size: 13px; font-family: "IBM Plex Mono", monospace; font-weight: 500; letter-spacing: 1.5px; text-transform: uppercase; margin: 0 0 6px; padding-bottom: 6px; border-bottom: 1px solid var(--ink); }
+  table { width: 100%; border-collapse: collapse; }
+  th { font: 500 11px "IBM Plex Mono", monospace; letter-spacing: 1px; text-transform: uppercase; color: var(--soft); text-align: right; padding: 8px 0 8px 14px; border-bottom: 1px solid var(--hair); }
+  th:nth-child(-n+2) { text-align: left; }
+  td { padding: 9px 0 9px 14px; border-bottom: 1px solid var(--hair); vertical-align: middle; }
+  td.rk { font-style: italic; color: var(--soft); width: 34px; padding-left: 0; }
+  .nm { display: flex; align-items: center; gap: 12px; }
+  .nm img { width: 30px; height: 30px; object-fit: contain; filter: saturate(.85); }
+  .nm small { font-family: "IBM Plex Mono", monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 1px; color: var(--soft); }
+  td.n { font-family: "IBM Plex Mono", monospace; font-size: 14px; text-align: right; white-space: nowrap; }
+  td.v { font-weight: 500; }
+  .up { color: var(--up); } .dn { color: var(--dn); } .flat { color: var(--soft); }
+  .lead { border-bottom: 1px solid var(--ink); padding-bottom: 18px; margin-bottom: 22px; }
+  .lead img { width: 100%; height: 170px; object-fit: contain; background: #ebe3d4; margin: 10px 0 12px; }
+  .lead h3 { font-size: 28px; line-height: 1.1; margin: 0 0 8px; font-weight: 600; letter-spacing: -.5px; }
+  .lead p { margin: 0; color: var(--soft); font-size: 15px; line-height: 1.5; }
+  .brief { display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; font-size: 15px; padding: 7px 0; border-bottom: 1px solid var(--hair); }
+  .brief .n { font-family: "IBM Plex Mono", monospace; font-size: 13px; text-align: right; }
+  .side h2 + .brief { margin-top: 4px; }
+  .side section + section { margin-top: 26px; }
+</style></head>
+<body><div class="wrap" id="app"></div>
+<script type="module">
+  import { load } from "./data.js";
+  const D = await load();
+  const { img, nf, pct, cls } = D;
+  const top = D.byVal.slice(0, 14);
+  const lead = D.gain.find((p) => p.type === "pets") || D.gain[0];
+  const leadPct = lead.value7dAgo ? (lead.change7dAbs / lead.value7dAgo * 100) : lead.change7d;
+  document.getElementById("app").innerHTML = `
+    <header class="mast">
+      <h1><img src="${D.mascot}" alt="">The Adopt Me <em>Ledger</em></h1>
+      <div class="dateline"><b>Wednesday, 16 December 2026</b><br>${nf.format(D.d.count)} items priced · last batch 10:04</div>
+    </header>
+    <nav>
+      <a class="on">All items</a><a>Watchlist</a><a>Movers</a><a>The full sheet</a>
+      <input class="search" placeholder="Look up an item…">
+    </nav>
+    <div class="types"><span class="on">All</span>${D.types.map(([t, n]) => `<span>${D.label[t]} ${n}</span>`).join("")}</div>
+    <div class="cols">
+      <main>
+        <h2>Most valuable, by Shark value</h2>
+        <table>
+          <thead><tr><th></th><th>Item</th><th>Value</th><th>7 days</th><th>30 days</th><th>1 year</th></tr></thead>
+          <tbody>${top.map((p, i) => `<tr>
+            <td class="rk">${i + 1}.</td>
+            <td><div class="nm"><img src="${img(p)}" alt=""><span>${p.name} <small>${D.label[p.type]}</small></span></div></td>
+            <td class="n v">${nf.format(p.currentValue)}</td>
+            <td class="n ${cls(p.change7d)}">${pct(p.change7d)}</td>
+            <td class="n ${cls(p.change30d)}">${pct(p.change30d)}</td>
+            <td class="n ${cls(p.change365d)}">${pct(p.change365d)}</td></tr>`).join("")}</tbody>
+        </table>
+      </main>
+      <aside class="side">
+        <section class="lead">
+          <h2>This week's lead</h2>
+          <img src="${img(lead)}" alt="">
+          <h3>${lead.name} climbs ${nf.format(lead.change7dAbs)} in seven days</h3>
+          <p>Now worth ${nf.format(lead.currentValue)}, up from ${nf.format(lead.value7dAgo)} a week ago${leadPct ? ` (${pct(leadPct)})` : ""}. The biggest rise among pets.</p>
+        </section>
+        <section><h2>Rising</h2>${D.gain.slice(0, 5).map((p) => `<div class="brief"><span>${p.name}</span><span class="n up">+${nf.format(p.change7dAbs)}</span></div>`).join("")}</section>
+        <section><h2>Falling</h2>${D.lose.slice(0, 5).map((p) => `<div class="brief"><span>${p.name}</span><span class="n dn">−${nf.format(-p.change7dAbs)}</span></div>`).join("")}</section>
+      </aside>
+    </div>`;
+</script></body></html>
