@@ -4,29 +4,29 @@
   "name": "Magic Girl Wings",
   "image": "/images/pets/Magic Girl Wings.png",
   "itemType": "pet wear",
-  "scrapedAt": "2026-12-16T01:21:52.536Z",
+  "scrapedAt": "2026-12-18T05:11:31.052Z",
   "variants": [
     {
       "id": "7333",
       "variantCode": 0,
       "mutation": "",
       "label": "default no potion",
-      "currentValue": 28,
+      "currentValue": 26,
       "comparisons": {
         "7d": {
           "value": 30,
-          "change": -2,
-          "percent": -6.666666666666667
+          "change": -4,
+          "percent": -13.333333333333334
         },
         "30d": {
           "value": 30,
-          "change": -2,
-          "percent": -6.666666666666667
+          "change": -4,
+          "percent": -13.333333333333334
         },
         "365d": {
           "value": 43,
-          "change": -15,
-          "percent": -34.883720930232556
+          "change": -17,
+          "percent": -39.53488372093023
         }
       },
       "chart": [
@@ -74,11 +74,24 @@
           "ts": 1797290628792,
           "value": 28,
           "batchId": "2433"
+        },
+        {
+          "ts": 1797554116462,
+          "value": 26,
+          "batchId": "2436"
         }
       ],
       "history": [
         {
-          "id": "10983323",
+          "id": "11891050",
+          "batchId": "2436",
+          "previousValue": 28,
+          "newValue": 26,
+          "change": -2,
+          "effectiveAt": "2026-12-18T00:35:16.462+00:00"
+        },
+        {
+          "id": "11890241",
           "batchId": "2433",
           "previousValue": 30,
           "newValue": 28,
@@ -86,20 +99,12 @@
           "effectiveAt": "2026-12-14T23:23:48.792+00:00"
         },
         {
-          "id": "10942397",
+          "id": "11849315",
           "batchId": "2305",
           "previousValue": 32,
           "newValue": 30,
           "change": -2,
           "effectiveAt": "2026-09-08T22:28:11+00:00"
-        },
-        {
-          "id": "10900781",
-          "batchId": "2097",
-          "previousValue": 34,
-          "newValue": 32,
-          "change": -2,
-          "effectiveAt": "2026-05-24T22:36:18+00:00"
         }
       ]
     }

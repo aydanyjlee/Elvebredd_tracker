@@ -4,14 +4,14 @@
   "name": "Frost Dragon Headband",
   "image": "/images/pets/Frost Dragon Headband.png",
   "itemType": "pet wear",
-  "scrapedAt": "2026-12-16T01:21:50.907Z",
+  "scrapedAt": "2026-12-18T05:11:30.645Z",
   "variants": [
     {
       "id": "2993551",
       "variantCode": 0,
       "mutation": "",
       "label": "default no potion",
-      "currentValue": 67,
+      "currentValue": 40,
       "comparisons": {
         "7d": {
           "value": null,
@@ -34,11 +34,37 @@
           "ts": 1797290628792,
           "value": 67,
           "batchId": "2433"
+        },
+        {
+          "ts": 1797391126668,
+          "value": 45,
+          "batchId": "2434"
+        },
+        {
+          "ts": 1797554116462,
+          "value": 40,
+          "batchId": "2436"
         }
       ],
       "history": [
         {
-          "id": "10983411",
+          "id": "11891156",
+          "batchId": "2436",
+          "previousValue": 45,
+          "newValue": 40,
+          "change": -5,
+          "effectiveAt": "2026-12-18T00:35:16.462+00:00"
+        },
+        {
+          "id": "11890719",
+          "batchId": "2434",
+          "previousValue": 67,
+          "newValue": 45,
+          "change": -22,
+          "effectiveAt": "2026-12-16T03:18:46.668+00:00"
+        },
+        {
+          "id": "11890329",
           "batchId": "2433",
           "previousValue": null,
           "newValue": 67,

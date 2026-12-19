@@ -4,29 +4,29 @@
   "name": "Royal Aztec Egg",
   "image": "/images/pets/Royal Aztec Egg.png",
   "itemType": "eggs",
-  "scrapedAt": "2026-12-16T01:20:23.946Z",
+  "scrapedAt": "2026-12-18T05:10:56.271Z",
   "variants": [
     {
       "id": "9311",
       "variantCode": 0,
       "mutation": "",
       "label": "default no potion",
-      "currentValue": 0.4,
+      "currentValue": 0.65,
       "comparisons": {
         "7d": {
           "value": 0.4,
-          "change": 0,
-          "percent": 0
+          "change": 0.25,
+          "percent": 62.5
         },
         "30d": {
           "value": 0.4,
-          "change": 0,
-          "percent": 0
+          "change": 0.25,
+          "percent": 62.5
         },
         "365d": {
-          "value": 0.5,
-          "change": -0.09999999999999998,
-          "percent": -19.999999999999996
+          "value": 0.4,
+          "change": 0.25,
+          "percent": 62.5
         }
       },
       "chart": [
@@ -44,11 +44,24 @@
           "ts": 1766015021976,
           "value": 0.4,
           "batchId": "1754"
+        },
+        {
+          "ts": 1797554116462,
+          "value": 0.65,
+          "batchId": "2436"
         }
       ],
       "history": [
         {
-          "id": "10837418",
+          "id": "11891078",
+          "batchId": "2436",
+          "previousValue": 0.4,
+          "newValue": 0.65,
+          "change": 0.25,
+          "effectiveAt": "2026-12-18T00:35:16.462+00:00"
+        },
+        {
+          "id": "11744336",
           "batchId": "1754",
           "previousValue": 0.5,
           "newValue": 0.4,
@@ -56,20 +69,12 @@
           "effectiveAt": "2025-12-17T23:43:41.976+00:00"
         },
         {
-          "id": "10816578",
+          "id": "11723496",
           "batchId": "1368",
           "previousValue": 1,
           "newValue": 0.5,
           "change": -0.5,
           "effectiveAt": "2025-08-21T21:40:56.904+00:00"
-        },
-        {
-          "id": "10815677",
-          "batchId": "1334",
-          "previousValue": null,
-          "newValue": 1,
-          "change": null,
-          "effectiveAt": "2025-08-14T15:58:20.704+00:00"
         }
       ]
     }

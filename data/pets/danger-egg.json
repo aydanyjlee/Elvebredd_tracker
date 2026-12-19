@@ -4,29 +4,29 @@
   "name": "Danger Egg",
   "image": "/images/pets/Danger Egg.png",
   "itemType": "eggs",
-  "scrapedAt": "2026-12-16T01:20:27.098Z",
+  "scrapedAt": "2026-12-18T05:10:56.612Z",
   "variants": [
     {
       "id": "6904",
       "variantCode": 0,
       "mutation": "",
       "label": "default no potion",
-      "currentValue": 0.45,
+      "currentValue": 0.6,
       "comparisons": {
         "7d": {
           "value": 0.45,
-          "change": 0,
-          "percent": 0
+          "change": 0.14999999999999997,
+          "percent": 33.33333333333333
         },
         "30d": {
           "value": 0.45,
-          "change": 0,
-          "percent": 0
+          "change": 0.14999999999999997,
+          "percent": 33.33333333333333
         },
         "365d": {
           "value": 0.1,
-          "change": 0.35,
-          "percent": 349.99999999999994
+          "change": 0.5,
+          "percent": 500
         }
       },
       "chart": [
@@ -74,11 +74,24 @@
           "ts": 1778785726000,
           "value": 0.45,
           "batchId": "2077"
+        },
+        {
+          "ts": 1797554116462,
+          "value": 0.6,
+          "batchId": "2436"
         }
       ],
       "history": [
         {
-          "id": "10896503",
+          "id": "11891032",
+          "batchId": "2436",
+          "previousValue": 0.45,
+          "newValue": 0.6,
+          "change": 0.15,
+          "effectiveAt": "2026-12-18T00:35:16.462+00:00"
+        },
+        {
+          "id": "11803421",
           "batchId": "2077",
           "previousValue": 0.4,
           "newValue": 0.45,
@@ -86,20 +99,12 @@
           "effectiveAt": "2026-05-14T19:08:46+00:00"
         },
         {
-          "id": "10856426",
+          "id": "11763344",
           "batchId": "1895",
           "previousValue": 0.35,
           "newValue": 0.4,
           "change": 0.05,
           "effectiveAt": "2026-03-11T22:00:41+00:00"
-        },
-        {
-          "id": "10855218",
-          "batchId": "1890",
-          "previousValue": 0.25,
-          "newValue": 0.35,
-          "change": 0.1,
-          "effectiveAt": "2026-03-09T06:30:11+00:00"
         }
       ]
     }

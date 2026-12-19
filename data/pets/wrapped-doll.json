@@ -4,24 +4,24 @@
   "name": "Wrapped Doll",
   "image": "/images/pets/Wrapped Doll.png",
   "itemType": "eggs",
-  "scrapedAt": "2026-12-16T01:20:22.011Z",
+  "scrapedAt": "2026-12-18T05:10:56.238Z",
   "variants": [
     {
       "id": "11301",
       "variantCode": 0,
       "mutation": "",
       "label": "default no potion",
-      "currentValue": 0.8,
+      "currentValue": 0.7,
       "comparisons": {
         "7d": {
           "value": 0.8,
-          "change": 0,
-          "percent": 0
+          "change": -0.10000000000000009,
+          "percent": -12.50000000000001
         },
         "30d": {
           "value": 0.8,
-          "change": 0,
-          "percent": 0
+          "change": -0.10000000000000009,
+          "percent": -12.50000000000001
         },
         "365d": {
           "value": null,
@@ -39,11 +39,24 @@
           "ts": 1779112871000,
           "value": 0.8,
           "batchId": "2083"
+        },
+        {
+          "ts": 1797554116462,
+          "value": 0.7,
+          "batchId": "2436"
         }
       ],
       "history": [
         {
-          "id": "10897544",
+          "id": "11891115",
+          "batchId": "2436",
+          "previousValue": 0.8,
+          "newValue": 0.7,
+          "change": -0.1,
+          "effectiveAt": "2026-12-18T00:35:16.462+00:00"
+        },
+        {
+          "id": "11804462",
           "batchId": "2083",
           "previousValue": 0.4,
           "newValue": 0.8,
@@ -51,7 +64,7 @@
           "effectiveAt": "2026-05-18T14:01:11+00:00"
         },
         {
-          "id": "10896577",
+          "id": "11803495",
           "batchId": "2077",
           "previousValue": null,
           "newValue": 0.4,

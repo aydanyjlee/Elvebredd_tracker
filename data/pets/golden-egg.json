@@ -4,29 +4,29 @@
   "name": "Golden Egg",
   "image": "/images/pets/Golden Egg.png",
   "itemType": "eggs",
-  "scrapedAt": "2026-12-16T01:20:26.233Z",
+  "scrapedAt": "2026-12-18T05:10:57.547Z",
   "variants": [
     {
       "id": "6894",
       "variantCode": 0,
       "mutation": "",
       "label": "default no potion",
-      "currentValue": 0.19,
+      "currentValue": 0.22,
       "comparisons": {
         "7d": {
           "value": 0.19,
-          "change": 0,
-          "percent": 0
+          "change": 0.03,
+          "percent": 15.789473684210526
         },
         "30d": {
           "value": 0.19,
-          "change": 0,
-          "percent": 0
+          "change": 0.03,
+          "percent": 15.789473684210526
         },
         "365d": {
           "value": 0.7,
-          "change": -0.51,
-          "percent": -72.85714285714286
+          "change": -0.48,
+          "percent": -68.57142857142857
         }
       },
       "chart": [
@@ -74,11 +74,24 @@
           "ts": 1794381123446,
           "value": 0.19,
           "batchId": "2387"
+        },
+        {
+          "ts": 1797554116462,
+          "value": 0.22,
+          "batchId": "2436"
         }
       ],
       "history": [
         {
-          "id": "10968179",
+          "id": "11891031",
+          "batchId": "2436",
+          "previousValue": 0.19,
+          "newValue": 0.22,
+          "change": 0.03,
+          "effectiveAt": "2026-12-18T00:35:16.462+00:00"
+        },
+        {
+          "id": "11875097",
           "batchId": "2387",
           "previousValue": 0.25,
           "newValue": 0.19,
@@ -86,20 +99,12 @@
           "effectiveAt": "2026-11-11T07:12:03.446+00:00"
         },
         {
-          "id": "10942622",
+          "id": "11849540",
           "batchId": "2306",
           "previousValue": 0.1,
           "newValue": 0.25,
           "change": 0.15,
           "effectiveAt": "2026-09-09T21:06:52+00:00"
-        },
-        {
-          "id": "10916470",
-          "batchId": "2199",
-          "previousValue": 0.18,
-          "newValue": 0.1,
-          "change": -0.08,
-          "effectiveAt": "2026-07-05T00:01:01+00:00"
         }
       ]
     }
