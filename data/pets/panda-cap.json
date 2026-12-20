@@ -4,24 +4,24 @@
   "name": "Panda Cap",
   "image": "/images/pets/Panda Cap.png",
   "itemType": "pet wear",
-  "scrapedAt": "2026-12-19T05:01:56.946Z",
+  "scrapedAt": "2026-12-20T00:55:16.883Z",
   "variants": [
     {
       "id": "11752",
       "variantCode": 0,
       "mutation": "",
       "label": "default no potion",
-      "currentValue": 1800,
+      "currentValue": 1950,
       "comparisons": {
         "7d": {
-          "value": 1550,
-          "change": 250,
-          "percent": 16.129032258064516
+          "value": 1580,
+          "change": 370,
+          "percent": 23.417721518987342
         },
         "30d": {
           "value": 1350,
-          "change": 450,
-          "percent": 33.33333333333333
+          "change": 600,
+          "percent": 44.44444444444444
         },
         "365d": {
           "value": null,
@@ -169,11 +169,24 @@
           "ts": 1797554116462,
           "value": 1800,
           "batchId": "2436"
+        },
+        {
+          "ts": 1797715604637,
+          "value": 1950,
+          "batchId": "2439"
         }
       ],
       "history": [
         {
-          "id": "11891116",
+          "id": "12119465",
+          "batchId": "2439",
+          "previousValue": 1800,
+          "newValue": 1950,
+          "change": 150,
+          "effectiveAt": "2026-12-19T21:26:44.637+00:00"
+        },
+        {
+          "id": "12118835",
           "batchId": "2436",
           "previousValue": 1600,
           "newValue": 1800,
@@ -181,20 +194,12 @@
           "effectiveAt": "2026-12-18T00:35:16.462+00:00"
         },
         {
-          "id": "11890302",
+          "id": "12118021",
           "batchId": "2433",
           "previousValue": 1580,
           "newValue": 1600,
           "change": 20,
           "effectiveAt": "2026-12-14T23:23:48.792+00:00"
-        },
-        {
-          "id": "11889478",
-          "batchId": "2431",
-          "previousValue": 1550,
-          "newValue": 1580,
-          "change": 30,
-          "effectiveAt": "2026-12-12T20:33:49.541+00:00"
         }
       ]
     }

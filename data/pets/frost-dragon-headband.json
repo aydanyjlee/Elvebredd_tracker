@@ -4,14 +4,14 @@
   "name": "Frost Dragon Headband",
   "image": "/images/pets/Frost Dragon Headband.png",
   "itemType": "pet wear",
-  "scrapedAt": "2026-12-19T05:01:32.389Z",
+  "scrapedAt": "2026-12-20T00:54:51.542Z",
   "variants": [
     {
       "id": "2993551",
       "variantCode": 0,
       "mutation": "",
       "label": "default no potion",
-      "currentValue": 36,
+      "currentValue": 34,
       "comparisons": {
         "7d": {
           "value": null,
@@ -49,11 +49,24 @@
           "ts": 1797650129524,
           "value": 36,
           "batchId": "2437"
+        },
+        {
+          "ts": 1797715604637,
+          "value": 34,
+          "batchId": "2439"
         }
       ],
       "history": [
         {
-          "id": "11891454",
+          "id": "12119528",
+          "batchId": "2439",
+          "previousValue": 36,
+          "newValue": 34,
+          "change": -2,
+          "effectiveAt": "2026-12-19T21:26:44.637+00:00"
+        },
+        {
+          "id": "12119173",
           "batchId": "2437",
           "previousValue": 40,
           "newValue": 36,
@@ -61,20 +74,12 @@
           "effectiveAt": "2026-12-19T03:15:29.524+00:00"
         },
         {
-          "id": "11891156",
+          "id": "12118875",
           "batchId": "2436",
           "previousValue": 45,
           "newValue": 40,
           "change": -5,
           "effectiveAt": "2026-12-18T00:35:16.462+00:00"
-        },
-        {
-          "id": "11890719",
-          "batchId": "2434",
-          "previousValue": 67,
-          "newValue": 45,
-          "change": -22,
-          "effectiveAt": "2026-12-16T03:18:46.668+00:00"
         }
       ]
     }

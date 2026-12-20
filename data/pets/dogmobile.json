@@ -4,29 +4,29 @@
   "name": "Dogmobile",
   "image": "/images/pets/Dogmobile.png",
   "itemType": "vehicles",
-  "scrapedAt": "2026-12-19T05:01:03.585Z",
+  "scrapedAt": "2026-12-20T00:54:20.066Z",
   "variants": [
     {
       "id": "7528",
       "variantCode": 0,
       "mutation": "",
       "label": "default no potion",
-      "currentValue": 1.5,
+      "currentValue": 1.75,
       "comparisons": {
         "7d": {
           "value": 1.5,
-          "change": 0,
-          "percent": 0
+          "change": 0.25,
+          "percent": 16.666666666666664
         },
         "30d": {
           "value": 1.5,
-          "change": 0,
-          "percent": 0
+          "change": 0.25,
+          "percent": 16.666666666666664
         },
         "365d": {
           "value": 1.5,
-          "change": 0,
-          "percent": 0
+          "change": 0.25,
+          "percent": 16.666666666666664
         }
       },
       "chart": [
@@ -34,11 +34,24 @@
           "ts": 1749159982158,
           "value": 1.5,
           "batchId": "1043"
+        },
+        {
+          "ts": 1797715604637,
+          "value": 1.75,
+          "batchId": "2439"
         }
       ],
       "history": [
         {
-          "id": "11710735",
+          "id": "12119411",
+          "batchId": "2439",
+          "previousValue": 1.5,
+          "newValue": 1.75,
+          "change": 0.25,
+          "effectiveAt": "2026-12-19T21:26:44.637+00:00"
+        },
+        {
+          "id": "11938454",
           "batchId": "1043",
           "previousValue": null,
           "newValue": 1.5,

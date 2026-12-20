@@ -4,14 +4,14 @@
   "name": "Frost Dragon Backpack",
   "image": "/images/pets/Frost Dragon Backpack.png",
   "itemType": "pet wear",
-  "scrapedAt": "2026-12-19T05:01:31.543Z",
+  "scrapedAt": "2026-12-20T00:54:50.456Z",
   "variants": [
     {
       "id": "2993549",
       "variantCode": 0,
       "mutation": "",
       "label": "default no potion",
-      "currentValue": 80,
+      "currentValue": 72,
       "comparisons": {
         "7d": {
           "value": null,
@@ -49,11 +49,24 @@
           "ts": 1797650129524,
           "value": 80,
           "batchId": "2437"
+        },
+        {
+          "ts": 1797715604637,
+          "value": 72,
+          "batchId": "2439"
         }
       ],
       "history": [
         {
-          "id": "11891452",
+          "id": "12119526",
+          "batchId": "2439",
+          "previousValue": 80,
+          "newValue": 72,
+          "change": -8,
+          "effectiveAt": "2026-12-19T21:26:44.637+00:00"
+        },
+        {
+          "id": "12119171",
           "batchId": "2437",
           "previousValue": 88,
           "newValue": 80,
@@ -61,20 +74,12 @@
           "effectiveAt": "2026-12-19T03:15:29.524+00:00"
         },
         {
-          "id": "11891154",
+          "id": "12118873",
           "batchId": "2436",
           "previousValue": 98,
           "newValue": 88,
           "change": -10,
           "effectiveAt": "2026-12-18T00:35:16.462+00:00"
-        },
-        {
-          "id": "11890717",
-          "batchId": "2434",
-          "previousValue": 130,
-          "newValue": 98,
-          "change": -32,
-          "effectiveAt": "2026-12-16T03:18:46.668+00:00"
         }
       ]
     }

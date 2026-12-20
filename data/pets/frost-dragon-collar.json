@@ -4,14 +4,14 @@
   "name": "Frost Dragon Collar",
   "image": "/images/pets/Frost Dragon Collar.png",
   "itemType": "pet wear",
-  "scrapedAt": "2026-12-19T05:01:32.010Z",
+  "scrapedAt": "2026-12-20T00:54:50.905Z",
   "variants": [
     {
       "id": "2993550",
       "variantCode": 0,
       "mutation": "",
       "label": "default no potion",
-      "currentValue": 55,
+      "currentValue": 50,
       "comparisons": {
         "7d": {
           "value": null,
@@ -49,11 +49,24 @@
           "ts": 1797650129524,
           "value": 55,
           "batchId": "2437"
+        },
+        {
+          "ts": 1797715604637,
+          "value": 50,
+          "batchId": "2439"
         }
       ],
       "history": [
         {
-          "id": "11891453",
+          "id": "12119527",
+          "batchId": "2439",
+          "previousValue": 55,
+          "newValue": 50,
+          "change": -5,
+          "effectiveAt": "2026-12-19T21:26:44.637+00:00"
+        },
+        {
+          "id": "12119172",
           "batchId": "2437",
           "previousValue": 60,
           "newValue": 55,
@@ -61,20 +74,12 @@
           "effectiveAt": "2026-12-19T03:15:29.524+00:00"
         },
         {
-          "id": "11891155",
+          "id": "12118874",
           "batchId": "2436",
           "previousValue": 68,
           "newValue": 60,
           "change": -8,
           "effectiveAt": "2026-12-18T00:35:16.462+00:00"
-        },
-        {
-          "id": "11890718",
-          "batchId": "2434",
-          "previousValue": 100,
-          "newValue": 68,
-          "change": -32,
-          "effectiveAt": "2026-12-16T03:18:46.668+00:00"
         }
       ]
     }

@@ -4,29 +4,29 @@
   "name": "Pumpkin Carriage",
   "image": "/images/pets/Pumpkin Carriage.png",
   "itemType": "vehicles",
-  "scrapedAt": "2026-12-19T05:01:02.779Z",
+  "scrapedAt": "2026-12-20T00:54:19.985Z",
   "variants": [
     {
       "id": "7386",
       "variantCode": 0,
       "mutation": "",
       "label": "default no potion",
-      "currentValue": 3,
+      "currentValue": 2,
       "comparisons": {
         "7d": {
-          "value": 3.25,
-          "change": -0.25,
-          "percent": -7.6923076923076925
+          "value": 3,
+          "change": -1,
+          "percent": -33.33333333333333
         },
         "30d": {
           "value": 3.25,
-          "change": -0.25,
-          "percent": -7.6923076923076925
+          "change": -1.25,
+          "percent": -38.46153846153847
         },
         "365d": {
           "value": 3,
-          "change": 0,
-          "percent": 0
+          "change": -1,
+          "percent": -33.33333333333333
         }
       },
       "chart": [
@@ -44,11 +44,24 @@
           "ts": 1797107629541,
           "value": 3,
           "batchId": "2431"
+        },
+        {
+          "ts": 1797715604637,
+          "value": 2,
+          "batchId": "2439"
         }
       ],
       "history": [
         {
-          "id": "11889309",
+          "id": "12119398",
+          "batchId": "2439",
+          "previousValue": 3,
+          "newValue": 2,
+          "change": -1,
+          "effectiveAt": "2026-12-19T21:26:44.637+00:00"
+        },
+        {
+          "id": "12117028",
           "batchId": "2431",
           "previousValue": 3.25,
           "newValue": 3,
@@ -56,20 +69,12 @@
           "effectiveAt": "2026-12-12T20:33:49.541+00:00"
         },
         {
-          "id": "11832909",
+          "id": "12060628",
           "batchId": "2235",
           "previousValue": 3,
           "newValue": 3.25,
           "change": 0.25,
           "effectiveAt": "2026-07-28T21:33:18+00:00"
-        },
-        {
-          "id": "11709549",
-          "batchId": "1029",
-          "previousValue": null,
-          "newValue": 3,
-          "change": null,
-          "effectiveAt": "2025-06-03T21:54:57.095+00:00"
         }
       ]
     }

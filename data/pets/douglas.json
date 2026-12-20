@@ -4,29 +4,29 @@
   "name": "Douglas",
   "image": "/images/pets/Douglas.png",
   "itemType": "vehicles",
-  "scrapedAt": "2026-12-19T05:01:04.707Z",
+  "scrapedAt": "2026-12-20T00:54:23.382Z",
   "variants": [
     {
       "id": "7538",
       "variantCode": 0,
       "mutation": "",
       "label": "default no potion",
-      "currentValue": 1,
+      "currentValue": 0.85,
       "comparisons": {
         "7d": {
           "value": 1,
-          "change": 0,
-          "percent": 0
+          "change": -0.15000000000000002,
+          "percent": -15.000000000000002
         },
         "30d": {
           "value": 1,
-          "change": 0,
-          "percent": 0
+          "change": -0.15000000000000002,
+          "percent": -15.000000000000002
         },
         "365d": {
           "value": 1,
-          "change": 0,
-          "percent": 0
+          "change": -0.15000000000000002,
+          "percent": -15.000000000000002
         }
       },
       "chart": [
@@ -34,11 +34,24 @@
           "ts": 1749159982158,
           "value": 1,
           "batchId": "1043"
+        },
+        {
+          "ts": 1797715604637,
+          "value": 0.85,
+          "batchId": "2439"
         }
       ],
       "history": [
         {
-          "id": "11710745",
+          "id": "12119413",
+          "batchId": "2439",
+          "previousValue": 1,
+          "newValue": 0.85,
+          "change": -0.15,
+          "effectiveAt": "2026-12-19T21:26:44.637+00:00"
+        },
+        {
+          "id": "11938464",
           "batchId": "1043",
           "previousValue": null,
           "newValue": 1,

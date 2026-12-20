@@ -4,29 +4,29 @@
   "name": "Summer Spectacle",
   "image": "/images/pets/Summer Spectacle.png",
   "itemType": "vehicles",
-  "scrapedAt": "2026-12-19T05:01:03.466Z",
+  "scrapedAt": "2026-12-20T00:54:20.724Z",
   "variants": [
     {
       "id": "7530",
       "variantCode": 0,
       "mutation": "",
       "label": "default no potion",
-      "currentValue": 1.75,
+      "currentValue": 1.5,
       "comparisons": {
         "7d": {
           "value": 1.75,
-          "change": 0,
-          "percent": 0
+          "change": -0.25,
+          "percent": -14.285714285714285
         },
         "30d": {
           "value": 1.75,
-          "change": 0,
-          "percent": 0
+          "change": -0.25,
+          "percent": -14.285714285714285
         },
         "365d": {
           "value": 1.25,
-          "change": 0.5,
-          "percent": 40
+          "change": 0.25,
+          "percent": 20
         }
       },
       "chart": [
@@ -39,11 +39,24 @@
           "ts": 1779058890000,
           "value": 1.75,
           "batchId": "2082"
+        },
+        {
+          "ts": 1797715604637,
+          "value": 1.5,
+          "batchId": "2439"
         }
       ],
       "history": [
         {
-          "id": "11804286",
+          "id": "12119412",
+          "batchId": "2439",
+          "previousValue": 1.75,
+          "newValue": 1.5,
+          "change": -0.25,
+          "effectiveAt": "2026-12-19T21:26:44.637+00:00"
+        },
+        {
+          "id": "12032005",
           "batchId": "2082",
           "previousValue": 1.25,
           "newValue": 1.75,
@@ -51,7 +64,7 @@
           "effectiveAt": "2026-05-17T23:01:30+00:00"
         },
         {
-          "id": "11710737",
+          "id": "11938456",
           "batchId": "1043",
           "previousValue": null,
           "newValue": 1.25,

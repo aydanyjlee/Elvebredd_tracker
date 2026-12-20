@@ -4,29 +4,29 @@
   "name": "Cherry Blossom Hang Glider",
   "image": "/images/pets/Cherry Blossom Hang Glider.png",
   "itemType": "toys",
-  "scrapedAt": "2026-12-19T05:03:25.826Z",
+  "scrapedAt": "2026-12-20T00:56:49.546Z",
   "variants": [
     {
       "id": "8603",
       "variantCode": 0,
       "mutation": "",
       "label": "default no potion",
-      "currentValue": 5.5,
+      "currentValue": 5,
       "comparisons": {
         "7d": {
           "value": 5.5,
-          "change": 0,
-          "percent": 0
+          "change": -0.5,
+          "percent": -9.090909090909092
         },
         "30d": {
           "value": 5.5,
-          "change": 0,
-          "percent": 0
+          "change": -0.5,
+          "percent": -9.090909090909092
         },
         "365d": {
           "value": 0.8,
-          "change": 4.7,
-          "percent": 587.5
+          "change": 4.2,
+          "percent": 525
         }
       },
       "chart": [
@@ -59,11 +59,24 @@
           "ts": 1790176036585,
           "value": 5.5,
           "batchId": "2321"
+        },
+        {
+          "ts": 1797715604637,
+          "value": 5,
+          "batchId": "2439"
         }
       ],
       "history": [
         {
-          "id": "11854466",
+          "id": "12119432",
+          "batchId": "2439",
+          "previousValue": 5.5,
+          "newValue": 5,
+          "change": -0.5,
+          "effectiveAt": "2026-12-19T21:26:44.637+00:00"
+        },
+        {
+          "id": "12082185",
           "batchId": "2321",
           "previousValue": 5,
           "newValue": 5.5,
@@ -71,20 +84,12 @@
           "effectiveAt": "2026-09-23T15:07:16.585+00:00"
         },
         {
-          "id": "11758312",
+          "id": "11986031",
           "batchId": "1870",
           "previousValue": 3.5,
           "newValue": 5,
           "change": 1.5,
           "effectiveAt": "2026-02-15T19:59:29+00:00"
-        },
-        {
-          "id": "11757452",
-          "batchId": "1869",
-          "previousValue": 2,
-          "newValue": 3.5,
-          "change": 1.5,
-          "effectiveAt": "2026-02-11T17:25:16+00:00"
         }
       ]
     }
