@@ -4,29 +4,29 @@
   "name": "Arctic Fox",
   "image": "/images/pets/Arctic Fox.png",
   "itemType": "pets",
-  "scrapedAt": "2026-12-20T00:53:10.980Z",
+  "scrapedAt": "2026-12-21T05:25:49.643Z",
   "variants": [
     {
       "id": "205",
       "variantCode": 0,
       "mutation": "",
       "label": "default no potion",
-      "currentValue": 9,
+      "currentValue": 9.5,
       "comparisons": {
         "7d": {
           "value": 9,
-          "change": 0,
-          "percent": 0
+          "change": 0.5,
+          "percent": 5.555555555555555
         },
         "30d": {
           "value": 8.5,
-          "change": 0.5,
-          "percent": 5.88235294117647
+          "change": 1,
+          "percent": 11.76470588235294
         },
         "365d": {
           "value": 5,
-          "change": 4,
-          "percent": 80
+          "change": 4.5,
+          "percent": 90
         }
       },
       "chart": [
@@ -149,9 +149,22 @@
           "ts": 1796776815789,
           "value": 9,
           "batchId": "2425"
+        },
+        {
+          "ts": 1797817360977,
+          "value": 9.5,
+          "batchId": "2440"
         }
       ],
       "history": [
+        {
+          "id": "12119577",
+          "batchId": "2440",
+          "previousValue": 9,
+          "newValue": 9.5,
+          "change": 0.5,
+          "effectiveAt": "2026-12-21T01:42:40.977+00:00"
+        },
         {
           "id": "12115003",
           "batchId": "2425",
@@ -167,14 +180,6 @@
           "newValue": 8.5,
           "change": 0.5,
           "effectiveAt": "2026-10-27T11:11:13.006+00:00"
-        },
-        {
-          "id": "12090249",
-          "batchId": "2356",
-          "previousValue": 7.75,
-          "newValue": 8,
-          "change": 0.25,
-          "effectiveAt": "2026-10-19T00:34:29.001+00:00"
         }
       ]
     },
@@ -183,26 +188,34 @@
       "variantCode": 1,
       "mutation": "",
       "label": "default fly",
-      "currentValue": 9.4,
+      "currentValue": 9.9,
       "comparisons": {
         "7d": {
           "value": 9.4,
-          "change": 0,
-          "percent": 0
+          "change": 0.5,
+          "percent": 5.319148936170213
         },
         "30d": {
           "value": 8.9,
-          "change": 0.5,
-          "percent": 5.617977528089887
+          "change": 1,
+          "percent": 11.235955056179774
         },
         "365d": {
           "value": 5.5,
-          "change": 3.9000000000000004,
-          "percent": 70.9090909090909
+          "change": 4.4,
+          "percent": 80
         }
       },
       "chart": [],
       "history": [
+        {
+          "id": "12119578",
+          "batchId": "2440",
+          "previousValue": 9.4,
+          "newValue": 9.9,
+          "change": 0.5,
+          "effectiveAt": "2026-12-21T01:42:40.977+00:00"
+        },
         {
           "id": "12115004",
           "batchId": "2425",
@@ -218,14 +231,6 @@
           "newValue": 8.9,
           "change": 0.5,
           "effectiveAt": "2026-10-27T11:11:13.006+00:00"
-        },
-        {
-          "id": "12090250",
-          "batchId": "2356",
-          "previousValue": 8.15,
-          "newValue": 8.4,
-          "change": 0.25,
-          "effectiveAt": "2026-10-19T00:34:29.001+00:00"
         }
       ]
     },
@@ -234,26 +239,34 @@
       "variantCode": 2,
       "mutation": "",
       "label": "default ride",
-      "currentValue": 9.25,
+      "currentValue": 9.75,
       "comparisons": {
         "7d": {
           "value": 9.25,
-          "change": 0,
-          "percent": 0
+          "change": 0.5,
+          "percent": 5.405405405405405
         },
         "30d": {
           "value": 8.75,
-          "change": 0.5,
-          "percent": 5.714285714285714
+          "change": 1,
+          "percent": 11.428571428571429
         },
         "365d": {
           "value": 5.5,
-          "change": 3.75,
-          "percent": 68.18181818181817
+          "change": 4.25,
+          "percent": 77.27272727272727
         }
       },
       "chart": [],
       "history": [
+        {
+          "id": "12119579",
+          "batchId": "2440",
+          "previousValue": 9.25,
+          "newValue": 9.75,
+          "change": 0.5,
+          "effectiveAt": "2026-12-21T01:42:40.977+00:00"
+        },
         {
           "id": "12115005",
           "batchId": "2425",
@@ -269,14 +282,6 @@
           "newValue": 8.75,
           "change": 0.5,
           "effectiveAt": "2026-10-27T11:11:13.006+00:00"
-        },
-        {
-          "id": "12090251",
-          "batchId": "2356",
-          "previousValue": 8,
-          "newValue": 8.25,
-          "change": 0.25,
-          "effectiveAt": "2026-10-19T00:34:29.001+00:00"
         }
       ]
     },
@@ -285,26 +290,34 @@
       "variantCode": 3,
       "mutation": "",
       "label": "default fly ride",
-      "currentValue": 10.5,
+      "currentValue": 11,
       "comparisons": {
         "7d": {
           "value": 10.5,
-          "change": 0,
-          "percent": 0
+          "change": 0.5,
+          "percent": 4.761904761904762
         },
         "30d": {
           "value": 10,
-          "change": 0.5,
-          "percent": 5
+          "change": 1,
+          "percent": 10
         },
         "365d": {
           "value": 6.5,
-          "change": 4,
-          "percent": 61.53846153846154
+          "change": 4.5,
+          "percent": 69.23076923076923
         }
       },
       "chart": [],
       "history": [
+        {
+          "id": "12119580",
+          "batchId": "2440",
+          "previousValue": 10.5,
+          "newValue": 11,
+          "change": 0.5,
+          "effectiveAt": "2026-12-21T01:42:40.977+00:00"
+        },
         {
           "id": "12115006",
           "batchId": "2425",
@@ -320,14 +333,6 @@
           "newValue": 10,
           "change": 0.5,
           "effectiveAt": "2026-10-27T11:11:13.006+00:00"
-        },
-        {
-          "id": "12090252",
-          "batchId": "2356",
-          "previousValue": 9.25,
-          "newValue": 9.5,
-          "change": 0.25,
-          "effectiveAt": "2026-10-19T00:34:29.001+00:00"
         }
       ]
     },

@@ -4,24 +4,24 @@
   "name": "Strawberry Cupcake Shoes",
   "image": "/images/pets/Strawberry Cupcake Shoes.png",
   "itemType": "pet wear",
-  "scrapedAt": "2026-12-20T00:54:49.929Z",
+  "scrapedAt": "2026-12-21T05:27:23.835Z",
   "variants": [
     {
       "id": "10359",
       "variantCode": 0,
       "mutation": "",
       "label": "default no potion",
-      "currentValue": 200,
+      "currentValue": 210,
       "comparisons": {
         "7d": {
           "value": 180,
-          "change": 20,
-          "percent": 11.11111111111111
+          "change": 30,
+          "percent": 16.666666666666664
         },
         "30d": {
           "value": 180,
-          "change": 20,
-          "percent": 11.11111111111111
+          "change": 30,
+          "percent": 16.666666666666664
         },
         "365d": {
           "value": null,
@@ -104,9 +104,22 @@
           "ts": 1797554116462,
           "value": 200,
           "batchId": "2436"
+        },
+        {
+          "ts": 1797817360977,
+          "value": 210,
+          "batchId": "2440"
         }
       ],
       "history": [
+        {
+          "id": "12119775",
+          "batchId": "2440",
+          "previousValue": 200,
+          "newValue": 210,
+          "change": 10,
+          "effectiveAt": "2026-12-21T01:42:40.977+00:00"
+        },
         {
           "id": "12118827",
           "batchId": "2436",
@@ -122,14 +135,6 @@
           "newValue": 188,
           "change": 8,
           "effectiveAt": "2026-12-14T23:23:48.792+00:00"
-        },
-        {
-          "id": "12068329",
-          "batchId": "2277",
-          "previousValue": 190,
-          "newValue": 180,
-          "change": -10,
-          "effectiveAt": "2026-08-20T00:57:02+00:00"
         }
       ]
     }

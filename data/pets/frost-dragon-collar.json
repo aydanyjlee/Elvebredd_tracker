@@ -4,14 +4,14 @@
   "name": "Frost Dragon Collar",
   "image": "/images/pets/Frost Dragon Collar.png",
   "itemType": "pet wear",
-  "scrapedAt": "2026-12-20T00:54:50.905Z",
+  "scrapedAt": "2026-12-21T05:27:24.880Z",
   "variants": [
     {
       "id": "2993550",
       "variantCode": 0,
       "mutation": "",
       "label": "default no potion",
-      "currentValue": 50,
+      "currentValue": 44,
       "comparisons": {
         "7d": {
           "value": null,
@@ -54,9 +54,22 @@
           "ts": 1797715604637,
           "value": 50,
           "batchId": "2439"
+        },
+        {
+          "ts": 1797817360977,
+          "value": 44,
+          "batchId": "2440"
         }
       ],
       "history": [
+        {
+          "id": "12119830",
+          "batchId": "2440",
+          "previousValue": 50,
+          "newValue": 44,
+          "change": -6,
+          "effectiveAt": "2026-12-21T01:42:40.977+00:00"
+        },
         {
           "id": "12119527",
           "batchId": "2439",
@@ -72,14 +85,6 @@
           "newValue": 55,
           "change": -5,
           "effectiveAt": "2026-12-19T03:15:29.524+00:00"
-        },
-        {
-          "id": "12118874",
-          "batchId": "2436",
-          "previousValue": 68,
-          "newValue": 60,
-          "change": -8,
-          "effectiveAt": "2026-12-18T00:35:16.462+00:00"
         }
       ]
     }
