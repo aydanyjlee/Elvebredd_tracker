@@ -4,24 +4,24 @@
   "name": "Super Age-Up Potion",
   "image": "/images/pets/Super Age-Up Potion.png",
   "itemType": "other",
-  "scrapedAt": "2026-12-21T05:29:08.425Z",
+  "scrapedAt": "2026-12-22T06:41:23.710Z",
   "variants": [
     {
       "id": "11298",
       "variantCode": 0,
       "mutation": "",
       "label": "default no potion",
-      "currentValue": 3.25,
+      "currentValue": 3.5,
       "comparisons": {
         "7d": {
           "value": 3.25,
-          "change": 0,
-          "percent": 0
+          "change": 0.25,
+          "percent": 7.6923076923076925
         },
         "30d": {
           "value": 3,
-          "change": 0.25,
-          "percent": 8.333333333333332
+          "change": 0.5,
+          "percent": 16.666666666666664
         },
         "365d": {
           "value": null,
@@ -59,9 +59,22 @@
           "ts": 1797107629541,
           "value": 3.25,
           "batchId": "2431"
+        },
+        {
+          "ts": 1797899618432,
+          "value": 3.5,
+          "batchId": "2441"
         }
       ],
       "history": [
+        {
+          "id": "12120360",
+          "batchId": "2441",
+          "previousValue": 3.25,
+          "newValue": 3.5,
+          "change": 0.25,
+          "effectiveAt": "2026-12-22T00:33:38.432+00:00"
+        },
         {
           "id": "12117172",
           "batchId": "2431",
@@ -77,14 +90,6 @@
           "newValue": 3,
           "change": 0.5,
           "effectiveAt": "2026-09-18T18:37:47+00:00"
-        },
-        {
-          "id": "12043146",
-          "batchId": "2151",
-          "previousValue": 2.25,
-          "newValue": 2.5,
-          "change": 0.25,
-          "effectiveAt": "2026-06-17T23:04:31+00:00"
         }
       ]
     }

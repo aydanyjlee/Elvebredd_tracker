@@ -4,29 +4,29 @@
   "name": "2022 Birthday Party Hat",
   "image": "/images/pets/2022 Birthday Party Hat.png",
   "itemType": "pet wear",
-  "scrapedAt": "2026-12-21T05:27:49.141Z",
+  "scrapedAt": "2026-12-22T06:40:03.884Z",
   "variants": [
     {
       "id": "7340",
       "variantCode": 0,
       "mutation": "",
       "label": "default no potion",
-      "currentValue": 29.5,
+      "currentValue": 30,
       "comparisons": {
         "7d": {
-          "value": 28.5,
+          "value": 29,
           "change": 1,
-          "percent": 3.508771929824561
+          "percent": 3.4482758620689653
         },
         "30d": {
           "value": 28,
-          "change": 1.5,
-          "percent": 5.357142857142857
+          "change": 2,
+          "percent": 7.142857142857142
         },
         "365d": {
           "value": 13,
-          "change": 16.5,
-          "percent": 126.92307692307692
+          "change": 17,
+          "percent": 130.76923076923077
         }
       },
       "chart": [
@@ -179,9 +179,22 @@
           "ts": 1797554116462,
           "value": 29.5,
           "batchId": "2436"
+        },
+        {
+          "ts": 1797899618432,
+          "value": 30,
+          "batchId": "2441"
         }
       ],
       "history": [
+        {
+          "id": "12120177",
+          "batchId": "2441",
+          "previousValue": 29.5,
+          "newValue": 30,
+          "change": 0.5,
+          "effectiveAt": "2026-12-22T00:33:38.432+00:00"
+        },
         {
           "id": "12118772",
           "batchId": "2436",
@@ -197,14 +210,6 @@
           "newValue": 29,
           "change": 0.5,
           "effectiveAt": "2026-12-14T23:23:48.792+00:00"
-        },
-        {
-          "id": "12117026",
-          "batchId": "2431",
-          "previousValue": 28,
-          "newValue": 28.5,
-          "change": 0.5,
-          "effectiveAt": "2026-12-12T20:33:49.541+00:00"
         }
       ]
     }

@@ -4,29 +4,29 @@
   "name": "Shark Puppy",
   "image": "/images/pets/Shark Puppy.png",
   "itemType": "pets",
-  "scrapedAt": "2026-12-21T05:25:23.526Z",
+  "scrapedAt": "2026-12-22T06:37:29.668Z",
   "variants": [
     {
       "id": "2833",
       "variantCode": 0,
       "mutation": "",
       "label": "default no potion",
-      "currentValue": 13,
+      "currentValue": 13.5,
       "comparisons": {
         "7d": {
           "value": 13,
-          "change": 0,
-          "percent": 0
+          "change": 0.5,
+          "percent": 3.8461538461538463
         },
         "30d": {
           "value": 12.5,
-          "change": 0.5,
-          "percent": 4
+          "change": 1,
+          "percent": 8
         },
         "365d": {
           "value": 5.75,
-          "change": 7.25,
-          "percent": 126.08695652173914
+          "change": 7.75,
+          "percent": 134.7826086956522
         }
       },
       "chart": [
@@ -254,9 +254,22 @@
           "ts": 1796945626870,
           "value": 13,
           "batchId": "2428"
+        },
+        {
+          "ts": 1797899618432,
+          "value": 13.5,
+          "batchId": "2441"
         }
       ],
       "history": [
+        {
+          "id": "12120085",
+          "batchId": "2441",
+          "previousValue": 13,
+          "newValue": 13.5,
+          "change": 0.5,
+          "effectiveAt": "2026-12-22T00:33:38.432+00:00"
+        },
         {
           "id": "12116142",
           "batchId": "2428",
@@ -272,14 +285,6 @@
           "newValue": 12.5,
           "change": 0.25,
           "effectiveAt": "2026-07-24T23:58:56+00:00"
-        },
-        {
-          "id": "12057767",
-          "batchId": "2225",
-          "previousValue": 12.5,
-          "newValue": 12.25,
-          "change": -0.25,
-          "effectiveAt": "2026-07-19T21:11:00+00:00"
         }
       ]
     },
@@ -288,26 +293,34 @@
       "variantCode": 1,
       "mutation": "",
       "label": "default fly",
-      "currentValue": 13.45,
+      "currentValue": 13.95,
       "comparisons": {
         "7d": {
           "value": 13.45,
-          "change": 0,
-          "percent": 0
+          "change": 0.5,
+          "percent": 3.717472118959108
         },
         "30d": {
           "value": 12.95,
-          "change": 0.5,
-          "percent": 3.861003861003861
+          "change": 1,
+          "percent": 7.722007722007722
         },
         "365d": {
           "value": 6,
-          "change": 7.449999999999999,
-          "percent": 124.16666666666664
+          "change": 7.949999999999999,
+          "percent": 132.5
         }
       },
       "chart": [],
       "history": [
+        {
+          "id": "12120086",
+          "batchId": "2441",
+          "previousValue": 13.45,
+          "newValue": 13.95,
+          "change": 0.5,
+          "effectiveAt": "2026-12-22T00:33:38.432+00:00"
+        },
         {
           "id": "12116143",
           "batchId": "2428",
@@ -323,14 +336,6 @@
           "newValue": 12.95,
           "change": 0.25,
           "effectiveAt": "2026-07-24T23:58:56+00:00"
-        },
-        {
-          "id": "12057768",
-          "batchId": "2225",
-          "previousValue": 12.95,
-          "newValue": 12.7,
-          "change": -0.25,
-          "effectiveAt": "2026-07-19T21:11:00+00:00"
         }
       ]
     },
@@ -339,26 +344,34 @@
       "variantCode": 2,
       "mutation": "",
       "label": "default ride",
-      "currentValue": 13.35,
+      "currentValue": 13.85,
       "comparisons": {
         "7d": {
           "value": 13.35,
-          "change": 0,
-          "percent": 0
+          "change": 0.5,
+          "percent": 3.7453183520599254
         },
         "30d": {
           "value": 12.9,
-          "change": 0.4499999999999993,
-          "percent": 3.48837209302325
+          "change": 0.9499999999999993,
+          "percent": 7.364341085271311
         },
         "365d": {
           "value": 6,
-          "change": 7.35,
-          "percent": 122.49999999999999
+          "change": 7.85,
+          "percent": 130.83333333333334
         }
       },
       "chart": [],
       "history": [
+        {
+          "id": "12120087",
+          "batchId": "2441",
+          "previousValue": 13.35,
+          "newValue": 13.85,
+          "change": 0.5,
+          "effectiveAt": "2026-12-22T00:33:38.432+00:00"
+        },
         {
           "id": "12116144",
           "batchId": "2428",
@@ -374,14 +387,6 @@
           "newValue": 12.9,
           "change": 0.25,
           "effectiveAt": "2026-07-24T23:58:56+00:00"
-        },
-        {
-          "id": "12057769",
-          "batchId": "2225",
-          "previousValue": 12.9,
-          "newValue": 12.65,
-          "change": -0.25,
-          "effectiveAt": "2026-07-19T21:11:00+00:00"
         }
       ]
     },
@@ -390,26 +395,34 @@
       "variantCode": 3,
       "mutation": "",
       "label": "default fly ride",
-      "currentValue": 14,
+      "currentValue": 14.5,
       "comparisons": {
         "7d": {
           "value": 14,
-          "change": 0,
-          "percent": 0
+          "change": 0.5,
+          "percent": 3.571428571428571
         },
         "30d": {
           "value": 13.5,
-          "change": 0.5,
-          "percent": 3.7037037037037033
+          "change": 1,
+          "percent": 7.4074074074074066
         },
         "365d": {
           "value": 6.25,
-          "change": 7.75,
-          "percent": 124
+          "change": 8.25,
+          "percent": 132
         }
       },
       "chart": [],
       "history": [
+        {
+          "id": "12120088",
+          "batchId": "2441",
+          "previousValue": 14,
+          "newValue": 14.5,
+          "change": 0.5,
+          "effectiveAt": "2026-12-22T00:33:38.432+00:00"
+        },
         {
           "id": "12116145",
           "batchId": "2428",
@@ -425,14 +438,6 @@
           "newValue": 13.5,
           "change": 0.25,
           "effectiveAt": "2026-07-24T23:58:56+00:00"
-        },
-        {
-          "id": "12057770",
-          "batchId": "2225",
-          "previousValue": 13.5,
-          "newValue": 13.25,
-          "change": -0.25,
-          "effectiveAt": "2026-07-19T21:11:00+00:00"
         }
       ]
     },

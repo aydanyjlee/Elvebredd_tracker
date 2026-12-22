@@ -4,24 +4,24 @@
   "name": "Golden Lettuce",
   "image": "/images/pets/Golden Lettuce.png",
   "itemType": "food",
-  "scrapedAt": "2026-12-21T05:30:50.304Z",
+  "scrapedAt": "2026-12-22T06:43:08.528Z",
   "variants": [
     {
       "id": "11168",
       "variantCode": 0,
       "mutation": "",
       "label": "default no potion",
-      "currentValue": 2.5,
+      "currentValue": 2,
       "comparisons": {
         "7d": {
           "value": 2.5,
-          "change": 0,
-          "percent": 0
+          "change": -0.5,
+          "percent": -20
         },
         "30d": {
           "value": 2.75,
-          "change": -0.25,
-          "percent": -9.090909090909092
+          "change": -0.75,
+          "percent": -27.27272727272727
         },
         "365d": {
           "value": null,
@@ -69,9 +69,22 @@
           "ts": 1797107629541,
           "value": 2.5,
           "batchId": "2431"
+        },
+        {
+          "ts": 1797899618432,
+          "value": 2,
+          "batchId": "2441"
         }
       ],
       "history": [
+        {
+          "id": "12120348",
+          "batchId": "2441",
+          "previousValue": 2.5,
+          "newValue": 2,
+          "change": -0.5,
+          "effectiveAt": "2026-12-22T00:33:38.432+00:00"
+        },
         {
           "id": "12117171",
           "batchId": "2431",
@@ -87,14 +100,6 @@
           "newValue": 2.75,
           "change": 0.25,
           "effectiveAt": "2026-07-16T21:33:36+00:00"
-        },
-        {
-          "id": "12054594",
-          "batchId": "2213",
-          "previousValue": 2,
-          "newValue": 2.5,
-          "change": 0.5,
-          "effectiveAt": "2026-07-13T20:29:10+00:00"
         }
       ]
     }

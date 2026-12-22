@@ -4,29 +4,29 @@
   "name": "2022 Birthday Cake",
   "image": "/images/pets/2022 Birthday Cake.png",
   "itemType": "pet wear",
-  "scrapedAt": "2026-12-21T05:27:32.000Z",
+  "scrapedAt": "2026-12-22T06:39:45.734Z",
   "variants": [
     {
       "id": "7336",
       "variantCode": 0,
       "mutation": "",
       "label": "default no potion",
-      "currentValue": 27.5,
+      "currentValue": 28,
       "comparisons": {
         "7d": {
-          "value": 26.5,
+          "value": 27,
           "change": 1,
-          "percent": 3.7735849056603774
+          "percent": 3.7037037037037033
         },
         "30d": {
           "value": 25.5,
-          "change": 2,
-          "percent": 7.8431372549019605
+          "change": 2.5,
+          "percent": 9.803921568627452
         },
         "365d": {
           "value": 20.5,
-          "change": 7,
-          "percent": 34.146341463414636
+          "change": 7.5,
+          "percent": 36.58536585365854
         }
       },
       "chart": [
@@ -154,9 +154,22 @@
           "ts": 1797554116462,
           "value": 27.5,
           "batchId": "2436"
+        },
+        {
+          "ts": 1797899618432,
+          "value": 28,
+          "batchId": "2441"
         }
       ],
       "history": [
+        {
+          "id": "12120175",
+          "batchId": "2441",
+          "previousValue": 27.5,
+          "newValue": 28,
+          "change": 0.5,
+          "effectiveAt": "2026-12-22T00:33:38.432+00:00"
+        },
         {
           "id": "12118770",
           "batchId": "2436",
@@ -172,14 +185,6 @@
           "newValue": 27,
           "change": 0.5,
           "effectiveAt": "2026-12-14T23:23:48.792+00:00"
-        },
-        {
-          "id": "12117025",
-          "batchId": "2431",
-          "previousValue": 26,
-          "newValue": 26.5,
-          "change": 0.5,
-          "effectiveAt": "2026-12-12T20:33:49.541+00:00"
         }
       ]
     }

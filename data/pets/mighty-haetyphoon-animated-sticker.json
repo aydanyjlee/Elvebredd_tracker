@@ -4,24 +4,24 @@
   "name": "Mighty Haetyphoon Animated Sticker",
   "image": "/images/pets/Mighty Haetyphoon Animated Sticker.png",
   "itemType": "stickers",
-  "scrapedAt": "2026-12-21T05:31:01.948Z",
+  "scrapedAt": "2026-12-22T06:43:22.222Z",
   "variants": [
     {
       "id": "1988666",
       "variantCode": 0,
       "mutation": "",
       "label": "default no potion",
-      "currentValue": 1,
+      "currentValue": 0.5,
       "comparisons": {
         "7d": {
           "value": 1,
-          "change": 0,
-          "percent": 0
+          "change": -0.5,
+          "percent": -50
         },
         "30d": {
           "value": 1,
-          "change": 0,
-          "percent": 0
+          "change": -0.5,
+          "percent": -50
         },
         "365d": {
           "value": null,
@@ -39,9 +39,22 @@
           "ts": 1794790837145,
           "value": 1,
           "batchId": "2393"
+        },
+        {
+          "ts": 1797899618432,
+          "value": 0.5,
+          "batchId": "2441"
         }
       ],
       "history": [
+        {
+          "id": "12120430",
+          "batchId": "2441",
+          "previousValue": 1,
+          "newValue": 0.5,
+          "change": -0.5,
+          "effectiveAt": "2026-12-22T00:33:38.432+00:00"
+        },
         {
           "id": "12105657",
           "batchId": "2393",

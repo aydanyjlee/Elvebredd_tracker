@@ -4,29 +4,29 @@
   "name": "Christmas Pudding Pup Bait",
   "image": "/images/pets/Christmas Pudding Pup Bait.png",
   "itemType": "food",
-  "scrapedAt": "2026-12-21T05:30:52.187Z",
+  "scrapedAt": "2026-12-22T06:43:10.761Z",
   "variants": [
     {
       "id": "9784",
       "variantCode": 0,
       "mutation": "",
       "label": "default no potion",
-      "currentValue": 4,
+      "currentValue": 5,
       "comparisons": {
         "7d": {
           "value": 4,
-          "change": 0,
-          "percent": 0
+          "change": 1,
+          "percent": 25
         },
         "30d": {
           "value": 8,
-          "change": -4,
-          "percent": -50
+          "change": -3,
+          "percent": -37.5
         },
         "365d": {
           "value": 8,
-          "change": -4,
-          "percent": -50
+          "change": -3,
+          "percent": -37.5
         }
       },
       "chart": [
@@ -99,9 +99,22 @@
           "ts": 1797107629541,
           "value": 4,
           "batchId": "2431"
+        },
+        {
+          "ts": 1797899618432,
+          "value": 5,
+          "batchId": "2441"
         }
       ],
       "history": [
+        {
+          "id": "12120250",
+          "batchId": "2441",
+          "previousValue": 4,
+          "newValue": 5,
+          "change": 1,
+          "effectiveAt": "2026-12-22T00:33:38.432+00:00"
+        },
         {
           "id": "12117097",
           "batchId": "2431",
@@ -117,14 +130,6 @@
           "newValue": 5,
           "change": -1,
           "effectiveAt": "2026-12-10T23:33:46.87+00:00"
-        },
-        {
-          "id": "12112885",
-          "batchId": "2418",
-          "previousValue": 8,
-          "newValue": 6,
-          "change": -2,
-          "effectiveAt": "2026-12-04T01:28:26.43+00:00"
         }
       ]
     }
