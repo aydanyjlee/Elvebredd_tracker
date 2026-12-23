@@ -4,29 +4,29 @@
   "name": "Elf Hat",
   "image": "/images/pets/Elf Hat.png",
   "itemType": "pet wear",
-  "scrapedAt": "2026-12-22T06:40:04.538Z",
+  "scrapedAt": "2026-12-23T02:16:56.266Z",
   "variants": [
     {
       "id": "6852",
       "variantCode": 0,
       "mutation": "",
       "label": "default no potion",
-      "currentValue": 2.5,
+      "currentValue": 2,
       "comparisons": {
         "7d": {
           "value": 2.5,
+          "change": -0.5,
+          "percent": -20
+        },
+        "30d": {
+          "value": 2,
           "change": 0,
           "percent": 0
         },
-        "30d": {
-          "value": 1.75,
-          "change": 0.75,
-          "percent": 42.857142857142854
-        },
         "365d": {
           "value": 3,
-          "change": -0.5,
-          "percent": -16.666666666666664
+          "change": -1,
+          "percent": -33.33333333333333
         }
       },
       "chart": [
@@ -104,11 +104,24 @@
           "ts": 1795476606519,
           "value": 2.5,
           "batchId": "2403"
+        },
+        {
+          "ts": 1797983324102,
+          "value": 2,
+          "batchId": "2443"
         }
       ],
       "history": [
         {
-          "id": "12108808",
+          "id": "12349962",
+          "batchId": "2443",
+          "previousValue": 2.5,
+          "newValue": 2,
+          "change": -0.5,
+          "effectiveAt": "2026-12-22T23:48:44.102+00:00"
+        },
+        {
+          "id": "12337952",
           "batchId": "2403",
           "previousValue": 2,
           "newValue": 2.5,
@@ -116,20 +129,12 @@
           "effectiveAt": "2026-11-23T23:30:06.519+00:00"
         },
         {
-          "id": "12108410",
+          "id": "12337554",
           "batchId": "2402",
           "previousValue": 1.75,
           "newValue": 2,
           "change": 0.25,
           "effectiveAt": "2026-11-23T01:10:35.741+00:00"
-        },
-        {
-          "id": "12107944",
-          "batchId": "2401",
-          "previousValue": 1.5,
-          "newValue": 1.75,
-          "change": 0.25,
-          "effectiveAt": "2026-11-22T00:13:42.027+00:00"
         }
       ]
     }
