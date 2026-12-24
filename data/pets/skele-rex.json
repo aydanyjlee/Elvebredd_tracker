@@ -4,7 +4,7 @@
   "name": "Skele-Rex",
   "image": "/images/pets/Skele-Rex.png",
   "itemType": "pets",
-  "scrapedAt": "2026-12-23T02:14:27.702Z",
+  "scrapedAt": "2026-12-24T00:14:00.802Z",
   "variants": [
     {
       "id": "2797",
@@ -133,26 +133,34 @@
       "variantCode": 1,
       "mutation": "",
       "label": "default fly",
-      "currentValue": 1.3,
+      "currentValue": 1.35,
       "comparisons": {
         "7d": {
           "value": 1.3,
-          "change": 0,
-          "percent": 0
+          "change": 0.050000000000000044,
+          "percent": 3.8461538461538494
         },
         "30d": {
           "value": 1.3,
-          "change": 0,
-          "percent": 0
+          "change": 0.050000000000000044,
+          "percent": 3.8461538461538494
         },
         "365d": {
           "value": 1.5,
-          "change": -0.19999999999999996,
-          "percent": -13.33333333333333
+          "change": -0.1499999999999999,
+          "percent": -9.999999999999993
         }
       },
       "chart": [],
       "history": [
+        {
+          "id": "12350269",
+          "batchId": "2445",
+          "previousValue": 1.3,
+          "newValue": 1.35,
+          "change": 0.05,
+          "effectiveAt": "2026-12-23T22:16:59.062+00:00"
+        },
         {
           "id": "12324229",
           "batchId": "2367",
@@ -168,14 +176,6 @@
           "newValue": 1.15,
           "change": -0.15,
           "effectiveAt": "2026-10-26T03:50:28.433+00:00"
-        },
-        {
-          "id": "12322388",
-          "batchId": "2364",
-          "previousValue": 1.4,
-          "newValue": 1.3,
-          "change": -0.1,
-          "effectiveAt": "2026-10-25T00:37:18.794+00:00"
         }
       ]
     },
@@ -235,26 +235,34 @@
       "variantCode": 3,
       "mutation": "",
       "label": "default fly ride",
-      "currentValue": 1.7,
+      "currentValue": 1.75,
       "comparisons": {
         "7d": {
           "value": 1.7,
-          "change": 0,
-          "percent": 0
+          "change": 0.050000000000000044,
+          "percent": 2.941176470588238
         },
         "30d": {
           "value": 1.7,
-          "change": 0,
-          "percent": 0
+          "change": 0.050000000000000044,
+          "percent": 2.941176470588238
         },
         "365d": {
           "value": 1.75,
-          "change": -0.050000000000000044,
-          "percent": -2.85714285714286
+          "change": 0,
+          "percent": 0
         }
       },
       "chart": [],
       "history": [
+        {
+          "id": "12350270",
+          "batchId": "2445",
+          "previousValue": 1.7,
+          "newValue": 1.75,
+          "change": 0.05,
+          "effectiveAt": "2026-12-23T22:16:59.062+00:00"
+        },
         {
           "id": "12324231",
           "batchId": "2367",
@@ -270,14 +278,6 @@
           "newValue": 1.55,
           "change": -0.15,
           "effectiveAt": "2026-10-26T03:50:28.433+00:00"
-        },
-        {
-          "id": "12322390",
-          "batchId": "2364",
-          "previousValue": 1.8,
-          "newValue": 1.7,
-          "change": -0.1,
-          "effectiveAt": "2026-10-25T00:37:18.794+00:00"
         }
       ]
     },

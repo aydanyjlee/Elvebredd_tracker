@@ -4,7 +4,7 @@
   "name": "Rainbow Dragon",
   "image": "/images/pets/Rainbow Dragon.png",
   "itemType": "pets",
-  "scrapedAt": "2026-12-23T02:14:22.358Z",
+  "scrapedAt": "2026-12-24T00:13:55.333Z",
   "variants": [
     {
       "id": "2809",
@@ -143,26 +143,34 @@
       "variantCode": 1,
       "mutation": "",
       "label": "default fly",
-      "currentValue": 3.05,
+      "currentValue": 3.1,
       "comparisons": {
         "7d": {
           "value": 3.05,
-          "change": 0,
-          "percent": 0
+          "change": 0.050000000000000266,
+          "percent": 1.6393442622950907
         },
         "30d": {
           "value": 2.15,
-          "change": 0.8999999999999999,
-          "percent": 41.860465116279066
+          "change": 0.9500000000000002,
+          "percent": 44.18604651162792
         },
         "365d": {
           "value": 1.5,
-          "change": 1.5499999999999998,
-          "percent": 103.33333333333331
+          "change": 1.6,
+          "percent": 106.66666666666667
         }
       },
       "chart": [],
       "history": [
+        {
+          "id": "12350271",
+          "batchId": "2445",
+          "previousValue": 3.05,
+          "newValue": 3.1,
+          "change": 0.05,
+          "effectiveAt": "2026-12-23T22:16:59.062+00:00"
+        },
         {
           "id": "12346094",
           "batchId": "2431",
@@ -178,14 +186,6 @@
           "newValue": 2.8,
           "change": 0.25,
           "effectiveAt": "2026-12-12T00:22:27.494+00:00"
-        },
-        {
-          "id": "12344900",
-          "batchId": "2426",
-          "previousValue": 2.3,
-          "newValue": 2.55,
-          "change": 0.25,
-          "effectiveAt": "2026-12-09T18:14:59.835+00:00"
         }
       ]
     },
@@ -245,26 +245,34 @@
       "variantCode": 3,
       "mutation": "",
       "label": "default fly ride",
-      "currentValue": 3.45,
+      "currentValue": 3.5,
       "comparisons": {
         "7d": {
           "value": 3.45,
-          "change": 0,
-          "percent": 0
+          "change": 0.04999999999999982,
+          "percent": 1.4492753623188355
         },
         "30d": {
           "value": 2.55,
-          "change": 0.9000000000000004,
-          "percent": 35.29411764705884
+          "change": 0.9500000000000002,
+          "percent": 37.25490196078432
         },
         "365d": {
           "value": 1.75,
-          "change": 1.7000000000000002,
-          "percent": 97.14285714285715
+          "change": 1.75,
+          "percent": 100
         }
       },
       "chart": [],
       "history": [
+        {
+          "id": "12350272",
+          "batchId": "2445",
+          "previousValue": 3.45,
+          "newValue": 3.5,
+          "change": 0.05,
+          "effectiveAt": "2026-12-23T22:16:59.062+00:00"
+        },
         {
           "id": "12346096",
           "batchId": "2431",
@@ -280,14 +288,6 @@
           "newValue": 3.2,
           "change": 0.25,
           "effectiveAt": "2026-12-12T00:22:27.494+00:00"
-        },
-        {
-          "id": "12344902",
-          "batchId": "2426",
-          "previousValue": 2.7,
-          "newValue": 2.95,
-          "change": 0.25,
-          "effectiveAt": "2026-12-09T18:14:59.835+00:00"
         }
       ]
     },
