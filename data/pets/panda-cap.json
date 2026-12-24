@@ -4,24 +4,24 @@
   "name": "Panda Cap",
   "image": "/images/pets/Panda Cap.png",
   "itemType": "pet wear",
-  "scrapedAt": "2026-12-24T00:16:41.258Z",
+  "scrapedAt": "2026-12-24T17:18:30.176Z",
   "variants": [
     {
       "id": "11752",
       "variantCode": 0,
       "mutation": "",
       "label": "default no potion",
-      "currentValue": 2000,
+      "currentValue": 2100,
       "comparisons": {
         "7d": {
           "value": 1600,
-          "change": 400,
-          "percent": 25
+          "change": 500,
+          "percent": 31.25
         },
         "30d": {
           "value": 1350,
-          "change": 650,
-          "percent": 48.148148148148145
+          "change": 750,
+          "percent": 55.55555555555556
         },
         "365d": {
           "value": null,
@@ -179,11 +179,24 @@
           "ts": 1797899618432,
           "value": 2000,
           "batchId": "2441"
+        },
+        {
+          "ts": 1798064219062,
+          "value": 2100,
+          "batchId": "2445"
         }
       ],
       "history": [
         {
-          "id": "12349505",
+          "id": "13269344",
+          "batchId": "2445",
+          "previousValue": 2000,
+          "newValue": 2100,
+          "change": 100,
+          "effectiveAt": "2026-12-23T22:16:59.062+00:00"
+        },
+        {
+          "id": "13268212",
           "batchId": "2441",
           "previousValue": 1950,
           "newValue": 2000,
@@ -191,20 +204,12 @@
           "effectiveAt": "2026-12-22T00:33:38.432+00:00"
         },
         {
-          "id": "12348609",
+          "id": "13267316",
           "batchId": "2439",
           "previousValue": 1800,
           "newValue": 1950,
           "change": 150,
           "effectiveAt": "2026-12-19T21:26:44.637+00:00"
-        },
-        {
-          "id": "12347979",
-          "batchId": "2436",
-          "previousValue": 1600,
-          "newValue": 1800,
-          "change": 200,
-          "effectiveAt": "2026-12-18T00:35:16.462+00:00"
         }
       ]
     }
