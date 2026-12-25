@@ -4,29 +4,29 @@
   "name": "Rainbow Maker",
   "image": "/images/pets/Rainbow Maker.png",
   "itemType": "pet wear",
-  "scrapedAt": "2026-12-24T17:17:36.531Z",
+  "scrapedAt": "2026-12-25T05:53:00.570Z",
   "variants": [
     {
       "id": "6843",
       "variantCode": 0,
       "mutation": "",
       "label": "default no potion",
-      "currentValue": 92,
+      "currentValue": 94,
       "comparisons": {
         "7d": {
-          "value": 86,
-          "change": 6,
-          "percent": 6.976744186046512
+          "value": 89,
+          "change": 5,
+          "percent": 5.617977528089887
         },
         "30d": {
           "value": 73,
-          "change": 19,
-          "percent": 26.027397260273972
+          "change": 21,
+          "percent": 28.767123287671232
         },
         "365d": {
           "value": 45,
-          "change": 47,
-          "percent": 104.44444444444446
+          "change": 49,
+          "percent": 108.88888888888889
         }
       },
       "chart": [
@@ -374,11 +374,24 @@
           "ts": 1798064219062,
           "value": 92,
           "batchId": "2445"
+        },
+        {
+          "ts": 1798161936065,
+          "value": 94,
+          "batchId": "2447"
         }
       ],
       "history": [
         {
-          "id": "13269173",
+          "id": "13730134",
+          "batchId": "2447",
+          "previousValue": 92,
+          "newValue": 94,
+          "change": 2,
+          "effectiveAt": "2026-12-25T01:25:36.065+00:00"
+        },
+        {
+          "id": "13729408",
           "batchId": "2445",
           "previousValue": 91,
           "newValue": 92,
@@ -386,20 +399,12 @@
           "effectiveAt": "2026-12-23T22:16:59.062+00:00"
         },
         {
-          "id": "13268667",
+          "id": "13728902",
           "batchId": "2443",
           "previousValue": 90,
           "newValue": 91,
           "change": 1,
           "effectiveAt": "2026-12-22T23:48:44.102+00:00"
-        },
-        {
-          "id": "13267964",
-          "batchId": "2441",
-          "previousValue": 89,
-          "newValue": 90,
-          "change": 1,
-          "effectiveAt": "2026-12-22T00:33:38.432+00:00"
         }
       ]
     }

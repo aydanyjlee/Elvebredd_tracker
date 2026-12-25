@@ -4,29 +4,29 @@
   "name": "Neon Pink Scooter",
   "image": "/images/pets/Neon Pink Scooter.png",
   "itemType": "vehicles",
-  "scrapedAt": "2026-12-24T17:16:53.347Z",
+  "scrapedAt": "2026-12-25T05:52:40.608Z",
   "variants": [
     {
       "id": "6868",
       "variantCode": 0,
       "mutation": "",
       "label": "default no potion",
-      "currentValue": 2.75,
+      "currentValue": 2.25,
       "comparisons": {
         "7d": {
           "value": 2.75,
-          "change": 0,
-          "percent": 0
+          "change": -0.5,
+          "percent": -18.181818181818183
         },
         "30d": {
           "value": 2.75,
-          "change": 0,
-          "percent": 0
+          "change": -0.5,
+          "percent": -18.181818181818183
         },
         "365d": {
           "value": 2.75,
-          "change": 0,
-          "percent": 0
+          "change": -0.5,
+          "percent": -18.181818181818183
         }
       },
       "chart": [
@@ -44,11 +44,24 @@
           "ts": 1748987697095,
           "value": 2.75,
           "batchId": "1029"
+        },
+        {
+          "ts": 1798161936065,
+          "value": 2.25,
+          "batchId": "2447"
         }
       ],
       "history": [
         {
-          "id": "13085101",
+          "id": "13730138",
+          "batchId": "2447",
+          "previousValue": 2.75,
+          "newValue": 2.25,
+          "change": -0.5,
+          "effectiveAt": "2026-12-25T01:25:36.065+00:00"
+        },
+        {
+          "id": "13545336",
           "batchId": "1029",
           "previousValue": 2.5,
           "newValue": 2.75,
@@ -56,20 +69,12 @@
           "effectiveAt": "2025-06-03T21:54:57.095+00:00"
         },
         {
-          "id": "13054497",
+          "id": "13514732",
           "batchId": "341",
           "previousValue": 2.25,
           "newValue": 2.5,
           "change": 0.25,
           "effectiveAt": "2024-07-02T15:19:25.211+00:00"
-        },
-        {
-          "id": "13042439",
-          "batchId": "35",
-          "previousValue": null,
-          "newValue": 2.25,
-          "change": null,
-          "effectiveAt": "2023-11-08T22:44:14.212+00:00"
         }
       ]
     }

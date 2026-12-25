@@ -4,29 +4,29 @@
   "name": "Ice Snowboard",
   "image": "/images/pets/Ice Snowboard.png",
   "itemType": "vehicles",
-  "scrapedAt": "2026-12-24T17:17:24.464Z",
+  "scrapedAt": "2026-12-25T05:52:56.122Z",
   "variants": [
     {
       "id": "7392",
       "variantCode": 0,
       "mutation": "",
       "label": "default no potion",
-      "currentValue": 16,
+      "currentValue": 12,
       "comparisons": {
         "7d": {
           "value": 16,
-          "change": 0,
-          "percent": 0
+          "change": -4,
+          "percent": -25
         },
         "30d": {
           "value": 16,
-          "change": 0,
-          "percent": 0
+          "change": -4,
+          "percent": -25
         },
         "365d": {
           "value": 16,
-          "change": 0,
-          "percent": 0
+          "change": -4,
+          "percent": -25
         }
       },
       "chart": [
@@ -39,11 +39,24 @@
           "ts": 1766104116853,
           "value": 16,
           "batchId": "1760"
+        },
+        {
+          "ts": 1798161936065,
+          "value": 12,
+          "batchId": "2447"
         }
       ],
       "history": [
         {
-          "id": "13120334",
+          "id": "13730174",
+          "batchId": "2447",
+          "previousValue": 16,
+          "newValue": 12,
+          "change": -4,
+          "effectiveAt": "2026-12-25T01:25:36.065+00:00"
+        },
+        {
+          "id": "13580569",
           "batchId": "1760",
           "previousValue": 11,
           "newValue": 16,
@@ -51,7 +64,7 @@
           "effectiveAt": "2025-12-19T00:28:36.853+00:00"
         },
         {
-          "id": "13085125",
+          "id": "13545360",
           "batchId": "1029",
           "previousValue": null,
           "newValue": 11,

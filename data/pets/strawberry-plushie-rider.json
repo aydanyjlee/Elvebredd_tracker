@@ -4,24 +4,24 @@
   "name": "Strawberry Plushie Rider",
   "image": "/images/pets/Strawberry Plushie Rider.png",
   "itemType": "pet wear",
-  "scrapedAt": "2026-12-24T17:17:36.086Z",
+  "scrapedAt": "2026-12-25T05:53:00.281Z",
   "variants": [
     {
       "id": "10358",
       "variantCode": 0,
       "mutation": "",
       "label": "default no potion",
-      "currentValue": 126,
+      "currentValue": 132,
       "comparisons": {
         "7d": {
-          "value": 114,
+          "value": 120,
           "change": 12,
-          "percent": 10.526315789473683
+          "percent": 10
         },
         "30d": {
           "value": 110,
-          "change": 16,
-          "percent": 14.545454545454545
+          "change": 22,
+          "percent": 20
         },
         "365d": {
           "value": null,
@@ -114,11 +114,24 @@
           "ts": 1797817360977,
           "value": 126,
           "batchId": "2440"
+        },
+        {
+          "ts": 1798161936065,
+          "value": 132,
+          "batchId": "2447"
         }
       ],
       "history": [
         {
-          "id": "13267625",
+          "id": "13730325",
+          "batchId": "2447",
+          "previousValue": 126,
+          "newValue": 132,
+          "change": 6,
+          "effectiveAt": "2026-12-25T01:25:36.065+00:00"
+        },
+        {
+          "id": "13727860",
           "batchId": "2440",
           "previousValue": 120,
           "newValue": 126,
@@ -126,20 +139,12 @@
           "effectiveAt": "2026-12-21T01:42:40.977+00:00"
         },
         {
-          "id": "13266677",
+          "id": "13726912",
           "batchId": "2436",
           "previousValue": 114,
           "newValue": 120,
           "change": 6,
           "effectiveAt": "2026-12-18T00:35:16.462+00:00"
-        },
-        {
-          "id": "13265869",
-          "batchId": "2433",
-          "previousValue": 110,
-          "newValue": 114,
-          "change": 4,
-          "effectiveAt": "2026-12-14T23:23:48.792+00:00"
         }
       ]
     }

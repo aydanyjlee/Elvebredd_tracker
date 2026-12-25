@@ -4,29 +4,29 @@
   "name": "White Snowboard",
   "image": "/images/pets/White Snowboard.png",
   "itemType": "vehicles",
-  "scrapedAt": "2026-12-24T17:17:28.094Z",
+  "scrapedAt": "2026-12-25T05:52:57.418Z",
   "variants": [
     {
       "id": "7403",
       "variantCode": 0,
       "mutation": "",
       "label": "default no potion",
-      "currentValue": 1.25,
+      "currentValue": 1,
       "comparisons": {
         "7d": {
           "value": 1.25,
-          "change": 0,
-          "percent": 0
+          "change": -0.25,
+          "percent": -20
         },
         "30d": {
           "value": 1.25,
-          "change": 0,
-          "percent": 0
+          "change": -0.25,
+          "percent": -20
         },
         "365d": {
           "value": 1.25,
-          "change": 0,
-          "percent": 0
+          "change": -0.25,
+          "percent": -20
         }
       },
       "chart": [
@@ -44,11 +44,24 @@
           "ts": 1766104116853,
           "value": 1.25,
           "batchId": "1760"
+        },
+        {
+          "ts": 1798161936065,
+          "value": 1,
+          "batchId": "2447"
         }
       ],
       "history": [
         {
-          "id": "13120345",
+          "id": "13730183",
+          "batchId": "2447",
+          "previousValue": 1.25,
+          "newValue": 1,
+          "change": -0.25,
+          "effectiveAt": "2026-12-25T01:25:36.065+00:00"
+        },
+        {
+          "id": "13580580",
           "batchId": "1760",
           "previousValue": 2,
           "newValue": 1.25,
@@ -56,20 +69,12 @@
           "effectiveAt": "2025-12-19T00:28:36.853+00:00"
         },
         {
-          "id": "13098199",
+          "id": "13558434",
           "batchId": "1337",
           "previousValue": 2.5,
           "newValue": 2,
           "change": -0.5,
           "effectiveAt": "2025-08-16T19:13:27.332+00:00"
-        },
-        {
-          "id": "13085136",
-          "batchId": "1029",
-          "previousValue": null,
-          "newValue": 2.5,
-          "change": null,
-          "effectiveAt": "2025-06-03T21:54:57.095+00:00"
         }
       ]
     }

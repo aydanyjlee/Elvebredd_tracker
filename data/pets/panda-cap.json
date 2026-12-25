@@ -4,24 +4,24 @@
   "name": "Panda Cap",
   "image": "/images/pets/Panda Cap.png",
   "itemType": "pet wear",
-  "scrapedAt": "2026-12-24T17:18:30.176Z",
+  "scrapedAt": "2026-12-25T05:53:26.167Z",
   "variants": [
     {
       "id": "11752",
       "variantCode": 0,
       "mutation": "",
       "label": "default no potion",
-      "currentValue": 2100,
+      "currentValue": 2200,
       "comparisons": {
         "7d": {
-          "value": 1600,
-          "change": 500,
-          "percent": 31.25
+          "value": 1800,
+          "change": 400,
+          "percent": 22.22222222222222
         },
         "30d": {
           "value": 1350,
-          "change": 750,
-          "percent": 55.55555555555556
+          "change": 850,
+          "percent": 62.96296296296296
         },
         "365d": {
           "value": null,
@@ -184,11 +184,24 @@
           "ts": 1798064219062,
           "value": 2100,
           "batchId": "2445"
+        },
+        {
+          "ts": 1798161936065,
+          "value": 2200,
+          "batchId": "2447"
         }
       ],
       "history": [
         {
-          "id": "13269344",
+          "id": "13730355",
+          "batchId": "2447",
+          "previousValue": 2100,
+          "newValue": 2200,
+          "change": 100,
+          "effectiveAt": "2026-12-25T01:25:36.065+00:00"
+        },
+        {
+          "id": "13729579",
           "batchId": "2445",
           "previousValue": 2000,
           "newValue": 2100,
@@ -196,20 +209,12 @@
           "effectiveAt": "2026-12-23T22:16:59.062+00:00"
         },
         {
-          "id": "13268212",
+          "id": "13728447",
           "batchId": "2441",
           "previousValue": 1950,
           "newValue": 2000,
           "change": 50,
           "effectiveAt": "2026-12-22T00:33:38.432+00:00"
-        },
-        {
-          "id": "13267316",
-          "batchId": "2439",
-          "previousValue": 1800,
-          "newValue": 1950,
-          "change": 150,
-          "effectiveAt": "2026-12-19T21:26:44.637+00:00"
         }
       ]
     }

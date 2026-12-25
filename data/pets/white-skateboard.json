@@ -4,29 +4,29 @@
   "name": "White Skateboard",
   "image": "/images/pets/White Skateboard.png",
   "itemType": "vehicles",
-  "scrapedAt": "2026-12-24T17:17:28.469Z",
+  "scrapedAt": "2026-12-25T05:52:58.186Z",
   "variants": [
     {
       "id": "7434",
       "variantCode": 0,
       "mutation": "",
       "label": "default no potion",
-      "currentValue": 1.1,
+      "currentValue": 0.8,
       "comparisons": {
         "7d": {
           "value": 1.1,
-          "change": 0,
-          "percent": 0
+          "change": -0.30000000000000004,
+          "percent": -27.272727272727277
         },
         "30d": {
           "value": 1.1,
-          "change": 0,
-          "percent": 0
+          "change": -0.30000000000000004,
+          "percent": -27.272727272727277
         },
         "365d": {
           "value": 1.1,
-          "change": 0,
-          "percent": 0
+          "change": -0.30000000000000004,
+          "percent": -27.272727272727277
         }
       },
       "chart": [
@@ -39,11 +39,24 @@
           "ts": 1766104116853,
           "value": 1.1,
           "batchId": "1760"
+        },
+        {
+          "ts": 1798161936065,
+          "value": 0.8,
+          "batchId": "2447"
         }
       ],
       "history": [
         {
-          "id": "13120375",
+          "id": "13730208",
+          "batchId": "2447",
+          "previousValue": 1.1,
+          "newValue": 0.8,
+          "change": -0.3,
+          "effectiveAt": "2026-12-25T01:25:36.065+00:00"
+        },
+        {
+          "id": "13580610",
           "batchId": "1760",
           "previousValue": 1.5,
           "newValue": 1.1,
@@ -51,7 +64,7 @@
           "effectiveAt": "2025-12-19T00:28:36.853+00:00"
         },
         {
-          "id": "13085167",
+          "id": "13545402",
           "batchId": "1029",
           "previousValue": null,
           "newValue": 1.5,

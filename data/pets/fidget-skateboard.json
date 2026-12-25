@@ -4,29 +4,29 @@
   "name": "Fidget Skateboard",
   "image": "/images/pets/Fidget Skateboard.png",
   "itemType": "vehicles",
-  "scrapedAt": "2026-12-24T17:17:08.870Z",
+  "scrapedAt": "2026-12-25T05:52:48.957Z",
   "variants": [
     {
       "id": "7429",
       "variantCode": 0,
       "mutation": "",
       "label": "default no potion",
-      "currentValue": 2.5,
+      "currentValue": 1.5,
       "comparisons": {
         "7d": {
           "value": 2.5,
-          "change": 0,
-          "percent": 0
+          "change": -1,
+          "percent": -40
         },
         "30d": {
           "value": 2.5,
-          "change": 0,
-          "percent": 0
+          "change": -1,
+          "percent": -40
         },
         "365d": {
           "value": 2.5,
-          "change": 0,
-          "percent": 0
+          "change": -1,
+          "percent": -40
         }
       },
       "chart": [
@@ -39,11 +39,24 @@
           "ts": 1766104116853,
           "value": 2.5,
           "batchId": "1760"
+        },
+        {
+          "ts": 1798161936065,
+          "value": 1.5,
+          "batchId": "2447"
         }
       ],
       "history": [
         {
-          "id": "13120371",
+          "id": "13730203",
+          "batchId": "2447",
+          "previousValue": 2.5,
+          "newValue": 1.5,
+          "change": -1,
+          "effectiveAt": "2026-12-25T01:25:36.065+00:00"
+        },
+        {
+          "id": "13580606",
           "batchId": "1760",
           "previousValue": 2,
           "newValue": 2.5,
@@ -51,7 +64,7 @@
           "effectiveAt": "2025-12-19T00:28:36.853+00:00"
         },
         {
-          "id": "13085162",
+          "id": "13545397",
           "batchId": "1029",
           "previousValue": null,
           "newValue": 2,

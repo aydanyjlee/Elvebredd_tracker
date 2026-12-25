@@ -4,29 +4,29 @@
   "name": "Strawberry Shortcake Bat Dragon",
   "image": "/images/pets/Strawberry Shortcake Bat Dragon.png",
   "itemType": "pets",
-  "scrapedAt": "2026-12-24T17:13:32.629Z",
+  "scrapedAt": "2026-12-25T05:50:54.566Z",
   "variants": [
     {
       "id": "2269",
       "variantCode": 0,
       "mutation": "",
       "label": "default no potion",
-      "currentValue": 49,
+      "currentValue": 50,
       "comparisons": {
         "7d": {
           "value": 42,
-          "change": 7,
-          "percent": 16.666666666666664
+          "change": 8,
+          "percent": 19.047619047619047
         },
         "30d": {
-          "value": 78,
-          "change": -29,
-          "percent": -37.17948717948718
+          "value": 79.5,
+          "change": -29.5,
+          "percent": -37.10691823899371
         },
         "365d": {
           "value": 23.5,
-          "change": 25.5,
-          "percent": 108.51063829787233
+          "change": 26.5,
+          "percent": 112.7659574468085
         }
       },
       "chart": [
@@ -924,11 +924,24 @@
           "ts": 1797983324102,
           "value": 49,
           "batchId": "2443"
+        },
+        {
+          "ts": 1798161936065,
+          "value": 50,
+          "batchId": "2447"
         }
       ],
       "history": [
         {
-          "id": "13268563",
+          "id": "13729886",
+          "batchId": "2447",
+          "previousValue": 49,
+          "newValue": 50,
+          "change": 1,
+          "effectiveAt": "2026-12-25T01:25:36.065+00:00"
+        },
+        {
+          "id": "13728798",
           "batchId": "2443",
           "previousValue": 48,
           "newValue": 49,
@@ -936,20 +949,12 @@
           "effectiveAt": "2026-12-22T23:48:44.102+00:00"
         },
         {
-          "id": "13267892",
+          "id": "13728127",
           "batchId": "2441",
           "previousValue": 46,
           "newValue": 48,
           "change": 2,
           "effectiveAt": "2026-12-22T00:33:38.432+00:00"
-        },
-        {
-          "id": "13267513",
-          "batchId": "2440",
-          "previousValue": 44.5,
-          "newValue": 46,
-          "change": 1.5,
-          "effectiveAt": "2026-12-21T01:42:40.977+00:00"
         }
       ]
     },
@@ -958,28 +963,36 @@
       "variantCode": 1,
       "mutation": "",
       "label": "default fly",
-      "currentValue": 49.85,
+      "currentValue": 50.85,
       "comparisons": {
         "7d": {
           "value": 42.85,
-          "change": 7,
-          "percent": 16.33605600933489
+          "change": 8,
+          "percent": 18.66977829638273
         },
         "30d": {
-          "value": 78.85,
-          "change": -28.999999999999993,
-          "percent": -36.778693722257444
+          "value": 80.35,
+          "change": -29.499999999999993,
+          "percent": -36.714374611076536
         },
         "365d": {
           "value": 24,
-          "change": 25.85,
-          "percent": 107.70833333333334
+          "change": 26.85,
+          "percent": 111.87500000000001
         }
       },
       "chart": [],
       "history": [
         {
-          "id": "13268564",
+          "id": "13729887",
+          "batchId": "2447",
+          "previousValue": 49.85,
+          "newValue": 50.85,
+          "change": 1,
+          "effectiveAt": "2026-12-25T01:25:36.065+00:00"
+        },
+        {
+          "id": "13728799",
           "batchId": "2443",
           "previousValue": 48.85,
           "newValue": 49.85,
@@ -987,20 +1000,12 @@
           "effectiveAt": "2026-12-22T23:48:44.102+00:00"
         },
         {
-          "id": "13267893",
+          "id": "13728128",
           "batchId": "2441",
           "previousValue": 46.85,
           "newValue": 48.85,
           "change": 2,
           "effectiveAt": "2026-12-22T00:33:38.432+00:00"
-        },
-        {
-          "id": "13267514",
-          "batchId": "2440",
-          "previousValue": 45.35,
-          "newValue": 46.85,
-          "change": 1.5,
-          "effectiveAt": "2026-12-21T01:42:40.977+00:00"
         }
       ]
     },
@@ -1009,28 +1014,36 @@
       "variantCode": 2,
       "mutation": "",
       "label": "default ride",
-      "currentValue": 49.5,
+      "currentValue": 50.5,
       "comparisons": {
         "7d": {
           "value": 42.5,
-          "change": 7,
-          "percent": 16.470588235294116
+          "change": 8,
+          "percent": 18.823529411764707
         },
         "30d": {
-          "value": 78.5,
-          "change": -29,
-          "percent": -36.94267515923567
+          "value": 80,
+          "change": -29.5,
+          "percent": -36.875
         },
         "365d": {
           "value": 24,
-          "change": 25.5,
-          "percent": 106.25
+          "change": 26.5,
+          "percent": 110.41666666666667
         }
       },
       "chart": [],
       "history": [
         {
-          "id": "13268565",
+          "id": "13729888",
+          "batchId": "2447",
+          "previousValue": 49.5,
+          "newValue": 50.5,
+          "change": 1,
+          "effectiveAt": "2026-12-25T01:25:36.065+00:00"
+        },
+        {
+          "id": "13728800",
           "batchId": "2443",
           "previousValue": 48.5,
           "newValue": 49.5,
@@ -1038,20 +1051,12 @@
           "effectiveAt": "2026-12-22T23:48:44.102+00:00"
         },
         {
-          "id": "13267894",
+          "id": "13728129",
           "batchId": "2441",
           "previousValue": 46.5,
           "newValue": 48.5,
           "change": 2,
           "effectiveAt": "2026-12-22T00:33:38.432+00:00"
-        },
-        {
-          "id": "13267515",
-          "batchId": "2440",
-          "previousValue": 45,
-          "newValue": 46.5,
-          "change": 1.5,
-          "effectiveAt": "2026-12-21T01:42:40.977+00:00"
         }
       ]
     },
@@ -1060,28 +1065,36 @@
       "variantCode": 3,
       "mutation": "",
       "label": "default fly ride",
-      "currentValue": 51,
+      "currentValue": 52,
       "comparisons": {
         "7d": {
           "value": 44,
-          "change": 7,
-          "percent": 15.909090909090908
+          "change": 8,
+          "percent": 18.181818181818183
         },
         "30d": {
-          "value": 80,
-          "change": -29,
-          "percent": -36.25
+          "value": 81.5,
+          "change": -29.5,
+          "percent": -36.19631901840491
         },
         "365d": {
           "value": 24.75,
-          "change": 26.25,
-          "percent": 106.06060606060606
+          "change": 27.25,
+          "percent": 110.1010101010101
         }
       },
       "chart": [],
       "history": [
         {
-          "id": "13268566",
+          "id": "13729889",
+          "batchId": "2447",
+          "previousValue": 51,
+          "newValue": 52,
+          "change": 1,
+          "effectiveAt": "2026-12-25T01:25:36.065+00:00"
+        },
+        {
+          "id": "13728801",
           "batchId": "2443",
           "previousValue": 50,
           "newValue": 51,
@@ -1089,20 +1102,12 @@
           "effectiveAt": "2026-12-22T23:48:44.102+00:00"
         },
         {
-          "id": "13267895",
+          "id": "13728130",
           "batchId": "2441",
           "previousValue": 48,
           "newValue": 50,
           "change": 2,
           "effectiveAt": "2026-12-22T00:33:38.432+00:00"
-        },
-        {
-          "id": "13267516",
-          "batchId": "2440",
-          "previousValue": 46.5,
-          "newValue": 48,
-          "change": 1.5,
-          "effectiveAt": "2026-12-21T01:42:40.977+00:00"
         }
       ]
     },
@@ -1119,20 +1124,20 @@
           "percent": 8.695652173913043
         },
         "30d": {
-          "value": 173,
-          "change": -48,
-          "percent": -27.74566473988439
+          "value": 175,
+          "change": -50,
+          "percent": -28.57142857142857
         },
         "365d": {
-          "value": 74,
-          "change": 51,
-          "percent": 68.91891891891892
+          "value": 73,
+          "change": 52,
+          "percent": 71.23287671232876
         }
       },
       "chart": [],
       "history": [
         {
-          "id": "13268567",
+          "id": "13728802",
           "batchId": "2443",
           "previousValue": 123,
           "newValue": 125,
@@ -1140,7 +1145,7 @@
           "effectiveAt": "2026-12-22T23:48:44.102+00:00"
         },
         {
-          "id": "13267896",
+          "id": "13728131",
           "batchId": "2441",
           "previousValue": 119,
           "newValue": 123,
@@ -1148,7 +1153,7 @@
           "effectiveAt": "2026-12-22T00:33:38.432+00:00"
         },
         {
-          "id": "13267517",
+          "id": "13727752",
           "batchId": "2440",
           "previousValue": 117,
           "newValue": 119,
@@ -1170,20 +1175,20 @@
           "percent": 8.771929824561402
         },
         "30d": {
-          "value": 172,
-          "change": -48,
-          "percent": -27.906976744186046
+          "value": 174,
+          "change": -50,
+          "percent": -28.735632183908045
         },
         "365d": {
-          "value": 74.5,
-          "change": 49.5,
-          "percent": 66.44295302013423
+          "value": 73.5,
+          "change": 50.5,
+          "percent": 68.70748299319727
         }
       },
       "chart": [],
       "history": [
         {
-          "id": "13268568",
+          "id": "13728803",
           "batchId": "2443",
           "previousValue": 122,
           "newValue": 124,
@@ -1191,7 +1196,7 @@
           "effectiveAt": "2026-12-22T23:48:44.102+00:00"
         },
         {
-          "id": "13267897",
+          "id": "13728132",
           "batchId": "2441",
           "previousValue": 118,
           "newValue": 122,
@@ -1199,7 +1204,7 @@
           "effectiveAt": "2026-12-22T00:33:38.432+00:00"
         },
         {
-          "id": "13267518",
+          "id": "13727753",
           "batchId": "2440",
           "previousValue": 116,
           "newValue": 118,
@@ -1221,20 +1226,20 @@
           "percent": 8.771929824561402
         },
         "30d": {
-          "value": 172,
-          "change": -48,
-          "percent": -27.906976744186046
+          "value": 174,
+          "change": -50,
+          "percent": -28.735632183908045
         },
         "365d": {
-          "value": 74.5,
-          "change": 49.5,
-          "percent": 66.44295302013423
+          "value": 73.5,
+          "change": 50.5,
+          "percent": 68.70748299319727
         }
       },
       "chart": [],
       "history": [
         {
-          "id": "13268569",
+          "id": "13728804",
           "batchId": "2443",
           "previousValue": 122,
           "newValue": 124,
@@ -1242,7 +1247,7 @@
           "effectiveAt": "2026-12-22T23:48:44.102+00:00"
         },
         {
-          "id": "13267898",
+          "id": "13728133",
           "batchId": "2441",
           "previousValue": 118,
           "newValue": 122,
@@ -1250,7 +1255,7 @@
           "effectiveAt": "2026-12-22T00:33:38.432+00:00"
         },
         {
-          "id": "13267519",
+          "id": "13727754",
           "batchId": "2440",
           "previousValue": 116,
           "newValue": 118,
@@ -1272,20 +1277,20 @@
           "percent": 8.695652173913043
         },
         "30d": {
-          "value": 173,
-          "change": -48,
-          "percent": -27.74566473988439
+          "value": 175,
+          "change": -50,
+          "percent": -28.57142857142857
         },
         "365d": {
-          "value": 75,
-          "change": 50,
-          "percent": 66.66666666666666
+          "value": 74,
+          "change": 51,
+          "percent": 68.91891891891892
         }
       },
       "chart": [],
       "history": [
         {
-          "id": "13268570",
+          "id": "13728805",
           "batchId": "2443",
           "previousValue": 123,
           "newValue": 125,
@@ -1293,7 +1298,7 @@
           "effectiveAt": "2026-12-22T23:48:44.102+00:00"
         },
         {
-          "id": "13267899",
+          "id": "13728134",
           "batchId": "2441",
           "previousValue": 119,
           "newValue": 123,
@@ -1301,7 +1306,7 @@
           "effectiveAt": "2026-12-22T00:33:38.432+00:00"
         },
         {
-          "id": "13267520",
+          "id": "13727755",
           "batchId": "2440",
           "previousValue": 117,
           "newValue": 119,
@@ -1318,9 +1323,9 @@
       "currentValue": 399,
       "comparisons": {
         "7d": {
-          "value": 393,
-          "change": 6,
-          "percent": 1.5267175572519083
+          "value": 395,
+          "change": 4,
+          "percent": 1.0126582278481013
         },
         "30d": {
           "value": 528,
@@ -1328,15 +1333,15 @@
           "percent": -24.431818181818183
         },
         "365d": {
-          "value": 293,
-          "change": 106,
-          "percent": 36.177474402730375
+          "value": 289,
+          "change": 110,
+          "percent": 38.062283737024224
         }
       },
       "chart": [],
       "history": [
         {
-          "id": "13267168",
+          "id": "13727403",
           "batchId": "2439",
           "previousValue": 395,
           "newValue": 399,
@@ -1344,7 +1349,7 @@
           "effectiveAt": "2026-12-19T21:26:44.637+00:00"
         },
         {
-          "id": "13266445",
+          "id": "13726680",
           "batchId": "2436",
           "previousValue": 393,
           "newValue": 395,
@@ -1352,7 +1357,7 @@
           "effectiveAt": "2026-12-18T00:35:16.462+00:00"
         },
         {
-          "id": "13266023",
+          "id": "13726258",
           "batchId": "2434",
           "previousValue": 408,
           "newValue": 393,
@@ -1369,9 +1374,9 @@
       "currentValue": 384.9,
       "comparisons": {
         "7d": {
-          "value": 378.9,
-          "change": 6,
-          "percent": 1.5835312747426764
+          "value": 380.9,
+          "change": 4,
+          "percent": 1.0501443948542926
         },
         "30d": {
           "value": 513.9,
@@ -1379,15 +1384,15 @@
           "percent": -25.102159953298308
         },
         "365d": {
-          "value": 275,
-          "change": 109.89999999999998,
-          "percent": 39.963636363636354
+          "value": 271,
+          "change": 113.89999999999998,
+          "percent": 42.02952029520294
         }
       },
       "chart": [],
       "history": [
         {
-          "id": "13267169",
+          "id": "13727404",
           "batchId": "2439",
           "previousValue": 380.9,
           "newValue": 384.9,
@@ -1395,7 +1400,7 @@
           "effectiveAt": "2026-12-19T21:26:44.637+00:00"
         },
         {
-          "id": "13266446",
+          "id": "13726681",
           "batchId": "2436",
           "previousValue": 378.9,
           "newValue": 380.9,
@@ -1403,7 +1408,7 @@
           "effectiveAt": "2026-12-18T00:35:16.462+00:00"
         },
         {
-          "id": "13266024",
+          "id": "13726259",
           "batchId": "2434",
           "previousValue": 393.9,
           "newValue": 378.9,
@@ -1420,9 +1425,9 @@
       "currentValue": 384,
       "comparisons": {
         "7d": {
-          "value": 378,
-          "change": 6,
-          "percent": 1.5873015873015872
+          "value": 380,
+          "change": 4,
+          "percent": 1.0526315789473684
         },
         "30d": {
           "value": 513,
@@ -1430,15 +1435,15 @@
           "percent": -25.146198830409354
         },
         "365d": {
-          "value": 275,
-          "change": 109,
-          "percent": 39.63636363636363
+          "value": 271,
+          "change": 113,
+          "percent": 41.69741697416974
         }
       },
       "chart": [],
       "history": [
         {
-          "id": "13267170",
+          "id": "13727405",
           "batchId": "2439",
           "previousValue": 380,
           "newValue": 384,
@@ -1446,7 +1451,7 @@
           "effectiveAt": "2026-12-19T21:26:44.637+00:00"
         },
         {
-          "id": "13266447",
+          "id": "13726682",
           "batchId": "2436",
           "previousValue": 378,
           "newValue": 380,
@@ -1454,7 +1459,7 @@
           "effectiveAt": "2026-12-18T00:35:16.462+00:00"
         },
         {
-          "id": "13266025",
+          "id": "13726260",
           "batchId": "2434",
           "previousValue": 393,
           "newValue": 378,
@@ -1471,9 +1476,9 @@
       "currentValue": 386,
       "comparisons": {
         "7d": {
-          "value": 380,
-          "change": 6,
-          "percent": 1.5789473684210527
+          "value": 382,
+          "change": 4,
+          "percent": 1.0471204188481675
         },
         "30d": {
           "value": 515,
@@ -1481,15 +1486,15 @@
           "percent": -25.04854368932039
         },
         "365d": {
-          "value": 276,
-          "change": 110,
-          "percent": 39.85507246376812
+          "value": 272,
+          "change": 114,
+          "percent": 41.911764705882355
         }
       },
       "chart": [],
       "history": [
         {
-          "id": "13267171",
+          "id": "13727406",
           "batchId": "2439",
           "previousValue": 382,
           "newValue": 386,
@@ -1497,7 +1502,7 @@
           "effectiveAt": "2026-12-19T21:26:44.637+00:00"
         },
         {
-          "id": "13266448",
+          "id": "13726683",
           "batchId": "2436",
           "previousValue": 380,
           "newValue": 382,
@@ -1505,7 +1510,7 @@
           "effectiveAt": "2026-12-18T00:35:16.462+00:00"
         },
         {
-          "id": "13266026",
+          "id": "13726261",
           "batchId": "2434",
           "previousValue": 395,
           "newValue": 380,

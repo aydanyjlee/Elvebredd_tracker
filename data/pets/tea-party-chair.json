@@ -4,29 +4,29 @@
   "name": "Tea Party Chair",
   "image": "/images/pets/Tea Party Chair.png",
   "itemType": "toys",
-  "scrapedAt": "2026-12-24T17:21:42.457Z",
+  "scrapedAt": "2026-12-25T05:55:04.349Z",
   "variants": [
     {
       "id": "7328",
       "variantCode": 0,
       "mutation": "",
       "label": "default no potion",
-      "currentValue": 3,
+      "currentValue": 2.75,
       "comparisons": {
         "7d": {
           "value": 3,
-          "change": 0,
-          "percent": 0
+          "change": -0.25,
+          "percent": -8.333333333333332
         },
         "30d": {
           "value": 3,
-          "change": 0,
-          "percent": 0
+          "change": -0.25,
+          "percent": -8.333333333333332
         },
         "365d": {
           "value": 2.5,
-          "change": 0.5,
-          "percent": 20
+          "change": 0.25,
+          "percent": 10
         }
       },
       "chart": [
@@ -49,11 +49,24 @@
           "ts": 1774618053000,
           "value": 3,
           "batchId": "1925"
+        },
+        {
+          "ts": 1798161936065,
+          "value": 2.75,
+          "batchId": "2447"
         }
       ],
       "history": [
         {
-          "id": "13145967",
+          "id": "13730170",
+          "batchId": "2447",
+          "previousValue": 3,
+          "newValue": 2.75,
+          "change": -0.25,
+          "effectiveAt": "2026-12-25T01:25:36.065+00:00"
+        },
+        {
+          "id": "13606202",
           "batchId": "1925",
           "previousValue": 2.5,
           "newValue": 3,
@@ -61,20 +74,12 @@
           "effectiveAt": "2026-03-27T13:27:33+00:00"
         },
         {
-          "id": "13127065",
+          "id": "13587300",
           "batchId": "1845",
           "previousValue": 3,
           "newValue": 2.5,
           "change": -0.5,
           "effectiveAt": "2026-01-09T23:55:29+00:00"
-        },
-        {
-          "id": "13123285",
-          "batchId": "1797",
-          "previousValue": 2.5,
-          "newValue": 3,
-          "change": 0.5,
-          "effectiveAt": "2025-12-28T19:38:39.112+00:00"
         }
       ]
     }

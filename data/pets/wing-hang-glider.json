@@ -4,29 +4,29 @@
   "name": "Wing Hang Glider",
   "image": "/images/pets/Wing Hang Glider.png",
   "itemType": "toys",
-  "scrapedAt": "2026-12-24T17:21:43.453Z",
+  "scrapedAt": "2026-12-25T05:55:04.789Z",
   "variants": [
     {
       "id": "8663",
       "variantCode": 0,
       "mutation": "",
       "label": "default no potion",
-      "currentValue": 1.5,
+      "currentValue": 1.75,
       "comparisons": {
         "7d": {
           "value": 1.5,
-          "change": 0,
-          "percent": 0
+          "change": 0.25,
+          "percent": 16.666666666666664
         },
         "30d": {
           "value": 1.5,
-          "change": 0,
-          "percent": 0
+          "change": 0.25,
+          "percent": 16.666666666666664
         },
         "365d": {
           "value": 0.2,
-          "change": 1.3,
-          "percent": 650
+          "change": 1.55,
+          "percent": 775
         }
       },
       "chart": [
@@ -49,11 +49,24 @@
           "ts": 1774618053000,
           "value": 1.5,
           "batchId": "1925"
+        },
+        {
+          "ts": 1798161936065,
+          "value": 1.75,
+          "batchId": "2447"
         }
       ],
       "history": [
         {
-          "id": "13145987",
+          "id": "13730248",
+          "batchId": "2447",
+          "previousValue": 1.5,
+          "newValue": 1.75,
+          "change": 0.25,
+          "effectiveAt": "2026-12-25T01:25:36.065+00:00"
+        },
+        {
+          "id": "13606222",
           "batchId": "1925",
           "previousValue": 0.25,
           "newValue": 1.5,
@@ -61,20 +74,12 @@
           "effectiveAt": "2026-03-27T13:27:33+00:00"
         },
         {
-          "id": "13145950",
+          "id": "13606185",
           "batchId": "1924",
           "previousValue": 0.2,
           "newValue": 0.25,
           "change": 0.05,
           "effectiveAt": "2026-03-27T08:47:02+00:00"
-        },
-        {
-          "id": "13094371",
-          "batchId": "1244",
-          "previousValue": 0.045,
-          "newValue": 0.2,
-          "change": 0.155,
-          "effectiveAt": "2025-07-25T21:42:50.653+00:00"
         }
       ]
     }

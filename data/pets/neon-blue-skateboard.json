@@ -4,29 +4,29 @@
   "name": "Neon Blue Skateboard",
   "image": "/images/pets/Neon Blue Skateboard.png",
   "itemType": "vehicles",
-  "scrapedAt": "2026-12-24T17:16:51.204Z",
+  "scrapedAt": "2026-12-25T05:52:40.011Z",
   "variants": [
     {
       "id": "7422",
       "variantCode": 0,
       "mutation": "",
       "label": "default no potion",
-      "currentValue": 3.25,
+      "currentValue": 2.25,
       "comparisons": {
         "7d": {
           "value": 3.25,
-          "change": 0,
-          "percent": 0
+          "change": -1,
+          "percent": -30.76923076923077
         },
         "30d": {
           "value": 3.25,
-          "change": 0,
-          "percent": 0
+          "change": -1,
+          "percent": -30.76923076923077
         },
         "365d": {
           "value": 3.25,
-          "change": 0,
-          "percent": 0
+          "change": -1,
+          "percent": -30.76923076923077
         }
       },
       "chart": [
@@ -39,11 +39,24 @@
           "ts": 1766104116853,
           "value": 3.25,
           "batchId": "1760"
+        },
+        {
+          "ts": 1798161936065,
+          "value": 2.25,
+          "batchId": "2447"
         }
       ],
       "history": [
         {
-          "id": "13120364",
+          "id": "13730196",
+          "batchId": "2447",
+          "previousValue": 3.25,
+          "newValue": 2.25,
+          "change": -1,
+          "effectiveAt": "2026-12-25T01:25:36.065+00:00"
+        },
+        {
+          "id": "13580599",
           "batchId": "1760",
           "previousValue": 2.5,
           "newValue": 3.25,
@@ -51,7 +64,7 @@
           "effectiveAt": "2025-12-19T00:28:36.853+00:00"
         },
         {
-          "id": "13085155",
+          "id": "13545390",
           "batchId": "1029",
           "previousValue": null,
           "newValue": 2.5,

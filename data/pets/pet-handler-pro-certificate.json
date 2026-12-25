@@ -4,29 +4,29 @@
   "name": "Pet Handler Pro Certificate",
   "image": "/images/pets/Pet Handler Pro Certificate.png",
   "itemType": "gifts",
-  "scrapedAt": "2026-12-24T17:21:21.012Z",
+  "scrapedAt": "2026-12-25T05:54:54.000Z",
   "variants": [
     {
       "id": "6829",
       "variantCode": 0,
       "mutation": "",
       "label": "default no potion",
-      "currentValue": 2.15,
+      "currentValue": 2.2,
       "comparisons": {
         "7d": {
           "value": 2.15,
-          "change": 0,
-          "percent": 0
+          "change": 0.050000000000000266,
+          "percent": 2.32558139534885
         },
         "30d": {
           "value": 2.15,
-          "change": 0,
-          "percent": 0
+          "change": 0.050000000000000266,
+          "percent": 2.32558139534885
         },
         "365d": {
           "value": 2.55,
-          "change": -0.3999999999999999,
-          "percent": -15.68627450980392
+          "change": -0.34999999999999964,
+          "percent": -13.725490196078418
         }
       },
       "chart": [
@@ -74,11 +74,24 @@
           "ts": 1791506060286,
           "value": 2.15,
           "batchId": "2345"
+        },
+        {
+          "ts": 1798161936065,
+          "value": 2.2,
+          "batchId": "2447"
         }
       ],
       "history": [
         {
-          "id": "13234910",
+          "id": "13730133",
+          "batchId": "2447",
+          "previousValue": 2.15,
+          "newValue": 2.2,
+          "change": 0.05,
+          "effectiveAt": "2026-12-25T01:25:36.065+00:00"
+        },
+        {
+          "id": "13695145",
           "batchId": "2345",
           "previousValue": 2.1,
           "newValue": 2.15,
@@ -86,20 +99,12 @@
           "effectiveAt": "2026-10-09T00:34:20.286+00:00"
         },
         {
-          "id": "13198954",
+          "id": "13659189",
           "batchId": "2199",
           "previousValue": 2.2,
           "newValue": 2.1,
           "change": -0.1,
           "effectiveAt": "2026-07-05T00:01:01+00:00"
-        },
-        {
-          "id": "13183608",
-          "batchId": "2100",
-          "previousValue": 2.3,
-          "newValue": 2.2,
-          "change": -0.1,
-          "effectiveAt": "2026-05-26T23:17:45+00:00"
         }
       ]
     }

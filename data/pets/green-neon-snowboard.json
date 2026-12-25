@@ -4,29 +4,29 @@
   "name": "Green Neon Snowboard",
   "image": "/images/pets/Green Neon Snowboard.png",
   "itemType": "vehicles",
-  "scrapedAt": "2026-12-24T17:17:26.018Z",
+  "scrapedAt": "2026-12-25T05:52:56.591Z",
   "variants": [
     {
       "id": "7399",
       "variantCode": 0,
       "mutation": "",
       "label": "default no potion",
-      "currentValue": 10,
+      "currentValue": 9,
       "comparisons": {
         "7d": {
           "value": 10,
-          "change": 0,
-          "percent": 0
+          "change": -1,
+          "percent": -10
         },
         "30d": {
           "value": 10,
-          "change": 0,
-          "percent": 0
+          "change": -1,
+          "percent": -10
         },
         "365d": {
           "value": 10,
-          "change": 0,
-          "percent": 0
+          "change": -1,
+          "percent": -10
         }
       },
       "chart": [
@@ -44,11 +44,24 @@
           "ts": 1766104116853,
           "value": 10,
           "batchId": "1760"
+        },
+        {
+          "ts": 1798161936065,
+          "value": 9,
+          "batchId": "2447"
         }
       ],
       "history": [
         {
-          "id": "13120341",
+          "id": "13730180",
+          "batchId": "2447",
+          "previousValue": 10,
+          "newValue": 9,
+          "change": -1,
+          "effectiveAt": "2026-12-25T01:25:36.065+00:00"
+        },
+        {
+          "id": "13580576",
           "batchId": "1760",
           "previousValue": 7,
           "newValue": 10,
@@ -56,20 +69,12 @@
           "effectiveAt": "2025-12-19T00:28:36.853+00:00"
         },
         {
-          "id": "13091785",
+          "id": "13552020",
           "batchId": "1176",
           "previousValue": 4,
           "newValue": 7,
           "change": 3,
           "effectiveAt": "2025-07-08T20:27:09.425+00:00"
-        },
-        {
-          "id": "13085132",
-          "batchId": "1029",
-          "previousValue": null,
-          "newValue": 4,
-          "change": null,
-          "effectiveAt": "2025-06-03T21:54:57.095+00:00"
         }
       ]
     }

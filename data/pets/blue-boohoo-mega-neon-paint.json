@@ -4,24 +4,24 @@
   "name": "Blue Boohoo Mega Neon Paint",
   "image": "/images/pets/Blue Boohoo Mega Neon Paint.png",
   "itemType": "toys",
-  "scrapedAt": "2026-12-24T17:21:34.627Z",
+  "scrapedAt": "2026-12-25T05:55:02.046Z",
   "variants": [
     {
       "id": "1545085",
       "variantCode": 0,
       "mutation": "",
       "label": "default no potion",
-      "currentValue": 1,
+      "currentValue": 0.95,
       "comparisons": {
         "7d": {
           "value": 1,
-          "change": 0,
-          "percent": 0
+          "change": -0.050000000000000044,
+          "percent": -5.000000000000004
         },
         "30d": {
           "value": 1,
-          "change": 0,
-          "percent": 0
+          "change": -0.050000000000000044,
+          "percent": -5.000000000000004
         },
         "365d": {
           "value": null,
@@ -34,11 +34,24 @@
           "ts": 1792803377767,
           "value": 1,
           "batchId": "2363"
+        },
+        {
+          "ts": 1798161936065,
+          "value": 0.95,
+          "batchId": "2447"
         }
       ],
       "history": [
         {
-          "id": "13240760",
+          "id": "13730414",
+          "batchId": "2447",
+          "previousValue": 1,
+          "newValue": 0.95,
+          "change": -0.05,
+          "effectiveAt": "2026-12-25T01:25:36.065+00:00"
+        },
+        {
+          "id": "13700995",
           "batchId": "2363",
           "previousValue": null,
           "newValue": 1,

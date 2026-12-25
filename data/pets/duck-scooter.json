@@ -4,29 +4,29 @@
   "name": "Duck Scooter",
   "image": "/images/pets/Duck Scooter.png",
   "itemType": "vehicles",
-  "scrapedAt": "2026-12-24T17:17:10.319Z",
+  "scrapedAt": "2026-12-25T05:52:48.522Z",
   "variants": [
     {
       "id": "7410",
       "variantCode": 0,
       "mutation": "",
       "label": "default no potion",
-      "currentValue": 2,
+      "currentValue": 1.75,
       "comparisons": {
         "7d": {
           "value": 2,
-          "change": 0,
-          "percent": 0
+          "change": -0.25,
+          "percent": -12.5
         },
         "30d": {
           "value": 2,
-          "change": 0,
-          "percent": 0
+          "change": -0.25,
+          "percent": -12.5
         },
         "365d": {
           "value": 2,
-          "change": 0,
-          "percent": 0
+          "change": -0.25,
+          "percent": -12.5
         }
       },
       "chart": [
@@ -39,11 +39,24 @@
           "ts": 1766104116853,
           "value": 2,
           "batchId": "1760"
+        },
+        {
+          "ts": 1798161936065,
+          "value": 1.75,
+          "batchId": "2447"
         }
       ],
       "history": [
         {
-          "id": "13120352",
+          "id": "13730189",
+          "batchId": "2447",
+          "previousValue": 2,
+          "newValue": 1.75,
+          "change": -0.25,
+          "effectiveAt": "2026-12-25T01:25:36.065+00:00"
+        },
+        {
+          "id": "13580587",
           "batchId": "1760",
           "previousValue": 2.5,
           "newValue": 2,
@@ -51,7 +64,7 @@
           "effectiveAt": "2025-12-19T00:28:36.853+00:00"
         },
         {
-          "id": "13085143",
+          "id": "13545378",
           "batchId": "1029",
           "previousValue": null,
           "newValue": 2.5,

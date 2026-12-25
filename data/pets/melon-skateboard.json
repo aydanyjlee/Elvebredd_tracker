@@ -4,24 +4,24 @@
   "name": "Melon Skateboard",
   "image": "/images/pets/Melon Skateboard.png",
   "itemType": "vehicles",
-  "scrapedAt": "2026-12-24T17:17:10.518Z",
+  "scrapedAt": "2026-12-25T05:52:49.177Z",
   "variants": [
     {
       "id": "10352",
       "variantCode": 0,
       "mutation": "",
       "label": "default no potion",
-      "currentValue": 2,
+      "currentValue": 1.5,
       "comparisons": {
         "7d": {
           "value": 2,
-          "change": 0,
-          "percent": 0
+          "change": -0.5,
+          "percent": -25
         },
         "30d": {
           "value": 2,
-          "change": 0,
-          "percent": 0
+          "change": -0.5,
+          "percent": -25
         },
         "365d": {
           "value": null,
@@ -39,11 +39,24 @@
           "ts": 1793750855000,
           "value": 2,
           "batchId": "2376"
+        },
+        {
+          "ts": 1798161936065,
+          "value": 1.5,
+          "batchId": "2447"
         }
       ],
       "history": [
         {
-          "id": "13247678",
+          "id": "13730324",
+          "batchId": "2447",
+          "previousValue": 2,
+          "newValue": 1.5,
+          "change": -0.5,
+          "effectiveAt": "2026-12-25T01:25:36.065+00:00"
+        },
+        {
+          "id": "13707913",
           "batchId": "2376",
           "previousValue": 2.5,
           "newValue": 2,
@@ -51,7 +64,7 @@
           "effectiveAt": "2026-11-04T00:07:35+00:00"
         },
         {
-          "id": "13138276",
+          "id": "13598511",
           "batchId": "1890",
           "previousValue": null,
           "newValue": 2.5,

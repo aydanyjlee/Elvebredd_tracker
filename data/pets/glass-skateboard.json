@@ -4,29 +4,29 @@
   "name": "Glass Skateboard",
   "image": "/images/pets/Glass Skateboard.png",
   "itemType": "vehicles",
-  "scrapedAt": "2026-12-24T17:17:17.950Z",
+  "scrapedAt": "2026-12-25T05:52:53.352Z",
   "variants": [
     {
       "id": "7431",
       "variantCode": 0,
       "mutation": "",
       "label": "default no potion",
-      "currentValue": 1.75,
+      "currentValue": 1.2,
       "comparisons": {
         "7d": {
           "value": 1.75,
-          "change": 0,
-          "percent": 0
+          "change": -0.55,
+          "percent": -31.428571428571434
         },
         "30d": {
           "value": 1.75,
-          "change": 0,
-          "percent": 0
+          "change": -0.55,
+          "percent": -31.428571428571434
         },
         "365d": {
           "value": 1.75,
-          "change": 0,
-          "percent": 0
+          "change": -0.55,
+          "percent": -31.428571428571434
         }
       },
       "chart": [
@@ -34,11 +34,24 @@
           "ts": 1748987697095,
           "value": 1.75,
           "batchId": "1029"
+        },
+        {
+          "ts": 1798161936065,
+          "value": 1.2,
+          "batchId": "2447"
         }
       ],
       "history": [
         {
-          "id": "13085164",
+          "id": "13730205",
+          "batchId": "2447",
+          "previousValue": 1.75,
+          "newValue": 1.2,
+          "change": -0.55,
+          "effectiveAt": "2026-12-25T01:25:36.065+00:00"
+        },
+        {
+          "id": "13545399",
           "batchId": "1029",
           "previousValue": null,
           "newValue": 1.75,

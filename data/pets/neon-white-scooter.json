@@ -4,29 +4,29 @@
   "name": "Neon White Scooter",
   "image": "/images/pets/Neon White Scooter.png",
   "itemType": "vehicles",
-  "scrapedAt": "2026-12-24T17:16:52.128Z",
+  "scrapedAt": "2026-12-25T05:52:39.559Z",
   "variants": [
     {
       "id": "6869",
       "variantCode": 0,
       "mutation": "",
       "label": "default no potion",
-      "currentValue": 3,
+      "currentValue": 2.75,
       "comparisons": {
         "7d": {
           "value": 3,
-          "change": 0,
-          "percent": 0
+          "change": -0.25,
+          "percent": -8.333333333333332
         },
         "30d": {
           "value": 3,
-          "change": 0,
-          "percent": 0
+          "change": -0.25,
+          "percent": -8.333333333333332
         },
         "365d": {
           "value": 3,
-          "change": 0,
-          "percent": 0
+          "change": -0.25,
+          "percent": -8.333333333333332
         }
       },
       "chart": [
@@ -44,11 +44,24 @@
           "ts": 1748987697095,
           "value": 3,
           "batchId": "1029"
+        },
+        {
+          "ts": 1798161936065,
+          "value": 2.75,
+          "batchId": "2447"
         }
       ],
       "history": [
         {
-          "id": "13085102",
+          "id": "13730139",
+          "batchId": "2447",
+          "previousValue": 3,
+          "newValue": 2.75,
+          "change": -0.25,
+          "effectiveAt": "2026-12-25T01:25:36.065+00:00"
+        },
+        {
+          "id": "13545337",
           "batchId": "1029",
           "previousValue": 2.5,
           "newValue": 3,
@@ -56,20 +69,12 @@
           "effectiveAt": "2025-06-03T21:54:57.095+00:00"
         },
         {
-          "id": "13054498",
+          "id": "13514733",
           "batchId": "341",
           "previousValue": 2.25,
           "newValue": 2.5,
           "change": 0.25,
           "effectiveAt": "2024-07-02T15:19:25.211+00:00"
-        },
-        {
-          "id": "13042440",
-          "batchId": "35",
-          "previousValue": null,
-          "newValue": 2.25,
-          "change": null,
-          "effectiveAt": "2023-11-08T22:44:14.212+00:00"
         }
       ]
     }

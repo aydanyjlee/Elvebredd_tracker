@@ -4,19 +4,19 @@
   "name": "Hooray Pink Mega Neon Paint",
   "image": "/images/pets/Hooray Pink Mega Neon Paint.png",
   "itemType": "toys",
-  "scrapedAt": "2026-12-24T17:21:34.828Z",
+  "scrapedAt": "2026-12-25T05:55:02.466Z",
   "variants": [
     {
       "id": "2644924",
       "variantCode": 0,
       "mutation": "",
       "label": "default no potion",
-      "currentValue": 1,
+      "currentValue": 0.95,
       "comparisons": {
         "7d": {
           "value": 1,
-          "change": 0,
-          "percent": 0
+          "change": -0.050000000000000044,
+          "percent": -5.000000000000004
         },
         "30d": {
           "value": null,
@@ -34,11 +34,24 @@
           "ts": 1796347706430,
           "value": 1,
           "batchId": "2418"
+        },
+        {
+          "ts": 1798161936065,
+          "value": 0.95,
+          "batchId": "2447"
         }
       ],
       "history": [
         {
-          "id": "13260825",
+          "id": "13730427",
+          "batchId": "2447",
+          "previousValue": 1,
+          "newValue": 0.95,
+          "change": -0.05,
+          "effectiveAt": "2026-12-25T01:25:36.065+00:00"
+        },
+        {
+          "id": "13721060",
           "batchId": "2418",
           "previousValue": null,
           "newValue": 1,

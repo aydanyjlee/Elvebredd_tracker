@@ -4,29 +4,29 @@
   "name": "Wood Skateboard",
   "image": "/images/pets/Wood Skateboard.png",
   "itemType": "vehicles",
-  "scrapedAt": "2026-12-24T17:17:18.133Z",
+  "scrapedAt": "2026-12-25T05:52:53.506Z",
   "variants": [
     {
       "id": "7432",
       "variantCode": 0,
       "mutation": "",
       "label": "default no potion",
-      "currentValue": 1.75,
+      "currentValue": 1.2,
       "comparisons": {
         "7d": {
           "value": 1.75,
-          "change": 0,
-          "percent": 0
+          "change": -0.55,
+          "percent": -31.428571428571434
         },
         "30d": {
           "value": 1.75,
-          "change": 0,
-          "percent": 0
+          "change": -0.55,
+          "percent": -31.428571428571434
         },
         "365d": {
           "value": 1.75,
-          "change": 0,
-          "percent": 0
+          "change": -0.55,
+          "percent": -31.428571428571434
         }
       },
       "chart": [
@@ -44,11 +44,24 @@
           "ts": 1766104116853,
           "value": 1.75,
           "batchId": "1760"
+        },
+        {
+          "ts": 1798161936065,
+          "value": 1.2,
+          "batchId": "2447"
         }
       ],
       "history": [
         {
-          "id": "13120373",
+          "id": "13730206",
+          "batchId": "2447",
+          "previousValue": 1.75,
+          "newValue": 1.2,
+          "change": -0.55,
+          "effectiveAt": "2026-12-25T01:25:36.065+00:00"
+        },
+        {
+          "id": "13580608",
           "batchId": "1760",
           "previousValue": 1.15,
           "newValue": 1.75,
@@ -56,20 +69,12 @@
           "effectiveAt": "2025-12-19T00:28:36.853+00:00"
         },
         {
-          "id": "13098206",
+          "id": "13558441",
           "batchId": "1337",
           "previousValue": 1.75,
           "newValue": 1.15,
           "change": -0.6,
           "effectiveAt": "2025-08-16T19:13:27.332+00:00"
-        },
-        {
-          "id": "13085165",
-          "batchId": "1029",
-          "previousValue": null,
-          "newValue": 1.75,
-          "change": null,
-          "effectiveAt": "2025-06-03T21:54:57.095+00:00"
         }
       ]
     }

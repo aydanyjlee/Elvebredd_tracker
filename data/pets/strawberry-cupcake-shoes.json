@@ -4,24 +4,24 @@
   "name": "Strawberry Cupcake Shoes",
   "image": "/images/pets/Strawberry Cupcake Shoes.png",
   "itemType": "pet wear",
-  "scrapedAt": "2026-12-24T17:17:35.277Z",
+  "scrapedAt": "2026-12-25T05:53:00.131Z",
   "variants": [
     {
       "id": "10359",
       "variantCode": 0,
       "mutation": "",
       "label": "default no potion",
-      "currentValue": 210,
+      "currentValue": 220,
       "comparisons": {
         "7d": {
-          "value": 188,
-          "change": 22,
-          "percent": 11.702127659574469
+          "value": 200,
+          "change": 20,
+          "percent": 10
         },
         "30d": {
           "value": 180,
-          "change": 30,
-          "percent": 16.666666666666664
+          "change": 40,
+          "percent": 22.22222222222222
         },
         "365d": {
           "value": null,
@@ -109,11 +109,24 @@
           "ts": 1797817360977,
           "value": 210,
           "batchId": "2440"
+        },
+        {
+          "ts": 1798161936065,
+          "value": 220,
+          "batchId": "2447"
         }
       ],
       "history": [
         {
-          "id": "13267626",
+          "id": "13730326",
+          "batchId": "2447",
+          "previousValue": 210,
+          "newValue": 220,
+          "change": 10,
+          "effectiveAt": "2026-12-25T01:25:36.065+00:00"
+        },
+        {
+          "id": "13727861",
           "batchId": "2440",
           "previousValue": 200,
           "newValue": 210,
@@ -121,20 +134,12 @@
           "effectiveAt": "2026-12-21T01:42:40.977+00:00"
         },
         {
-          "id": "13266678",
+          "id": "13726913",
           "batchId": "2436",
           "previousValue": 188,
           "newValue": 200,
           "change": 12,
           "effectiveAt": "2026-12-18T00:35:16.462+00:00"
-        },
-        {
-          "id": "13265870",
-          "batchId": "2433",
-          "previousValue": 180,
-          "newValue": 188,
-          "change": 8,
-          "effectiveAt": "2026-12-14T23:23:48.792+00:00"
         }
       ]
     }
