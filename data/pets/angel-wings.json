@@ -4,29 +4,29 @@
   "name": "Angel Wings",
   "image": "/images/pets/Angel Wings.png",
   "itemType": "pet wear",
-  "scrapedAt": "2026-12-25T05:53:01.436Z",
+  "scrapedAt": "2026-12-26T05:45:49.131Z",
   "variants": [
     {
       "id": "6849",
       "variantCode": 0,
       "mutation": "",
       "label": "default no potion",
-      "currentValue": 36,
+      "currentValue": 36.5,
       "comparisons": {
         "7d": {
           "value": 35,
-          "change": 1,
-          "percent": 2.857142857142857
+          "change": 1.5,
+          "percent": 4.285714285714286
         },
         "30d": {
           "value": 35,
-          "change": 1,
-          "percent": 2.857142857142857
+          "change": 1.5,
+          "percent": 4.285714285714286
         },
         "365d": {
           "value": 15,
-          "change": 21,
-          "percent": 140
+          "change": 21.5,
+          "percent": 143.33333333333334
         }
       },
       "chart": [
@@ -214,9 +214,22 @@
           "ts": 1798161936065,
           "value": 36,
           "batchId": "2447"
+        },
+        {
+          "ts": 1798249275129,
+          "value": 36.5,
+          "batchId": "2449"
         }
       ],
       "history": [
+        {
+          "id": "13730819",
+          "batchId": "2449",
+          "previousValue": 36,
+          "newValue": 36.5,
+          "change": 0.5,
+          "effectiveAt": "2026-12-26T01:41:15.129+00:00"
+        },
         {
           "id": "13730135",
           "batchId": "2447",
@@ -232,14 +245,6 @@
           "newValue": 35.5,
           "change": 0.5,
           "effectiveAt": "2026-12-22T00:33:38.432+00:00"
-        },
-        {
-          "id": "13680383",
-          "batchId": "2293",
-          "previousValue": 34,
-          "newValue": 35,
-          "change": 1,
-          "effectiveAt": "2026-08-29T00:08:07+00:00"
         }
       ]
     }

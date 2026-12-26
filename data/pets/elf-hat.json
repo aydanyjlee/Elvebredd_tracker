@@ -4,29 +4,29 @@
   "name": "Elf Hat",
   "image": "/images/pets/Elf Hat.png",
   "itemType": "pet wear",
-  "scrapedAt": "2026-12-25T05:53:27.133Z",
+  "scrapedAt": "2026-12-26T05:46:16.557Z",
   "variants": [
     {
       "id": "6852",
       "variantCode": 0,
       "mutation": "",
       "label": "default no potion",
-      "currentValue": 2,
+      "currentValue": 1.75,
       "comparisons": {
         "7d": {
           "value": 2.5,
-          "change": -0.5,
-          "percent": -20
+          "change": -0.75,
+          "percent": -30
         },
         "30d": {
           "value": 2.5,
-          "change": -0.5,
-          "percent": -20
+          "change": -0.75,
+          "percent": -30
         },
         "365d": {
           "value": 3,
-          "change": -1,
-          "percent": -33.33333333333333
+          "change": -1.25,
+          "percent": -41.66666666666667
         }
       },
       "chart": [
@@ -109,9 +109,22 @@
           "ts": 1797983324102,
           "value": 2,
           "batchId": "2443"
+        },
+        {
+          "ts": 1798249275129,
+          "value": 1.75,
+          "batchId": "2449"
         }
       ],
       "history": [
+        {
+          "id": "13730820",
+          "batchId": "2449",
+          "previousValue": 2,
+          "newValue": 1.75,
+          "change": -0.25,
+          "effectiveAt": "2026-12-26T01:41:15.129+00:00"
+        },
         {
           "id": "13728904",
           "batchId": "2443",
@@ -127,14 +140,6 @@
           "newValue": 2.5,
           "change": 0.5,
           "effectiveAt": "2026-11-23T23:30:06.519+00:00"
-        },
-        {
-          "id": "13716496",
-          "batchId": "2402",
-          "previousValue": 1.75,
-          "newValue": 2,
-          "change": 0.25,
-          "effectiveAt": "2026-11-23T01:10:35.741+00:00"
         }
       ]
     }

@@ -4,29 +4,29 @@
   "name": "Rainbow Maker",
   "image": "/images/pets/Rainbow Maker.png",
   "itemType": "pet wear",
-  "scrapedAt": "2026-12-25T05:53:00.570Z",
+  "scrapedAt": "2026-12-26T05:45:47.994Z",
   "variants": [
     {
       "id": "6843",
       "variantCode": 0,
       "mutation": "",
       "label": "default no potion",
-      "currentValue": 94,
+      "currentValue": 95,
       "comparisons": {
         "7d": {
           "value": 89,
-          "change": 5,
-          "percent": 5.617977528089887
+          "change": 6,
+          "percent": 6.741573033707865
         },
         "30d": {
-          "value": 73,
-          "change": 21,
-          "percent": 28.767123287671232
+          "value": 73.5,
+          "change": 21.5,
+          "percent": 29.25170068027211
         },
         "365d": {
           "value": 45,
-          "change": 49,
-          "percent": 108.88888888888889
+          "change": 50,
+          "percent": 111.11111111111111
         }
       },
       "chart": [
@@ -379,9 +379,22 @@
           "ts": 1798161936065,
           "value": 94,
           "batchId": "2447"
+        },
+        {
+          "ts": 1798249275129,
+          "value": 95,
+          "batchId": "2449"
         }
       ],
       "history": [
+        {
+          "id": "13730816",
+          "batchId": "2449",
+          "previousValue": 94,
+          "newValue": 95,
+          "change": 1,
+          "effectiveAt": "2026-12-26T01:41:15.129+00:00"
+        },
         {
           "id": "13730134",
           "batchId": "2447",
@@ -397,14 +410,6 @@
           "newValue": 92,
           "change": 1,
           "effectiveAt": "2026-12-23T22:16:59.062+00:00"
-        },
-        {
-          "id": "13728902",
-          "batchId": "2443",
-          "previousValue": 90,
-          "newValue": 91,
-          "change": 1,
-          "effectiveAt": "2026-12-22T23:48:44.102+00:00"
         }
       ]
     }

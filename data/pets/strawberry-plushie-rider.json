@@ -4,24 +4,24 @@
   "name": "Strawberry Plushie Rider",
   "image": "/images/pets/Strawberry Plushie Rider.png",
   "itemType": "pet wear",
-  "scrapedAt": "2026-12-25T05:53:00.281Z",
+  "scrapedAt": "2026-12-26T05:45:47.757Z",
   "variants": [
     {
       "id": "10358",
       "variantCode": 0,
       "mutation": "",
       "label": "default no potion",
-      "currentValue": 132,
+      "currentValue": 134,
       "comparisons": {
         "7d": {
           "value": 120,
-          "change": 12,
-          "percent": 10
+          "change": 14,
+          "percent": 11.666666666666666
         },
         "30d": {
           "value": 110,
-          "change": 22,
-          "percent": 20
+          "change": 24,
+          "percent": 21.818181818181817
         },
         "365d": {
           "value": null,
@@ -119,9 +119,22 @@
           "ts": 1798161936065,
           "value": 132,
           "batchId": "2447"
+        },
+        {
+          "ts": 1798249275129,
+          "value": 134,
+          "batchId": "2449"
         }
       ],
       "history": [
+        {
+          "id": "13730960",
+          "batchId": "2449",
+          "previousValue": 132,
+          "newValue": 134,
+          "change": 2,
+          "effectiveAt": "2026-12-26T01:41:15.129+00:00"
+        },
         {
           "id": "13730325",
           "batchId": "2447",
@@ -137,14 +150,6 @@
           "newValue": 126,
           "change": 6,
           "effectiveAt": "2026-12-21T01:42:40.977+00:00"
-        },
-        {
-          "id": "13726912",
-          "batchId": "2436",
-          "previousValue": 114,
-          "newValue": 120,
-          "change": 6,
-          "effectiveAt": "2026-12-18T00:35:16.462+00:00"
         }
       ]
     }
