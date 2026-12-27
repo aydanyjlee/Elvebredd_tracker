@@ -4,29 +4,29 @@
   "name": "Ribcage Carriage",
   "image": "/images/pets/Ribcage Carriage.png",
   "itemType": "vehicles",
-  "scrapedAt": "2026-12-26T05:45:21.495Z",
+  "scrapedAt": "2026-12-27T05:35:55.115Z",
   "variants": [
     {
       "id": "7556",
       "variantCode": 0,
       "mutation": "",
       "label": "default no potion",
-      "currentValue": 0.75,
+      "currentValue": 0.6,
       "comparisons": {
         "7d": {
           "value": 0.75,
-          "change": 0,
-          "percent": 0
+          "change": -0.15000000000000002,
+          "percent": -20.000000000000004
         },
         "30d": {
           "value": 0.75,
-          "change": 0,
-          "percent": 0
+          "change": -0.15000000000000002,
+          "percent": -20.000000000000004
         },
         "365d": {
           "value": 0.75,
-          "change": 0,
-          "percent": 0
+          "change": -0.15000000000000002,
+          "percent": -20.000000000000004
         }
       },
       "chart": [
@@ -34,11 +34,24 @@
           "ts": 1749159982158,
           "value": 0.75,
           "batchId": "1043"
+        },
+        {
+          "ts": 1798329588316,
+          "value": 0.6,
+          "batchId": "2451"
         }
       ],
       "history": [
         {
-          "id": "13546568",
+          "id": "14194457",
+          "batchId": "2451",
+          "previousValue": 0.75,
+          "newValue": 0.6,
+          "change": -0.15,
+          "effectiveAt": "2026-12-26T23:59:48.316+00:00"
+        },
+        {
+          "id": "14009760",
           "batchId": "1043",
           "previousValue": null,
           "newValue": 0.75,

@@ -4,29 +4,29 @@
   "name": "Ember Wings",
   "image": "/images/pets/Ember Wings.png",
   "itemType": "pet wear",
-  "scrapedAt": "2026-12-26T05:45:50.132Z",
+  "scrapedAt": "2026-12-27T05:36:23.570Z",
   "variants": [
     {
       "id": "7712",
       "variantCode": 0,
       "mutation": "",
       "label": "default no potion",
-      "currentValue": 7,
+      "currentValue": 5.5,
       "comparisons": {
         "7d": {
           "value": 7,
-          "change": 0,
-          "percent": 0
+          "change": -1.5,
+          "percent": -21.428571428571427
         },
         "30d": {
           "value": 7,
-          "change": 0,
-          "percent": 0
+          "change": -1.5,
+          "percent": -21.428571428571427
         },
         "365d": {
           "value": 16,
-          "change": -9,
-          "percent": -56.25
+          "change": -10.5,
+          "percent": -65.625
         }
       },
       "chart": [
@@ -69,11 +69,24 @@
           "ts": 1790463127022,
           "value": 7,
           "batchId": "2328"
+        },
+        {
+          "ts": 1798329588316,
+          "value": 5.5,
+          "batchId": "2451"
         }
       ],
       "history": [
         {
-          "id": "13691387",
+          "id": "14194458",
+          "batchId": "2451",
+          "previousValue": 7,
+          "newValue": 5.5,
+          "change": -1.5,
+          "effectiveAt": "2026-12-26T23:59:48.316+00:00"
+        },
+        {
+          "id": "14154579",
           "batchId": "2328",
           "previousValue": 7.5,
           "newValue": 7,
@@ -81,20 +94,12 @@
           "effectiveAt": "2026-09-26T22:52:07.022+00:00"
         },
         {
-          "id": "13686483",
+          "id": "14149675",
           "batchId": "2310",
           "previousValue": 9,
           "newValue": 7.5,
           "change": -1.5,
           "effectiveAt": "2026-09-13T22:22:46+00:00"
-        },
-        {
-          "id": "13617505",
-          "batchId": "2007",
-          "previousValue": 10,
-          "newValue": 9,
-          "change": -1,
-          "effectiveAt": "2026-04-19T21:45:48+00:00"
         }
       ]
     }

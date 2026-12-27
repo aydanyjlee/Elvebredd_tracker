@@ -4,29 +4,29 @@
   "name": "Shadow Rider",
   "image": "/images/pets/Shadow Rider.png",
   "itemType": "vehicles",
-  "scrapedAt": "2026-12-26T05:45:18.326Z",
+  "scrapedAt": "2026-12-27T05:35:51.336Z",
   "variants": [
     {
       "id": "7547",
       "variantCode": 0,
       "mutation": "",
       "label": "default no potion",
-      "currentValue": 1.25,
+      "currentValue": 1.15,
       "comparisons": {
         "7d": {
           "value": 1.25,
-          "change": 0,
-          "percent": 0
+          "change": -0.10000000000000009,
+          "percent": -8.000000000000007
         },
         "30d": {
           "value": 1.25,
-          "change": 0,
-          "percent": 0
+          "change": -0.10000000000000009,
+          "percent": -8.000000000000007
         },
         "365d": {
           "value": 1,
-          "change": 0.25,
-          "percent": 25
+          "change": 0.1499999999999999,
+          "percent": 14.999999999999991
         }
       },
       "chart": [
@@ -39,11 +39,24 @@
           "ts": 1774601222000,
           "value": 1.25,
           "batchId": "1924"
+        },
+        {
+          "ts": 1798329588316,
+          "value": 1.15,
+          "batchId": "2451"
         }
       ],
       "history": [
         {
-          "id": "13606181",
+          "id": "14194455",
+          "batchId": "2451",
+          "previousValue": 1.25,
+          "newValue": 1.15,
+          "change": -0.1,
+          "effectiveAt": "2026-12-26T23:59:48.316+00:00"
+        },
+        {
+          "id": "14069373",
           "batchId": "1924",
           "previousValue": 1,
           "newValue": 1.25,
@@ -51,7 +64,7 @@
           "effectiveAt": "2026-03-27T08:47:02+00:00"
         },
         {
-          "id": "13546559",
+          "id": "14009751",
           "batchId": "1043",
           "previousValue": null,
           "newValue": 1,

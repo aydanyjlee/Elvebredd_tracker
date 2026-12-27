@@ -4,29 +4,29 @@
   "name": "Rainbow Maker",
   "image": "/images/pets/Rainbow Maker.png",
   "itemType": "pet wear",
-  "scrapedAt": "2026-12-26T05:45:47.994Z",
+  "scrapedAt": "2026-12-27T05:36:21.384Z",
   "variants": [
     {
       "id": "6843",
       "variantCode": 0,
       "mutation": "",
       "label": "default no potion",
-      "currentValue": 95,
+      "currentValue": 96,
       "comparisons": {
         "7d": {
           "value": 89,
-          "change": 6,
-          "percent": 6.741573033707865
+          "change": 7,
+          "percent": 7.865168539325842
         },
         "30d": {
           "value": 73.5,
-          "change": 21.5,
-          "percent": 29.25170068027211
+          "change": 22.5,
+          "percent": 30.612244897959183
         },
         "365d": {
           "value": 45,
-          "change": 50,
-          "percent": 111.11111111111111
+          "change": 51,
+          "percent": 113.33333333333333
         }
       },
       "chart": [
@@ -384,11 +384,24 @@
           "ts": 1798249275129,
           "value": 95,
           "batchId": "2449"
+        },
+        {
+          "ts": 1798329588316,
+          "value": 96,
+          "batchId": "2451"
         }
       ],
       "history": [
         {
-          "id": "13730816",
+          "id": "14194411",
+          "batchId": "2451",
+          "previousValue": 95,
+          "newValue": 96,
+          "change": 1,
+          "effectiveAt": "2026-12-26T23:59:48.316+00:00"
+        },
+        {
+          "id": "14194008",
           "batchId": "2449",
           "previousValue": 94,
           "newValue": 95,
@@ -396,20 +409,12 @@
           "effectiveAt": "2026-12-26T01:41:15.129+00:00"
         },
         {
-          "id": "13730134",
+          "id": "14193326",
           "batchId": "2447",
           "previousValue": 92,
           "newValue": 94,
           "change": 2,
           "effectiveAt": "2026-12-25T01:25:36.065+00:00"
-        },
-        {
-          "id": "13729408",
-          "batchId": "2445",
-          "previousValue": 91,
-          "newValue": 92,
-          "change": 1,
-          "effectiveAt": "2026-12-23T22:16:59.062+00:00"
         }
       ]
     }

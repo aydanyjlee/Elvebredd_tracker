@@ -4,29 +4,29 @@
   "name": "Dragonfly Fairy Wings",
   "image": "/images/pets/Dragonfly Fairy Wings.png",
   "itemType": "pet wear",
-  "scrapedAt": "2026-12-26T05:45:49.752Z",
+  "scrapedAt": "2026-12-27T05:36:23.124Z",
   "variants": [
     {
       "id": "7334",
       "variantCode": 0,
       "mutation": "",
       "label": "default no potion",
-      "currentValue": 13,
+      "currentValue": 12,
       "comparisons": {
         "7d": {
           "value": 13,
-          "change": 0,
-          "percent": 0
+          "change": -1,
+          "percent": -7.6923076923076925
         },
         "30d": {
           "value": 14,
-          "change": -1,
-          "percent": -7.142857142857142
+          "change": -2,
+          "percent": -14.285714285714285
         },
         "365d": {
           "value": 25,
-          "change": -12,
-          "percent": -48
+          "change": -13,
+          "percent": -52
         }
       },
       "chart": [
@@ -74,11 +74,24 @@
           "ts": 1797290628792,
           "value": 13,
           "batchId": "2433"
+        },
+        {
+          "ts": 1798329588316,
+          "value": 12,
+          "batchId": "2451"
         }
       ],
       "history": [
         {
-          "id": "13726047",
+          "id": "14194426",
+          "batchId": "2451",
+          "previousValue": 13,
+          "newValue": 12,
+          "change": -1,
+          "effectiveAt": "2026-12-26T23:59:48.316+00:00"
+        },
+        {
+          "id": "14189239",
           "batchId": "2433",
           "previousValue": 14,
           "newValue": 13,
@@ -86,20 +99,12 @@
           "effectiveAt": "2026-12-14T23:23:48.792+00:00"
         },
         {
-          "id": "13691658",
+          "id": "14154850",
           "batchId": "2329",
           "previousValue": 15,
           "newValue": 14,
           "change": -1,
           "effectiveAt": "2026-09-27T21:17:03.733+00:00"
-        },
-        {
-          "id": "13688010",
-          "batchId": "2315",
-          "previousValue": 16,
-          "newValue": 15,
-          "change": -1,
-          "effectiveAt": "2026-09-17T20:08:33+00:00"
         }
       ]
     }

@@ -4,29 +4,29 @@
   "name": "Super Jetpack",
   "image": "/images/pets/Super Jetpack.png",
   "itemType": "vehicles",
-  "scrapedAt": "2026-12-26T05:45:24.849Z",
+  "scrapedAt": "2026-12-27T05:35:58.234Z",
   "variants": [
     {
       "id": "6875",
       "variantCode": 0,
       "mutation": "",
       "label": "default no potion",
-      "currentValue": 28,
+      "currentValue": 27,
       "comparisons": {
         "7d": {
           "value": 28,
-          "change": 0,
-          "percent": 0
+          "change": -1,
+          "percent": -3.571428571428571
         },
         "30d": {
           "value": 28,
-          "change": 0,
-          "percent": 0
+          "change": -1,
+          "percent": -3.571428571428571
         },
         "365d": {
           "value": 28,
-          "change": 0,
-          "percent": 0
+          "change": -1,
+          "percent": -3.571428571428571
         }
       },
       "chart": [
@@ -74,11 +74,24 @@
           "ts": 1790638173397,
           "value": 28,
           "batchId": "2330"
+        },
+        {
+          "ts": 1798329588316,
+          "value": 27,
+          "batchId": "2451"
         }
       ],
       "history": [
         {
-          "id": "13691908",
+          "id": "14194412",
+          "batchId": "2451",
+          "previousValue": 28,
+          "newValue": 27,
+          "change": -1,
+          "effectiveAt": "2026-12-26T23:59:48.316+00:00"
+        },
+        {
+          "id": "14155100",
           "batchId": "2330",
           "previousValue": 29,
           "newValue": 28,
@@ -86,20 +99,12 @@
           "effectiveAt": "2026-09-28T23:29:33.397+00:00"
         },
         {
-          "id": "13616928",
+          "id": "14080120",
           "batchId": "2005",
           "previousValue": 30,
           "newValue": 29,
           "change": -1,
           "effectiveAt": "2026-04-18T10:11:08+00:00"
-        },
-        {
-          "id": "13606170",
-          "batchId": "1924",
-          "previousValue": 28,
-          "newValue": 30,
-          "change": 2,
-          "effectiveAt": "2026-03-27T08:47:02+00:00"
         }
       ]
     }

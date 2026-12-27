@@ -4,29 +4,29 @@
   "name": "Tiffany",
   "image": "/images/pets/Tiffany.png",
   "itemType": "vehicles",
-  "scrapedAt": "2026-12-26T05:45:20.995Z",
+  "scrapedAt": "2026-12-27T05:35:55.345Z",
   "variants": [
     {
       "id": "7539",
       "variantCode": 0,
       "mutation": "",
       "label": "default no potion",
-      "currentValue": 0.85,
+      "currentValue": 0.6,
       "comparisons": {
         "7d": {
-          "value": 1,
-          "change": -0.15000000000000002,
-          "percent": -15.000000000000002
+          "value": 0.85,
+          "change": -0.25,
+          "percent": -29.411764705882355
         },
         "30d": {
           "value": 1,
-          "change": -0.15000000000000002,
-          "percent": -15.000000000000002
+          "change": -0.4,
+          "percent": -40
         },
         "365d": {
           "value": 1,
-          "change": -0.15000000000000002,
-          "percent": -15.000000000000002
+          "change": -0.4,
+          "percent": -40
         }
       },
       "chart": [
@@ -39,11 +39,24 @@
           "ts": 1797715604637,
           "value": 0.85,
           "batchId": "2439"
+        },
+        {
+          "ts": 1798329588316,
+          "value": 0.6,
+          "batchId": "2451"
         }
       ],
       "history": [
         {
-          "id": "13727500",
+          "id": "14194452",
+          "batchId": "2451",
+          "previousValue": 0.85,
+          "newValue": 0.6,
+          "change": -0.25,
+          "effectiveAt": "2026-12-26T23:59:48.316+00:00"
+        },
+        {
+          "id": "14190692",
           "batchId": "2439",
           "previousValue": 1,
           "newValue": 0.85,
@@ -51,7 +64,7 @@
           "effectiveAt": "2026-12-19T21:26:44.637+00:00"
         },
         {
-          "id": "13546551",
+          "id": "14009743",
           "batchId": "1043",
           "previousValue": null,
           "newValue": 1,
