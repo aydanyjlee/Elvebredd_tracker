@@ -4,29 +4,29 @@
   "name": "Magic Girl Wings",
   "image": "/images/pets/Magic Girl Wings.png",
   "itemType": "pet wear",
-  "scrapedAt": "2026-12-27T05:36:22.803Z",
+  "scrapedAt": "2026-12-28T06:11:06.587Z",
   "variants": [
     {
       "id": "7333",
       "variantCode": 0,
       "mutation": "",
       "label": "default no potion",
-      "currentValue": 24,
+      "currentValue": 22,
       "comparisons": {
         "7d": {
           "value": 26,
-          "change": -2,
-          "percent": -7.6923076923076925
+          "change": -4,
+          "percent": -15.384615384615385
         },
         "30d": {
           "value": 30,
-          "change": -6,
-          "percent": -20
+          "change": -8,
+          "percent": -26.666666666666668
         },
         "365d": {
           "value": 43,
-          "change": -19,
-          "percent": -44.18604651162791
+          "change": -21,
+          "percent": -48.837209302325576
         }
       },
       "chart": [
@@ -89,9 +89,22 @@
           "ts": 1798249275129,
           "value": 24,
           "batchId": "2449"
+        },
+        {
+          "ts": 1798417717219,
+          "value": 22,
+          "batchId": "2453"
         }
       ],
       "history": [
+        {
+          "id": "14195144",
+          "batchId": "2453",
+          "previousValue": 24,
+          "newValue": 22,
+          "change": -2,
+          "effectiveAt": "2026-12-28T00:28:37.219+00:00"
+        },
         {
           "id": "14194069",
           "batchId": "2449",
@@ -107,14 +120,6 @@
           "newValue": 25,
           "change": -1,
           "effectiveAt": "2026-12-22T00:33:38.432+00:00"
-        },
-        {
-          "id": "14190047",
-          "batchId": "2436",
-          "previousValue": 28,
-          "newValue": 26,
-          "change": -2,
-          "effectiveAt": "2026-12-18T00:35:16.462+00:00"
         }
       ]
     }

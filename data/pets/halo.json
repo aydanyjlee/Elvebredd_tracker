@@ -4,29 +4,29 @@
   "name": "Halo",
   "image": "/images/pets/Halo.png",
   "itemType": "pet wear",
-  "scrapedAt": "2026-12-27T05:36:22.329Z",
+  "scrapedAt": "2026-12-28T06:11:06.115Z",
   "variants": [
     {
       "id": "7335",
       "variantCode": 0,
       "mutation": "",
       "label": "default no potion",
-      "currentValue": 40.5,
+      "currentValue": 41,
       "comparisons": {
         "7d": {
           "value": 39,
-          "change": 1.5,
-          "percent": 3.8461538461538463
+          "change": 2,
+          "percent": 5.128205128205128
         },
         "30d": {
           "value": 39,
-          "change": 1.5,
-          "percent": 3.8461538461538463
+          "change": 2,
+          "percent": 5.128205128205128
         },
         "365d": {
           "value": 21,
-          "change": 19.5,
-          "percent": 92.85714285714286
+          "change": 20,
+          "percent": 95.23809523809523
         }
       },
       "chart": [
@@ -204,9 +204,22 @@
           "ts": 1798249275129,
           "value": 40.5,
           "batchId": "2449"
+        },
+        {
+          "ts": 1798417717219,
+          "value": 41,
+          "batchId": "2453"
         }
       ],
       "history": [
+        {
+          "id": "14195145",
+          "batchId": "2453",
+          "previousValue": 40.5,
+          "newValue": 41,
+          "change": 0.5,
+          "effectiveAt": "2026-12-28T00:28:37.219+00:00"
+        },
         {
           "id": "14194070",
           "batchId": "2449",
@@ -222,14 +235,6 @@
           "newValue": 40,
           "change": 1,
           "effectiveAt": "2026-12-25T01:25:36.065+00:00"
-        },
-        {
-          "id": "14143650",
-          "batchId": "2293",
-          "previousValue": 38,
-          "newValue": 39,
-          "change": 1,
-          "effectiveAt": "2026-08-29T00:08:07+00:00"
         }
       ]
     }

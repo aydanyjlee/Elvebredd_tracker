@@ -4,29 +4,29 @@
   "name": "Rain Cloud Hat",
   "image": "/images/pets/Rain Cloud Hat.png",
   "itemType": "pet wear",
-  "scrapedAt": "2026-12-27T05:36:22.902Z",
+  "scrapedAt": "2026-12-28T06:11:06.724Z",
   "variants": [
     {
       "id": "6855",
       "variantCode": 0,
       "mutation": "",
       "label": "default no potion",
-      "currentValue": 19.5,
+      "currentValue": 20,
       "comparisons": {
         "7d": {
           "value": 19,
-          "change": 0.5,
-          "percent": 2.631578947368421
+          "change": 1,
+          "percent": 5.263157894736842
         },
         "30d": {
           "value": 18,
-          "change": 1.5,
-          "percent": 8.333333333333332
+          "change": 2,
+          "percent": 11.11111111111111
         },
         "365d": {
           "value": 10,
-          "change": 9.5,
-          "percent": 95
+          "change": 10,
+          "percent": 100
         }
       },
       "chart": [
@@ -159,9 +159,22 @@
           "ts": 1797899618432,
           "value": 19.5,
           "batchId": "2441"
+        },
+        {
+          "ts": 1798417717219,
+          "value": 20,
+          "batchId": "2453"
         }
       ],
       "history": [
+        {
+          "id": "14195119",
+          "batchId": "2453",
+          "previousValue": 19.5,
+          "newValue": 20,
+          "change": 0.5,
+          "effectiveAt": "2026-12-28T00:28:37.219+00:00"
+        },
         {
           "id": "14191394",
           "batchId": "2441",
@@ -177,14 +190,6 @@
           "newValue": 19,
           "change": 0.5,
           "effectiveAt": "2026-12-12T20:33:49.541+00:00"
-        },
-        {
-          "id": "14186066",
-          "batchId": "2424",
-          "previousValue": 18,
-          "newValue": 18.5,
-          "change": 0.5,
-          "effectiveAt": "2026-12-07T23:06:46.198+00:00"
         }
       ]
     }

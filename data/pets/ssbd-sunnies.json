@@ -4,24 +4,24 @@
   "name": "SSBD Sunnies",
   "image": "/images/pets/SSBD Sunnies.png",
   "itemType": "pet wear",
-  "scrapedAt": "2026-12-27T05:36:20.895Z",
+  "scrapedAt": "2026-12-28T06:11:04.591Z",
   "variants": [
     {
       "id": "10361",
       "variantCode": 0,
       "mutation": "",
       "label": "default no potion",
-      "currentValue": 176,
+      "currentValue": 180,
       "comparisons": {
         "7d": {
-          "value": 164,
-          "change": 12,
-          "percent": 7.317073170731707
+          "value": 172,
+          "change": 8,
+          "percent": 4.651162790697675
         },
         "30d": {
           "value": 150,
-          "change": 26,
-          "percent": 17.333333333333336
+          "change": 30,
+          "percent": 20
         },
         "365d": {
           "value": null,
@@ -144,9 +144,22 @@
           "ts": 1798249275129,
           "value": 176,
           "batchId": "2449"
+        },
+        {
+          "ts": 1798417717219,
+          "value": 180,
+          "batchId": "2453"
         }
       ],
       "history": [
+        {
+          "id": "14195233",
+          "batchId": "2453",
+          "previousValue": 176,
+          "newValue": 180,
+          "change": 4,
+          "effectiveAt": "2026-12-28T00:28:37.219+00:00"
+        },
         {
           "id": "14194154",
           "batchId": "2449",
@@ -162,14 +175,6 @@
           "newValue": 172,
           "change": 8,
           "effectiveAt": "2026-12-21T01:42:40.977+00:00"
-        },
-        {
-          "id": "14190107",
-          "batchId": "2436",
-          "previousValue": 156,
-          "newValue": 164,
-          "change": 8,
-          "effectiveAt": "2026-12-18T00:35:16.462+00:00"
         }
       ]
     }

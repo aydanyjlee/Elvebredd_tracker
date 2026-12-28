@@ -4,29 +4,29 @@
   "name": "Unicorn Horn",
   "image": "/images/pets/Unicorn Horn.png",
   "itemType": "pet wear",
-  "scrapedAt": "2026-12-27T05:36:29.947Z",
+  "scrapedAt": "2026-12-28T06:11:13.694Z",
   "variants": [
     {
       "id": "6847",
       "variantCode": 0,
       "mutation": "",
       "label": "default no potion",
-      "currentValue": 27,
+      "currentValue": 27.5,
       "comparisons": {
         "7d": {
           "value": 25.5,
-          "change": 1.5,
-          "percent": 5.88235294117647
+          "change": 2,
+          "percent": 7.8431372549019605
         },
         "30d": {
           "value": 23.5,
-          "change": 3.5,
-          "percent": 14.893617021276595
+          "change": 4,
+          "percent": 17.02127659574468
         },
         "365d": {
           "value": 8,
-          "change": 19,
-          "percent": 237.5
+          "change": 19.5,
+          "percent": 243.75
         }
       },
       "chart": [
@@ -174,9 +174,22 @@
           "ts": 1798249275129,
           "value": 27,
           "batchId": "2449"
+        },
+        {
+          "ts": 1798417717219,
+          "value": 27.5,
+          "batchId": "2453"
         }
       ],
       "history": [
+        {
+          "id": "14195116",
+          "batchId": "2453",
+          "previousValue": 27,
+          "newValue": 27.5,
+          "change": 0.5,
+          "effectiveAt": "2026-12-28T00:28:37.219+00:00"
+        },
         {
           "id": "14194010",
           "batchId": "2449",
@@ -192,14 +205,6 @@
           "newValue": 26,
           "change": 0.5,
           "effectiveAt": "2026-12-22T00:33:38.432+00:00"
-        },
-        {
-          "id": "14190025",
-          "batchId": "2436",
-          "previousValue": 25,
-          "newValue": 25.5,
-          "change": 0.5,
-          "effectiveAt": "2026-12-18T00:35:16.462+00:00"
         }
       ]
     }

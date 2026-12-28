@@ -4,29 +4,29 @@
   "name": "Santa Hat",
   "image": "/images/pets/Santa Hat.png",
   "itemType": "pet wear",
-  "scrapedAt": "2026-12-27T05:36:30.278Z",
+  "scrapedAt": "2026-12-28T06:11:14.093Z",
   "variants": [
     {
       "id": "6845",
       "variantCode": 0,
       "mutation": "",
       "label": "default no potion",
-      "currentValue": 6.5,
+      "currentValue": 5.5,
       "comparisons": {
         "7d": {
           "value": 8.5,
-          "change": -2,
-          "percent": -23.52941176470588
+          "change": -3,
+          "percent": -35.294117647058826
         },
         "30d": {
-          "value": 8,
-          "change": -1.5,
-          "percent": -18.75
+          "value": 8.5,
+          "change": -3,
+          "percent": -35.294117647058826
         },
         "365d": {
           "value": 8,
-          "change": -1.5,
-          "percent": -18.75
+          "change": -2.5,
+          "percent": -31.25
         }
       },
       "chart": [
@@ -139,9 +139,22 @@
           "ts": 1798249275129,
           "value": 6.5,
           "batchId": "2449"
+        },
+        {
+          "ts": 1798417717219,
+          "value": 5.5,
+          "batchId": "2453"
         }
       ],
       "history": [
+        {
+          "id": "14195115",
+          "batchId": "2453",
+          "previousValue": 6.5,
+          "newValue": 5.5,
+          "change": -1,
+          "effectiveAt": "2026-12-28T00:28:37.219+00:00"
+        },
         {
           "id": "14194009",
           "batchId": "2449",
@@ -157,14 +170,6 @@
           "newValue": 7.5,
           "change": -1,
           "effectiveAt": "2026-12-22T23:48:44.102+00:00"
-        },
-        {
-          "id": "14181780",
-          "batchId": "2408",
-          "previousValue": 8,
-          "newValue": 8.5,
-          "change": 0.5,
-          "effectiveAt": "2026-11-28T01:14:25.252+00:00"
         }
       ]
     }

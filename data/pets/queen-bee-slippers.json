@@ -4,24 +4,24 @@
   "name": "Queen Bee Slippers",
   "image": "/images/pets/Queen Bee Slippers.png",
   "itemType": "pet wear",
-  "scrapedAt": "2026-12-27T05:36:21.420Z",
+  "scrapedAt": "2026-12-28T06:11:05.046Z",
   "variants": [
     {
       "id": "11767",
       "variantCode": 0,
       "mutation": "",
       "label": "default no potion",
-      "currentValue": 85,
+      "currentValue": 92,
       "comparisons": {
         "7d": {
           "value": 68,
-          "change": 17,
-          "percent": 25
+          "change": 24,
+          "percent": 35.294117647058826
         },
         "30d": {
           "value": 67,
-          "change": 18,
-          "percent": 26.865671641791046
+          "change": 25,
+          "percent": 37.3134328358209
         },
         "365d": {
           "value": null,
@@ -104,9 +104,22 @@
           "ts": 1798249275129,
           "value": 85,
           "batchId": "2449"
+        },
+        {
+          "ts": 1798417717219,
+          "value": 92,
+          "batchId": "2453"
         }
       ],
       "history": [
+        {
+          "id": "14195260",
+          "batchId": "2453",
+          "previousValue": 85,
+          "newValue": 92,
+          "change": 7,
+          "effectiveAt": "2026-12-28T00:28:37.219+00:00"
+        },
         {
           "id": "14194168",
           "batchId": "2449",
@@ -122,14 +135,6 @@
           "newValue": 80,
           "change": 12,
           "effectiveAt": "2026-12-25T01:25:36.065+00:00"
-        },
-        {
-          "id": "14186170",
-          "batchId": "2424",
-          "previousValue": 67,
-          "newValue": 68,
-          "change": 1,
-          "effectiveAt": "2026-12-07T23:06:46.198+00:00"
         }
       ]
     }

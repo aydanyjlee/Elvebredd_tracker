@@ -4,24 +4,24 @@
   "name": "Panda Cap",
   "image": "/images/pets/Panda Cap.png",
   "itemType": "pet wear",
-  "scrapedAt": "2026-12-27T05:36:51.403Z",
+  "scrapedAt": "2026-12-28T06:11:32.197Z",
   "variants": [
     {
       "id": "11752",
       "variantCode": 0,
       "mutation": "",
       "label": "default no potion",
-      "currentValue": 2300,
+      "currentValue": 2500,
       "comparisons": {
         "7d": {
           "value": 1950,
-          "change": 350,
-          "percent": 17.94871794871795
+          "change": 550,
+          "percent": 28.205128205128204
         },
         "30d": {
-          "value": 1375,
-          "change": 925,
-          "percent": 67.27272727272727
+          "value": 1425,
+          "change": 1075,
+          "percent": 75.43859649122807
         },
         "365d": {
           "value": null,
@@ -194,9 +194,22 @@
           "ts": 1798249275129,
           "value": 2300,
           "batchId": "2449"
+        },
+        {
+          "ts": 1798417717219,
+          "value": 2500,
+          "batchId": "2453"
         }
       ],
       "history": [
+        {
+          "id": "14195259",
+          "batchId": "2453",
+          "previousValue": 2300,
+          "newValue": 2500,
+          "change": 200,
+          "effectiveAt": "2026-12-28T00:28:37.219+00:00"
+        },
         {
           "id": "14194167",
           "batchId": "2449",
@@ -212,14 +225,6 @@
           "newValue": 2200,
           "change": 100,
           "effectiveAt": "2026-12-25T01:25:36.065+00:00"
-        },
-        {
-          "id": "14192771",
-          "batchId": "2445",
-          "previousValue": 2000,
-          "newValue": 2100,
-          "change": 100,
-          "effectiveAt": "2026-12-23T22:16:59.062+00:00"
         }
       ]
     }
