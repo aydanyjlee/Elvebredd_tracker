@@ -4,29 +4,29 @@
   "name": "Aussie Egg",
   "image": "/images/pets/Aussie Egg.png",
   "itemType": "eggs",
-  "scrapedAt": "2026-12-28T06:10:28.861Z",
+  "scrapedAt": "2026-12-29T02:56:57.841Z",
   "variants": [
     {
       "id": "6889",
       "variantCode": 0,
       "mutation": "",
       "label": "default no potion",
-      "currentValue": 5.5,
+      "currentValue": 5.6,
       "comparisons": {
         "7d": {
           "value": 5.5,
-          "change": 0,
-          "percent": 0
+          "change": 0.09999999999999964,
+          "percent": 1.818181818181812
         },
         "30d": {
           "value": 5.5,
-          "change": 0,
-          "percent": 0
+          "change": 0.09999999999999964,
+          "percent": 1.818181818181812
         },
         "365d": {
           "value": 3.5,
-          "change": 2,
-          "percent": 57.14285714285714
+          "change": 2.0999999999999996,
+          "percent": 59.999999999999986
         }
       },
       "chart": [
@@ -79,11 +79,24 @@
           "ts": 1780083450000,
           "value": 5.5,
           "batchId": "2102"
+        },
+        {
+          "ts": 1798510598190,
+          "value": 5.6,
+          "batchId": "2455"
         }
       ],
       "history": [
         {
-          "id": "14107470",
+          "id": "14660532",
+          "batchId": "2455",
+          "previousValue": 5.5,
+          "newValue": 5.6,
+          "change": 0.1,
+          "effectiveAt": "2026-12-29T02:16:38.19+00:00"
+        },
+        {
+          "id": "14572506",
           "batchId": "2102",
           "previousValue": 5.25,
           "newValue": 5.5,
@@ -91,20 +104,12 @@
           "effectiveAt": "2026-05-29T19:37:30+00:00"
         },
         {
-          "id": "14062340",
+          "id": "14527376",
           "batchId": "1895",
           "previousValue": 5,
           "newValue": 5.25,
           "change": 0.25,
           "effectiveAt": "2026-03-11T22:00:41+00:00"
-        },
-        {
-          "id": "14054809",
-          "batchId": "1861",
-          "previousValue": 4.5,
-          "newValue": 5,
-          "change": 0.5,
-          "effectiveAt": "2026-01-27T22:05:53+00:00"
         }
       ]
     }

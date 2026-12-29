@@ -4,29 +4,29 @@
   "name": "Flying Broomstick",
   "image": "/images/pets/Flying Broomstick.png",
   "itemType": "toys",
-  "scrapedAt": "2026-12-28T06:13:06.802Z",
+  "scrapedAt": "2026-12-29T02:59:49.280Z",
   "variants": [
     {
       "id": "6819",
       "variantCode": 0,
       "mutation": "",
       "label": "default no potion",
-      "currentValue": 92,
+      "currentValue": 90,
       "comparisons": {
         "7d": {
           "value": 92,
-          "change": 0,
-          "percent": 0
+          "change": -2,
+          "percent": -2.1739130434782608
         },
         "30d": {
           "value": 92,
-          "change": 0,
-          "percent": 0
+          "change": -2,
+          "percent": -2.1739130434782608
         },
         "365d": {
           "value": 85,
-          "change": 7,
-          "percent": 8.235294117647058
+          "change": 5,
+          "percent": 5.88235294117647
         }
       },
       "chart": [
@@ -44,11 +44,24 @@
           "ts": 1790463127022,
           "value": 92,
           "batchId": "2328"
+        },
+        {
+          "ts": 1798510598190,
+          "value": 90,
+          "batchId": "2455"
         }
       ],
       "history": [
         {
-          "id": "14154534",
+          "id": "14660526",
+          "batchId": "2455",
+          "previousValue": 92,
+          "newValue": 90,
+          "change": -2,
+          "effectiveAt": "2026-12-29T02:16:38.19+00:00"
+        },
+        {
+          "id": "14619570",
           "batchId": "2328",
           "previousValue": 90,
           "newValue": 92,
@@ -56,20 +69,12 @@
           "effectiveAt": "2026-09-26T22:52:07.022+00:00"
         },
         {
-          "id": "14149168",
+          "id": "14614204",
           "batchId": "2308",
           "previousValue": 85,
           "newValue": 90,
           "change": 5,
           "effectiveAt": "2026-09-12T23:52:07+00:00"
-        },
-        {
-          "id": "14011988",
-          "batchId": "1104",
-          "previousValue": null,
-          "newValue": 85,
-          "change": null,
-          "effectiveAt": "2025-06-19T21:55:56.34+00:00"
         }
       ]
     }

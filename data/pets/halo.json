@@ -4,29 +4,29 @@
   "name": "Halo",
   "image": "/images/pets/Halo.png",
   "itemType": "pet wear",
-  "scrapedAt": "2026-12-28T06:11:06.115Z",
+  "scrapedAt": "2026-12-29T02:57:38.085Z",
   "variants": [
     {
       "id": "7335",
       "variantCode": 0,
       "mutation": "",
       "label": "default no potion",
-      "currentValue": 41,
+      "currentValue": 42,
       "comparisons": {
         "7d": {
           "value": 39,
-          "change": 2,
-          "percent": 5.128205128205128
+          "change": 3,
+          "percent": 7.6923076923076925
         },
         "30d": {
           "value": 39,
-          "change": 2,
-          "percent": 5.128205128205128
+          "change": 3,
+          "percent": 7.6923076923076925
         },
         "365d": {
           "value": 21,
-          "change": 20,
-          "percent": 95.23809523809523
+          "change": 21,
+          "percent": 100
         }
       },
       "chart": [
@@ -209,11 +209,24 @@
           "ts": 1798417717219,
           "value": 41,
           "batchId": "2453"
+        },
+        {
+          "ts": 1798510598190,
+          "value": 42,
+          "batchId": "2455"
         }
       ],
       "history": [
         {
-          "id": "14195145",
+          "id": "14660553",
+          "batchId": "2455",
+          "previousValue": 41,
+          "newValue": 42,
+          "change": 1,
+          "effectiveAt": "2026-12-29T02:16:38.19+00:00"
+        },
+        {
+          "id": "14660181",
           "batchId": "2453",
           "previousValue": 40.5,
           "newValue": 41,
@@ -221,20 +234,12 @@
           "effectiveAt": "2026-12-28T00:28:37.219+00:00"
         },
         {
-          "id": "14194070",
+          "id": "14659106",
           "batchId": "2449",
           "previousValue": 40,
           "newValue": 40.5,
           "change": 0.5,
           "effectiveAt": "2026-12-26T01:41:15.129+00:00"
-        },
-        {
-          "id": "14193363",
-          "batchId": "2447",
-          "previousValue": 39,
-          "newValue": 40,
-          "change": 1,
-          "effectiveAt": "2026-12-25T01:25:36.065+00:00"
         }
       ]
     }

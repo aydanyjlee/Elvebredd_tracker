@@ -4,29 +4,29 @@
   "name": "Phoenix Plush",
   "image": "/images/pets/Phoenix Plush.png",
   "itemType": "toys",
-  "scrapedAt": "2026-12-28T06:13:10.358Z",
+  "scrapedAt": "2026-12-29T02:59:53.729Z",
   "variants": [
     {
       "id": "8601",
       "variantCode": 0,
       "mutation": "",
       "label": "default no potion",
-      "currentValue": 2,
+      "currentValue": 1.5,
       "comparisons": {
         "7d": {
           "value": 2,
-          "change": 0,
-          "percent": 0
+          "change": -0.5,
+          "percent": -25
         },
         "30d": {
           "value": 2,
-          "change": 0,
-          "percent": 0
+          "change": -0.5,
+          "percent": -25
         },
         "365d": {
-          "value": 0.85,
-          "change": 1.15,
-          "percent": 135.2941176470588
+          "value": 2.5,
+          "change": -1,
+          "percent": -40
         }
       },
       "chart": [
@@ -59,11 +59,24 @@
           "ts": 1767129058347,
           "value": 2,
           "batchId": "1806"
+        },
+        {
+          "ts": 1798510598190,
+          "value": 1.5,
+          "batchId": "2455"
         }
       ],
       "history": [
         {
-          "id": "14046894",
+          "id": "14660558",
+          "batchId": "2455",
+          "previousValue": 2,
+          "newValue": 1.5,
+          "change": -0.5,
+          "effectiveAt": "2026-12-29T02:16:38.19+00:00"
+        },
+        {
+          "id": "14511930",
           "batchId": "1806",
           "previousValue": 2.5,
           "newValue": 2,
@@ -71,20 +84,12 @@
           "effectiveAt": "2025-12-30T21:10:58.347+00:00"
         },
         {
-          "id": "14046717",
+          "id": "14511753",
           "batchId": "1797",
           "previousValue": 0.85,
           "newValue": 2.5,
           "change": 1.65,
           "effectiveAt": "2025-12-28T19:38:39.112+00:00"
-        },
-        {
-          "id": "14012371",
-          "batchId": "1111",
-          "previousValue": 0.9,
-          "newValue": 0.85,
-          "change": -0.05,
-          "effectiveAt": "2025-06-22T03:18:28.122+00:00"
         }
       ]
     }

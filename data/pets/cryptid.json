@@ -4,29 +4,29 @@
   "name": "Cryptid",
   "image": "/images/pets/Cryptid.png",
   "itemType": "pets",
-  "scrapedAt": "2026-12-28T06:08:49.612Z",
+  "scrapedAt": "2026-12-29T02:55:13.173Z",
   "variants": [
     {
       "id": "9664",
       "variantCode": 0,
       "mutation": "",
       "label": "default no potion",
-      "currentValue": 120,
+      "currentValue": 121,
       "comparisons": {
         "7d": {
           "value": 118,
-          "change": 2,
-          "percent": 1.694915254237288
+          "change": 3,
+          "percent": 2.5423728813559325
         },
         "30d": {
-          "value": 109,
+          "value": 110,
           "change": 11,
-          "percent": 10.091743119266056
+          "percent": 10
         },
         "365d": {
-          "value": 24,
-          "change": 96,
-          "percent": 400
+          "value": 26.5,
+          "change": 94.5,
+          "percent": 356.60377358490564
         }
       },
       "chart": [
@@ -954,11 +954,24 @@
           "ts": 1798417717219,
           "value": 120,
           "batchId": "2453"
+        },
+        {
+          "ts": 1798510598190,
+          "value": 121,
+          "batchId": "2455"
         }
       ],
       "history": [
         {
-          "id": "14195195",
+          "id": "14660591",
+          "batchId": "2455",
+          "previousValue": 120,
+          "newValue": 121,
+          "change": 1,
+          "effectiveAt": "2026-12-29T02:16:38.19+00:00"
+        },
+        {
+          "id": "14660231",
           "batchId": "2453",
           "previousValue": 119,
           "newValue": 120,
@@ -966,20 +979,12 @@
           "effectiveAt": "2026-12-28T00:28:37.219+00:00"
         },
         {
-          "id": "14194128",
+          "id": "14659164",
           "batchId": "2449",
           "previousValue": 118,
           "newValue": 119,
           "change": 1,
           "effectiveAt": "2026-12-26T01:41:15.129+00:00"
-        },
-        {
-          "id": "14191036",
-          "batchId": "2440",
-          "previousValue": 116,
-          "newValue": 118,
-          "change": 2,
-          "effectiveAt": "2026-12-21T01:42:40.977+00:00"
         }
       ]
     },
@@ -988,28 +993,36 @@
       "variantCode": 1,
       "mutation": "",
       "label": "default fly",
-      "currentValue": 120.85,
+      "currentValue": 121.85,
       "comparisons": {
         "7d": {
           "value": 118.85,
-          "change": 2,
-          "percent": 1.6827934371055953
+          "change": 3,
+          "percent": 2.5241901556583928
         },
         "30d": {
-          "value": 109.85,
+          "value": 110.85,
           "change": 11,
-          "percent": 10.013654984069186
+          "percent": 9.923319801533605
         },
         "365d": {
-          "value": 24.25,
-          "change": 96.6,
-          "percent": 398.3505154639175
+          "value": 26.75,
+          "change": 95.1,
+          "percent": 355.5140186915888
         }
       },
       "chart": [],
       "history": [
         {
-          "id": "14195196",
+          "id": "14660592",
+          "batchId": "2455",
+          "previousValue": 120.85,
+          "newValue": 121.85,
+          "change": 1,
+          "effectiveAt": "2026-12-29T02:16:38.19+00:00"
+        },
+        {
+          "id": "14660232",
           "batchId": "2453",
           "previousValue": 119.85,
           "newValue": 120.85,
@@ -1017,20 +1030,12 @@
           "effectiveAt": "2026-12-28T00:28:37.219+00:00"
         },
         {
-          "id": "14194129",
+          "id": "14659165",
           "batchId": "2449",
           "previousValue": 118.85,
           "newValue": 119.85,
           "change": 1,
           "effectiveAt": "2026-12-26T01:41:15.129+00:00"
-        },
-        {
-          "id": "14191037",
-          "batchId": "2440",
-          "previousValue": 116.85,
-          "newValue": 118.85,
-          "change": 2,
-          "effectiveAt": "2026-12-21T01:42:40.977+00:00"
         }
       ]
     },
@@ -1039,28 +1044,36 @@
       "variantCode": 2,
       "mutation": "",
       "label": "default ride",
-      "currentValue": 120,
+      "currentValue": 121,
       "comparisons": {
         "7d": {
           "value": 118,
-          "change": 2,
-          "percent": 1.694915254237288
+          "change": 3,
+          "percent": 2.5423728813559325
         },
         "30d": {
-          "value": 109,
+          "value": 110,
           "change": 11,
-          "percent": 10.091743119266056
+          "percent": 10
         },
         "365d": {
-          "value": 24.25,
-          "change": 95.75,
-          "percent": 394.8453608247423
+          "value": 26.75,
+          "change": 94.25,
+          "percent": 352.33644859813086
         }
       },
       "chart": [],
       "history": [
         {
-          "id": "14195197",
+          "id": "14660593",
+          "batchId": "2455",
+          "previousValue": 120,
+          "newValue": 121,
+          "change": 1,
+          "effectiveAt": "2026-12-29T02:16:38.19+00:00"
+        },
+        {
+          "id": "14660233",
           "batchId": "2453",
           "previousValue": 119,
           "newValue": 120,
@@ -1068,20 +1081,12 @@
           "effectiveAt": "2026-12-28T00:28:37.219+00:00"
         },
         {
-          "id": "14194130",
+          "id": "14659166",
           "batchId": "2449",
           "previousValue": 118,
           "newValue": 119,
           "change": 1,
           "effectiveAt": "2026-12-26T01:41:15.129+00:00"
-        },
-        {
-          "id": "14191038",
-          "batchId": "2440",
-          "previousValue": 116,
-          "newValue": 118,
-          "change": 2,
-          "effectiveAt": "2026-12-21T01:42:40.977+00:00"
         }
       ]
     },
@@ -1090,28 +1095,36 @@
       "variantCode": 3,
       "mutation": "",
       "label": "default fly ride",
-      "currentValue": 122,
+      "currentValue": 123,
       "comparisons": {
         "7d": {
           "value": 120,
-          "change": 2,
-          "percent": 1.6666666666666667
+          "change": 3,
+          "percent": 2.5
         },
         "30d": {
-          "value": 111,
+          "value": 112,
           "change": 11,
-          "percent": 9.90990990990991
+          "percent": 9.821428571428571
         },
         "365d": {
-          "value": 24.5,
-          "change": 97.5,
-          "percent": 397.9591836734694
+          "value": 27,
+          "change": 96,
+          "percent": 355.55555555555554
         }
       },
       "chart": [],
       "history": [
         {
-          "id": "14195198",
+          "id": "14660594",
+          "batchId": "2455",
+          "previousValue": 122,
+          "newValue": 123,
+          "change": 1,
+          "effectiveAt": "2026-12-29T02:16:38.19+00:00"
+        },
+        {
+          "id": "14660234",
           "batchId": "2453",
           "previousValue": 121,
           "newValue": 122,
@@ -1119,20 +1132,12 @@
           "effectiveAt": "2026-12-28T00:28:37.219+00:00"
         },
         {
-          "id": "14194131",
+          "id": "14659167",
           "batchId": "2449",
           "previousValue": 120,
           "newValue": 121,
           "change": 1,
           "effectiveAt": "2026-12-26T01:41:15.129+00:00"
-        },
-        {
-          "id": "14191039",
-          "batchId": "2440",
-          "previousValue": 118,
-          "newValue": 120,
-          "change": 2,
-          "effectiveAt": "2026-12-21T01:42:40.977+00:00"
         }
       ]
     },
@@ -1141,28 +1146,36 @@
       "variantCode": 4,
       "mutation": "",
       "label": "neon no potion",
-      "currentValue": 273,
+      "currentValue": 276,
       "comparisons": {
         "7d": {
           "value": 268,
-          "change": 5,
-          "percent": 1.8656716417910446
+          "change": 8,
+          "percent": 2.9850746268656714
         },
         "30d": {
-          "value": 270,
+          "value": 273,
           "change": 3,
-          "percent": 1.1111111111111112
+          "percent": 1.098901098901099
         },
         "365d": {
-          "value": 91,
-          "change": 182,
-          "percent": 200
+          "value": 102,
+          "change": 174,
+          "percent": 170.58823529411765
         }
       },
       "chart": [],
       "history": [
         {
-          "id": "14195199",
+          "id": "14660595",
+          "batchId": "2455",
+          "previousValue": 273,
+          "newValue": 276,
+          "change": 3,
+          "effectiveAt": "2026-12-29T02:16:38.19+00:00"
+        },
+        {
+          "id": "14660235",
           "batchId": "2453",
           "previousValue": 270,
           "newValue": 273,
@@ -1170,20 +1183,12 @@
           "effectiveAt": "2026-12-28T00:28:37.219+00:00"
         },
         {
-          "id": "14194132",
+          "id": "14659168",
           "batchId": "2449",
           "previousValue": 268,
           "newValue": 270,
           "change": 2,
           "effectiveAt": "2026-12-26T01:41:15.129+00:00"
-        },
-        {
-          "id": "14190731",
-          "batchId": "2439",
-          "previousValue": 263,
-          "newValue": 268,
-          "change": 5,
-          "effectiveAt": "2026-12-19T21:26:44.637+00:00"
         }
       ]
     },
@@ -1192,28 +1197,36 @@
       "variantCode": 5,
       "mutation": "",
       "label": "neon fly",
-      "currentValue": 274,
+      "currentValue": 277,
       "comparisons": {
         "7d": {
           "value": 269,
-          "change": 5,
-          "percent": 1.858736059479554
+          "change": 8,
+          "percent": 2.973977695167286
         },
         "30d": {
-          "value": 271,
+          "value": 274,
           "change": 3,
-          "percent": 1.107011070110701
+          "percent": 1.094890510948905
         },
         "365d": {
-          "value": 91.5,
-          "change": 182.5,
-          "percent": 199.45355191256832
+          "value": 102.5,
+          "change": 174.5,
+          "percent": 170.2439024390244
         }
       },
       "chart": [],
       "history": [
         {
-          "id": "14195200",
+          "id": "14660596",
+          "batchId": "2455",
+          "previousValue": 274,
+          "newValue": 277,
+          "change": 3,
+          "effectiveAt": "2026-12-29T02:16:38.19+00:00"
+        },
+        {
+          "id": "14660236",
           "batchId": "2453",
           "previousValue": 271,
           "newValue": 274,
@@ -1221,20 +1234,12 @@
           "effectiveAt": "2026-12-28T00:28:37.219+00:00"
         },
         {
-          "id": "14194133",
+          "id": "14659169",
           "batchId": "2449",
           "previousValue": 269,
           "newValue": 271,
           "change": 2,
           "effectiveAt": "2026-12-26T01:41:15.129+00:00"
-        },
-        {
-          "id": "14190732",
-          "batchId": "2439",
-          "previousValue": 264,
-          "newValue": 269,
-          "change": 5,
-          "effectiveAt": "2026-12-19T21:26:44.637+00:00"
         }
       ]
     },
@@ -1243,28 +1248,36 @@
       "variantCode": 6,
       "mutation": "",
       "label": "neon ride",
-      "currentValue": 274,
+      "currentValue": 277,
       "comparisons": {
         "7d": {
           "value": 269,
-          "change": 5,
-          "percent": 1.858736059479554
+          "change": 8,
+          "percent": 2.973977695167286
         },
         "30d": {
-          "value": 271,
+          "value": 274,
           "change": 3,
-          "percent": 1.107011070110701
+          "percent": 1.094890510948905
         },
         "365d": {
-          "value": 91.5,
-          "change": 182.5,
-          "percent": 199.45355191256832
+          "value": 102.5,
+          "change": 174.5,
+          "percent": 170.2439024390244
         }
       },
       "chart": [],
       "history": [
         {
-          "id": "14195201",
+          "id": "14660597",
+          "batchId": "2455",
+          "previousValue": 274,
+          "newValue": 277,
+          "change": 3,
+          "effectiveAt": "2026-12-29T02:16:38.19+00:00"
+        },
+        {
+          "id": "14660237",
           "batchId": "2453",
           "previousValue": 271,
           "newValue": 274,
@@ -1272,20 +1285,12 @@
           "effectiveAt": "2026-12-28T00:28:37.219+00:00"
         },
         {
-          "id": "14194134",
+          "id": "14659170",
           "batchId": "2449",
           "previousValue": 269,
           "newValue": 271,
           "change": 2,
           "effectiveAt": "2026-12-26T01:41:15.129+00:00"
-        },
-        {
-          "id": "14190733",
-          "batchId": "2439",
-          "previousValue": 264,
-          "newValue": 269,
-          "change": 5,
-          "effectiveAt": "2026-12-19T21:26:44.637+00:00"
         }
       ]
     },
@@ -1294,28 +1299,36 @@
       "variantCode": 7,
       "mutation": "",
       "label": "neon fly ride",
-      "currentValue": 275,
+      "currentValue": 278,
       "comparisons": {
         "7d": {
           "value": 270,
-          "change": 5,
-          "percent": 1.8518518518518516
+          "change": 8,
+          "percent": 2.9629629629629632
         },
         "30d": {
-          "value": 272,
+          "value": 275,
           "change": 3,
-          "percent": 1.1029411764705883
+          "percent": 1.090909090909091
         },
         "365d": {
-          "value": 92,
-          "change": 183,
-          "percent": 198.91304347826087
+          "value": 103,
+          "change": 175,
+          "percent": 169.9029126213592
         }
       },
       "chart": [],
       "history": [
         {
-          "id": "14195202",
+          "id": "14660598",
+          "batchId": "2455",
+          "previousValue": 275,
+          "newValue": 278,
+          "change": 3,
+          "effectiveAt": "2026-12-29T02:16:38.19+00:00"
+        },
+        {
+          "id": "14660238",
           "batchId": "2453",
           "previousValue": 272,
           "newValue": 275,
@@ -1323,20 +1336,12 @@
           "effectiveAt": "2026-12-28T00:28:37.219+00:00"
         },
         {
-          "id": "14194135",
+          "id": "14659171",
           "batchId": "2449",
           "previousValue": 270,
           "newValue": 272,
           "change": 2,
           "effectiveAt": "2026-12-26T01:41:15.129+00:00"
-        },
-        {
-          "id": "14190734",
-          "batchId": "2439",
-          "previousValue": 265,
-          "newValue": 270,
-          "change": 5,
-          "effectiveAt": "2026-12-19T21:26:44.637+00:00"
         }
       ]
     },
@@ -1345,28 +1350,36 @@
       "variantCode": 8,
       "mutation": "",
       "label": "mega no potion",
-      "currentValue": 1030,
+      "currentValue": 1040,
       "comparisons": {
         "7d": {
-          "value": 1079,
-          "change": -49,
-          "percent": -4.541241890639481
+          "value": 1059,
+          "change": -19,
+          "percent": -1.794145420207743
         },
         "30d": {
-          "value": 1061,
-          "change": -31,
-          "percent": -2.9217719132893496
+          "value": 1077,
+          "change": -37,
+          "percent": -3.4354688950789227
         },
         "365d": {
-          "value": 363,
-          "change": 667,
-          "percent": 183.7465564738292
+          "value": 403,
+          "change": 637,
+          "percent": 158.06451612903226
         }
       },
       "chart": [],
       "history": [
         {
-          "id": "14195203",
+          "id": "14660599",
+          "batchId": "2455",
+          "previousValue": 1030,
+          "newValue": 1040,
+          "change": 10,
+          "effectiveAt": "2026-12-29T02:16:38.19+00:00"
+        },
+        {
+          "id": "14660239",
           "batchId": "2453",
           "previousValue": 1025,
           "newValue": 1030,
@@ -1374,20 +1387,12 @@
           "effectiveAt": "2026-12-28T00:28:37.219+00:00"
         },
         {
-          "id": "14194136",
+          "id": "14659172",
           "batchId": "2449",
           "previousValue": 1019,
           "newValue": 1025,
           "change": 6,
           "effectiveAt": "2026-12-26T01:41:15.129+00:00"
-        },
-        {
-          "id": "14192699",
-          "batchId": "2445",
-          "previousValue": 1039,
-          "newValue": 1019,
-          "change": -20,
-          "effectiveAt": "2026-12-23T22:16:59.062+00:00"
         }
       ]
     },
@@ -1396,28 +1401,36 @@
       "variantCode": 9,
       "mutation": "",
       "label": "mega fly",
-      "currentValue": 988.9,
+      "currentValue": 998.9,
       "comparisons": {
         "7d": {
-          "value": 1038.9,
-          "change": -50.000000000000114,
-          "percent": -4.8127827509866306
+          "value": 1018.9,
+          "change": -20,
+          "percent": -1.962901167926195
         },
         "30d": {
-          "value": 1023.9,
-          "change": -35,
-          "percent": -3.418302568610216
+          "value": 1038.9,
+          "change": -40.000000000000114,
+          "percent": -3.850226200789307
         },
         "365d": {
-          "value": 364,
-          "change": 624.9,
-          "percent": 171.67582417582418
+          "value": 404,
+          "change": 594.9,
+          "percent": 147.25247524752473
         }
       },
       "chart": [],
       "history": [
         {
-          "id": "14195204",
+          "id": "14660600",
+          "batchId": "2455",
+          "previousValue": 988.9,
+          "newValue": 998.9,
+          "change": 10,
+          "effectiveAt": "2026-12-29T02:16:38.19+00:00"
+        },
+        {
+          "id": "14660240",
           "batchId": "2453",
           "previousValue": 983.9,
           "newValue": 988.9,
@@ -1425,20 +1438,12 @@
           "effectiveAt": "2026-12-28T00:28:37.219+00:00"
         },
         {
-          "id": "14194137",
+          "id": "14659173",
           "batchId": "2449",
           "previousValue": 978.9,
           "newValue": 983.9,
           "change": 5,
           "effectiveAt": "2026-12-26T01:41:15.129+00:00"
-        },
-        {
-          "id": "14192700",
-          "batchId": "2445",
-          "previousValue": 998.9,
-          "newValue": 978.9,
-          "change": -20,
-          "effectiveAt": "2026-12-23T22:16:59.062+00:00"
         }
       ]
     },
@@ -1447,28 +1452,36 @@
       "variantCode": 10,
       "mutation": "",
       "label": "mega ride",
-      "currentValue": 988,
+      "currentValue": 998,
       "comparisons": {
         "7d": {
-          "value": 1038,
-          "change": -50,
-          "percent": -4.8169556840077075
+          "value": 1018,
+          "change": -20,
+          "percent": -1.9646365422396856
         },
         "30d": {
-          "value": 1023,
-          "change": -35,
-          "percent": -3.4213098729227758
+          "value": 1038,
+          "change": -40,
+          "percent": -3.8535645472061653
         },
         "365d": {
-          "value": 364,
-          "change": 624,
-          "percent": 171.42857142857142
+          "value": 404,
+          "change": 594,
+          "percent": 147.02970297029702
         }
       },
       "chart": [],
       "history": [
         {
-          "id": "14195205",
+          "id": "14660601",
+          "batchId": "2455",
+          "previousValue": 988,
+          "newValue": 998,
+          "change": 10,
+          "effectiveAt": "2026-12-29T02:16:38.19+00:00"
+        },
+        {
+          "id": "14660241",
           "batchId": "2453",
           "previousValue": 983,
           "newValue": 988,
@@ -1476,20 +1489,12 @@
           "effectiveAt": "2026-12-28T00:28:37.219+00:00"
         },
         {
-          "id": "14194138",
+          "id": "14659174",
           "batchId": "2449",
           "previousValue": 978,
           "newValue": 983,
           "change": 5,
           "effectiveAt": "2026-12-26T01:41:15.129+00:00"
-        },
-        {
-          "id": "14192701",
-          "batchId": "2445",
-          "previousValue": 998,
-          "newValue": 978,
-          "change": -20,
-          "effectiveAt": "2026-12-23T22:16:59.062+00:00"
         }
       ]
     },
@@ -1498,28 +1503,36 @@
       "variantCode": 11,
       "mutation": "",
       "label": "mega fly ride",
-      "currentValue": 990,
+      "currentValue": 1000,
       "comparisons": {
         "7d": {
-          "value": 1040,
-          "change": -50,
-          "percent": -4.807692307692308
+          "value": 1020,
+          "change": -20,
+          "percent": -1.9607843137254901
         },
         "30d": {
-          "value": 1025,
-          "change": -35,
-          "percent": -3.414634146341464
+          "value": 1040,
+          "change": -40,
+          "percent": -3.8461538461538463
         },
         "365d": {
-          "value": 365,
-          "change": 625,
-          "percent": 171.23287671232876
+          "value": 405,
+          "change": 595,
+          "percent": 146.9135802469136
         }
       },
       "chart": [],
       "history": [
         {
-          "id": "14195206",
+          "id": "14660602",
+          "batchId": "2455",
+          "previousValue": 990,
+          "newValue": 1000,
+          "change": 10,
+          "effectiveAt": "2026-12-29T02:16:38.19+00:00"
+        },
+        {
+          "id": "14660242",
           "batchId": "2453",
           "previousValue": 985,
           "newValue": 990,
@@ -1527,20 +1540,12 @@
           "effectiveAt": "2026-12-28T00:28:37.219+00:00"
         },
         {
-          "id": "14194139",
+          "id": "14659175",
           "batchId": "2449",
           "previousValue": 980,
           "newValue": 985,
           "change": 5,
           "effectiveAt": "2026-12-26T01:41:15.129+00:00"
-        },
-        {
-          "id": "14192702",
-          "batchId": "2445",
-          "previousValue": 1000,
-          "newValue": 980,
-          "change": -20,
-          "effectiveAt": "2026-12-23T22:16:59.062+00:00"
         }
       ]
     }
