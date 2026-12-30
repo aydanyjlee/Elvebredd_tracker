@@ -4,24 +4,24 @@
   "name": "Strawberry Cupcake Shoes",
   "image": "/images/pets/Strawberry Cupcake Shoes.png",
   "itemType": "pet wear",
-  "scrapedAt": "2026-12-29T02:57:36.689Z",
+  "scrapedAt": "2026-12-30T02:42:00.471Z",
   "variants": [
     {
       "id": "10359",
       "variantCode": 0,
       "mutation": "",
       "label": "default no potion",
-      "currentValue": 230,
+      "currentValue": 240,
       "comparisons": {
         "7d": {
           "value": 210,
-          "change": 20,
-          "percent": 9.523809523809524
+          "change": 30,
+          "percent": 14.285714285714285
         },
         "30d": {
           "value": 180,
-          "change": 50,
-          "percent": 27.77777777777778
+          "change": 60,
+          "percent": 33.33333333333333
         },
         "365d": {
           "value": null,
@@ -124,11 +124,24 @@
           "ts": 1798417717219,
           "value": 230,
           "batchId": "2453"
+        },
+        {
+          "ts": 1798595896133,
+          "value": 240,
+          "batchId": "2457"
         }
       ],
       "history": [
         {
-          "id": "14660268",
+          "id": "15126850",
+          "batchId": "2457",
+          "previousValue": 230,
+          "newValue": 240,
+          "change": 10,
+          "effectiveAt": "2026-12-30T01:58:16.133+00:00"
+        },
+        {
+          "id": "15125937",
           "batchId": "2453",
           "previousValue": 225,
           "newValue": 230,
@@ -136,20 +149,12 @@
           "effectiveAt": "2026-12-28T00:28:37.219+00:00"
         },
         {
-          "id": "14659189",
+          "id": "15124858",
           "batchId": "2449",
           "previousValue": 220,
           "newValue": 225,
           "change": 5,
           "effectiveAt": "2026-12-26T01:41:15.129+00:00"
-        },
-        {
-          "id": "14658554",
-          "batchId": "2447",
-          "previousValue": 210,
-          "newValue": 220,
-          "change": 10,
-          "effectiveAt": "2026-12-25T01:25:36.065+00:00"
         }
       ]
     }

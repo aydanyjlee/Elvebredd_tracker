@@ -4,29 +4,29 @@
   "name": "Rain Cloud Hat",
   "image": "/images/pets/Rain Cloud Hat.png",
   "itemType": "pet wear",
-  "scrapedAt": "2026-12-29T02:57:38.800Z",
+  "scrapedAt": "2026-12-30T02:42:03.128Z",
   "variants": [
     {
       "id": "6855",
       "variantCode": 0,
       "mutation": "",
       "label": "default no potion",
-      "currentValue": 20,
+      "currentValue": 20.5,
       "comparisons": {
         "7d": {
           "value": 19.5,
-          "change": 0.5,
-          "percent": 2.564102564102564
+          "change": 1,
+          "percent": 5.128205128205128
         },
         "30d": {
           "value": 18,
-          "change": 2,
-          "percent": 11.11111111111111
+          "change": 2.5,
+          "percent": 13.88888888888889
         },
         "365d": {
           "value": 10,
-          "change": 10,
-          "percent": 100
+          "change": 10.5,
+          "percent": 105
         }
       },
       "chart": [
@@ -164,11 +164,24 @@
           "ts": 1798417717219,
           "value": 20,
           "batchId": "2453"
+        },
+        {
+          "ts": 1798595896133,
+          "value": 20.5,
+          "batchId": "2457"
         }
       ],
       "history": [
         {
-          "id": "14660155",
+          "id": "15126739",
+          "batchId": "2457",
+          "previousValue": 20,
+          "newValue": 20.5,
+          "change": 0.5,
+          "effectiveAt": "2026-12-30T01:58:16.133+00:00"
+        },
+        {
+          "id": "15125824",
           "batchId": "2453",
           "previousValue": 19.5,
           "newValue": 20,
@@ -176,20 +189,12 @@
           "effectiveAt": "2026-12-28T00:28:37.219+00:00"
         },
         {
-          "id": "14656430",
+          "id": "15122099",
           "batchId": "2441",
           "previousValue": 19,
           "newValue": 19.5,
           "change": 0.5,
           "effectiveAt": "2026-12-22T00:33:38.432+00:00"
-        },
-        {
-          "id": "14653325",
-          "batchId": "2431",
-          "previousValue": 18.5,
-          "newValue": 19,
-          "change": 0.5,
-          "effectiveAt": "2026-12-12T20:33:49.541+00:00"
         }
       ]
     }

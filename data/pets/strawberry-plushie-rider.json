@@ -4,24 +4,24 @@
   "name": "Strawberry Plushie Rider",
   "image": "/images/pets/Strawberry Plushie Rider.png",
   "itemType": "pet wear",
-  "scrapedAt": "2026-12-29T02:57:36.929Z",
+  "scrapedAt": "2026-12-30T02:42:01.123Z",
   "variants": [
     {
       "id": "10358",
       "variantCode": 0,
       "mutation": "",
       "label": "default no potion",
-      "currentValue": 137,
+      "currentValue": 142,
       "comparisons": {
         "7d": {
           "value": 126,
-          "change": 11,
-          "percent": 8.73015873015873
+          "change": 16,
+          "percent": 12.698412698412698
         },
         "30d": {
           "value": 110,
-          "change": 27,
-          "percent": 24.545454545454547
+          "change": 32,
+          "percent": 29.09090909090909
         },
         "365d": {
           "value": null,
@@ -129,11 +129,24 @@
           "ts": 1798417717219,
           "value": 137,
           "batchId": "2453"
+        },
+        {
+          "ts": 1798595896133,
+          "value": 142,
+          "batchId": "2457"
         }
       ],
       "history": [
         {
-          "id": "14660267",
+          "id": "15126849",
+          "batchId": "2457",
+          "previousValue": 137,
+          "newValue": 142,
+          "change": 5,
+          "effectiveAt": "2026-12-30T01:58:16.133+00:00"
+        },
+        {
+          "id": "15125936",
           "batchId": "2453",
           "previousValue": 134,
           "newValue": 137,
@@ -141,20 +154,12 @@
           "effectiveAt": "2026-12-28T00:28:37.219+00:00"
         },
         {
-          "id": "14659188",
+          "id": "15124857",
           "batchId": "2449",
           "previousValue": 132,
           "newValue": 134,
           "change": 2,
           "effectiveAt": "2026-12-26T01:41:15.129+00:00"
-        },
-        {
-          "id": "14658553",
-          "batchId": "2447",
-          "previousValue": 126,
-          "newValue": 132,
-          "change": 6,
-          "effectiveAt": "2026-12-25T01:25:36.065+00:00"
         }
       ]
     }

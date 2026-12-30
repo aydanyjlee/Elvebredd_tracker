@@ -4,29 +4,29 @@
   "name": "2022 Birthday Party Horn",
   "image": "/images/pets/2022 Birthday Party Horn.png",
   "itemType": "pet wear",
-  "scrapedAt": "2026-12-29T02:58:05.922Z",
+  "scrapedAt": "2026-12-30T02:42:34.731Z",
   "variants": [
     {
       "id": "7341",
       "variantCode": 0,
       "mutation": "",
       "label": "default no potion",
-      "currentValue": 15,
+      "currentValue": 15.5,
       "comparisons": {
         "7d": {
           "value": 15,
-          "change": 0,
-          "percent": 0
+          "change": 0.5,
+          "percent": 3.3333333333333335
         },
         "30d": {
           "value": 15,
-          "change": 0,
-          "percent": 0
+          "change": 0.5,
+          "percent": 3.3333333333333335
         },
         "365d": {
           "value": 9,
-          "change": 6,
-          "percent": 66.66666666666666
+          "change": 6.5,
+          "percent": 72.22222222222221
         }
       },
       "chart": [
@@ -109,11 +109,24 @@
           "ts": 1775946799000,
           "value": 15,
           "batchId": "1961"
+        },
+        {
+          "ts": 1798595896133,
+          "value": 15.5,
+          "batchId": "2457"
         }
       ],
       "history": [
         {
-          "id": "14541093",
+          "id": "15126766",
+          "batchId": "2457",
+          "previousValue": 15,
+          "newValue": 15.5,
+          "change": 0.5,
+          "effectiveAt": "2026-12-30T01:58:16.133+00:00"
+        },
+        {
+          "id": "15006762",
           "batchId": "1961",
           "previousValue": 14,
           "newValue": 15,
@@ -121,20 +134,12 @@
           "effectiveAt": "2026-04-11T22:33:19+00:00"
         },
         {
-          "id": "14527409",
+          "id": "14993078",
           "batchId": "1895",
           "previousValue": 13,
           "newValue": 14,
           "change": 1,
           "effectiveAt": "2026-03-11T22:00:41+00:00"
-        },
-        {
-          "id": "14520974",
-          "batchId": "1867",
-          "previousValue": 11,
-          "newValue": 13,
-          "change": 2,
-          "effectiveAt": "2026-02-07T00:09:20+00:00"
         }
       ]
     }

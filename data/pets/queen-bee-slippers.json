@@ -4,24 +4,24 @@
   "name": "Queen Bee Slippers",
   "image": "/images/pets/Queen Bee Slippers.png",
   "itemType": "pet wear",
-  "scrapedAt": "2026-12-29T02:57:37.402Z",
+  "scrapedAt": "2026-12-30T02:42:01.251Z",
   "variants": [
     {
       "id": "11767",
       "variantCode": 0,
       "mutation": "",
       "label": "default no potion",
-      "currentValue": 92,
+      "currentValue": 97,
       "comparisons": {
         "7d": {
           "value": 68,
-          "change": 24,
-          "percent": 35.294117647058826
+          "change": 29,
+          "percent": 42.64705882352941
         },
         "30d": {
           "value": 67,
-          "change": 25,
-          "percent": 37.3134328358209
+          "change": 30,
+          "percent": 44.776119402985074
         },
         "365d": {
           "value": null,
@@ -109,11 +109,24 @@
           "ts": 1798417717219,
           "value": 92,
           "batchId": "2453"
+        },
+        {
+          "ts": 1798595896133,
+          "value": 97,
+          "batchId": "2457"
         }
       ],
       "history": [
         {
-          "id": "14660296",
+          "id": "15126877",
+          "batchId": "2457",
+          "previousValue": 92,
+          "newValue": 97,
+          "change": 5,
+          "effectiveAt": "2026-12-30T01:58:16.133+00:00"
+        },
+        {
+          "id": "15125965",
           "batchId": "2453",
           "previousValue": 85,
           "newValue": 92,
@@ -121,20 +134,12 @@
           "effectiveAt": "2026-12-28T00:28:37.219+00:00"
         },
         {
-          "id": "14659204",
+          "id": "15124873",
           "batchId": "2449",
           "previousValue": 80,
           "newValue": 85,
           "change": 5,
           "effectiveAt": "2026-12-26T01:41:15.129+00:00"
-        },
-        {
-          "id": "14658584",
-          "batchId": "2447",
-          "previousValue": 68,
-          "newValue": 80,
-          "change": 12,
-          "effectiveAt": "2026-12-25T01:25:36.065+00:00"
         }
       ]
     }

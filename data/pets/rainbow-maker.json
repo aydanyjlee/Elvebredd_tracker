@@ -4,29 +4,29 @@
   "name": "Rainbow Maker",
   "image": "/images/pets/Rainbow Maker.png",
   "itemType": "pet wear",
-  "scrapedAt": "2026-12-29T02:57:37.040Z",
+  "scrapedAt": "2026-12-30T02:42:00.960Z",
   "variants": [
     {
       "id": "6843",
       "variantCode": 0,
       "mutation": "",
       "label": "default no potion",
-      "currentValue": 98,
+      "currentValue": 99,
       "comparisons": {
         "7d": {
-          "value": 90,
+          "value": 91,
           "change": 8,
-          "percent": 8.88888888888889
+          "percent": 8.791208791208792
         },
         "30d": {
           "value": 74,
-          "change": 24,
-          "percent": 32.432432432432435
+          "change": 25,
+          "percent": 33.78378378378378
         },
         "365d": {
           "value": 45,
-          "change": 53,
-          "percent": 117.77777777777779
+          "change": 54,
+          "percent": 120
         }
       },
       "chart": [
@@ -399,11 +399,24 @@
           "ts": 1798510598190,
           "value": 98,
           "batchId": "2455"
+        },
+        {
+          "ts": 1798595896133,
+          "value": 99,
+          "batchId": "2457"
         }
       ],
       "history": [
         {
-          "id": "14660528",
+          "id": "15126734",
+          "batchId": "2457",
+          "previousValue": 98,
+          "newValue": 99,
+          "change": 1,
+          "effectiveAt": "2026-12-30T01:58:16.133+00:00"
+        },
+        {
+          "id": "15126201",
           "batchId": "2455",
           "previousValue": 97,
           "newValue": 98,
@@ -411,20 +424,12 @@
           "effectiveAt": "2026-12-29T02:16:38.19+00:00"
         },
         {
-          "id": "14660150",
+          "id": "15125819",
           "batchId": "2453",
           "previousValue": 96,
           "newValue": 97,
           "change": 1,
           "effectiveAt": "2026-12-28T00:28:37.219+00:00"
-        },
-        {
-          "id": "14659447",
-          "batchId": "2451",
-          "previousValue": 95,
-          "newValue": 96,
-          "change": 1,
-          "effectiveAt": "2026-12-26T23:59:48.316+00:00"
         }
       ]
     }

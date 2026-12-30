@@ -4,29 +4,29 @@
   "name": "Baby Basket Stroller",
   "image": "/images/pets/Baby Basket Stroller.png",
   "itemType": "strollers",
-  "scrapedAt": "2026-12-29T03:01:20.801Z",
+  "scrapedAt": "2026-12-30T02:46:17.322Z",
   "variants": [
     {
       "id": "9216",
       "variantCode": 0,
       "mutation": "",
       "label": "default no potion",
-      "currentValue": 3.75,
+      "currentValue": 3.25,
       "comparisons": {
         "7d": {
           "value": 3.75,
-          "change": 0,
-          "percent": 0
+          "change": -0.5,
+          "percent": -13.333333333333334
         },
         "30d": {
           "value": 3.75,
-          "change": 0,
-          "percent": 0
+          "change": -0.5,
+          "percent": -13.333333333333334
         },
         "365d": {
           "value": 2,
-          "change": 1.75,
-          "percent": 87.5
+          "change": 1.25,
+          "percent": 62.5
         }
       },
       "chart": [
@@ -49,11 +49,24 @@
           "ts": 1767127313161,
           "value": 3.75,
           "batchId": "1804"
+        },
+        {
+          "ts": 1798595896133,
+          "value": 3.25,
+          "batchId": "2457"
         }
       ],
       "history": [
         {
-          "id": "14511883",
+          "id": "15126781",
+          "batchId": "2457",
+          "previousValue": 3.75,
+          "newValue": 3.25,
+          "change": -0.5,
+          "effectiveAt": "2026-12-30T01:58:16.133+00:00"
+        },
+        {
+          "id": "14977552",
           "batchId": "1804",
           "previousValue": 2,
           "newValue": 3.75,
@@ -61,20 +74,12 @@
           "effectiveAt": "2025-12-30T20:41:53.161+00:00"
         },
         {
-          "id": "14485482",
+          "id": "14951151",
           "batchId": "1292",
           "previousValue": 1.25,
           "newValue": 2,
           "change": 0.75,
           "effectiveAt": "2025-08-03T21:56:38.328+00:00"
-        },
-        {
-          "id": "14476469",
-          "batchId": "1087",
-          "previousValue": 1.5,
-          "newValue": 1.25,
-          "change": -0.25,
-          "effectiveAt": "2025-06-17T02:19:09.634+00:00"
         }
       ]
     }
