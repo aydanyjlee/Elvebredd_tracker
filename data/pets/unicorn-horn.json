@@ -4,29 +4,29 @@
   "name": "Unicorn Horn",
   "image": "/images/pets/Unicorn Horn.png",
   "itemType": "pet wear",
-  "scrapedAt": "2026-12-30T02:42:11.638Z",
+  "scrapedAt": "2026-12-31T09:20:42.709Z",
   "variants": [
     {
       "id": "6847",
       "variantCode": 0,
       "mutation": "",
       "label": "default no potion",
-      "currentValue": 28.5,
+      "currentValue": 29,
       "comparisons": {
         "7d": {
           "value": 26,
-          "change": 2.5,
-          "percent": 9.615384615384617
+          "change": 3,
+          "percent": 11.538461538461538
         },
         "30d": {
           "value": 23.5,
-          "change": 5,
-          "percent": 21.27659574468085
+          "change": 5.5,
+          "percent": 23.404255319148938
         },
         "365d": {
           "value": 8,
-          "change": 20.5,
-          "percent": 256.25
+          "change": 21,
+          "percent": 262.5
         }
       },
       "chart": [
@@ -189,11 +189,24 @@
           "ts": 1798595896133,
           "value": 28.5,
           "batchId": "2457"
+        },
+        {
+          "ts": 1798680126919,
+          "value": 29,
+          "batchId": "2459"
         }
       ],
       "history": [
         {
-          "id": "15126736",
+          "id": "15593806",
+          "batchId": "2459",
+          "previousValue": 28.5,
+          "newValue": 29,
+          "change": 0.5,
+          "effectiveAt": "2026-12-31T01:22:06.919+00:00"
+        },
+        {
+          "id": "15593385",
           "batchId": "2457",
           "previousValue": 28,
           "newValue": 28.5,
@@ -201,20 +214,12 @@
           "effectiveAt": "2026-12-30T01:58:16.133+00:00"
         },
         {
-          "id": "15126203",
+          "id": "15592852",
           "batchId": "2455",
           "previousValue": 27.5,
           "newValue": 28,
           "change": 0.5,
           "effectiveAt": "2026-12-29T02:16:38.19+00:00"
-        },
-        {
-          "id": "15125821",
-          "batchId": "2453",
-          "previousValue": 27,
-          "newValue": 27.5,
-          "change": 0.5,
-          "effectiveAt": "2026-12-28T00:28:37.219+00:00"
         }
       ]
     }

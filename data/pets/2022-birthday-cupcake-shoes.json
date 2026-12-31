@@ -4,29 +4,29 @@
   "name": "2022 Birthday Cupcake Shoes",
   "image": "/images/pets/2022 Birthday Cupcake Shoes.png",
   "itemType": "pet wear",
-  "scrapedAt": "2026-12-30T02:42:11.901Z",
+  "scrapedAt": "2026-12-31T09:20:42.993Z",
   "variants": [
     {
       "id": "7337",
       "variantCode": 0,
       "mutation": "",
       "label": "default no potion",
-      "currentValue": 24.5,
+      "currentValue": 25,
       "comparisons": {
         "7d": {
           "value": 23,
-          "change": 1.5,
-          "percent": 6.521739130434782
+          "change": 2,
+          "percent": 8.695652173913043
         },
         "30d": {
           "value": 21,
-          "change": 3.5,
-          "percent": 16.666666666666664
+          "change": 4,
+          "percent": 19.047619047619047
         },
         "365d": {
           "value": 16.5,
-          "change": 8,
-          "percent": 48.484848484848484
+          "change": 8.5,
+          "percent": 51.515151515151516
         }
       },
       "chart": [
@@ -149,11 +149,24 @@
           "ts": 1798595896133,
           "value": 24.5,
           "batchId": "2457"
+        },
+        {
+          "ts": 1798680126919,
+          "value": 25,
+          "batchId": "2459"
         }
       ],
       "history": [
         {
-          "id": "15126764",
+          "id": "15593830",
+          "batchId": "2459",
+          "previousValue": 24.5,
+          "newValue": 25,
+          "change": 0.5,
+          "effectiveAt": "2026-12-31T01:22:06.919+00:00"
+        },
+        {
+          "id": "15593413",
           "batchId": "2457",
           "previousValue": 24,
           "newValue": 24.5,
@@ -161,20 +174,12 @@
           "effectiveAt": "2026-12-30T01:58:16.133+00:00"
         },
         {
-          "id": "15125851",
+          "id": "15592500",
           "batchId": "2453",
           "previousValue": 23.5,
           "newValue": 24,
           "change": 0.5,
           "effectiveAt": "2026-12-28T00:28:37.219+00:00"
-        },
-        {
-          "id": "15124776",
-          "batchId": "2449",
-          "previousValue": 23,
-          "newValue": 23.5,
-          "change": 0.5,
-          "effectiveAt": "2026-12-26T01:41:15.129+00:00"
         }
       ]
     }

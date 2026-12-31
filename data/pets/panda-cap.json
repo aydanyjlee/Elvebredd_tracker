@@ -4,24 +4,24 @@
   "name": "Panda Cap",
   "image": "/images/pets/Panda Cap.png",
   "itemType": "pet wear",
-  "scrapedAt": "2026-12-30T02:42:34.407Z",
+  "scrapedAt": "2026-12-31T09:20:56.133Z",
   "variants": [
     {
       "id": "11752",
       "variantCode": 0,
       "mutation": "",
       "label": "default no potion",
-      "currentValue": 2500,
+      "currentValue": 2300,
       "comparisons": {
         "7d": {
-          "value": 2000,
-          "change": 500,
-          "percent": 25
+          "value": 2100,
+          "change": 200,
+          "percent": 9.523809523809524
         },
         "30d": {
           "value": 1425,
-          "change": 1075,
-          "percent": 75.43859649122807
+          "change": 875,
+          "percent": 61.40350877192983
         },
         "365d": {
           "value": null,
@@ -199,32 +199,42 @@
           "ts": 1798417717219,
           "value": 2500,
           "batchId": "2453"
+        },
+        {
+          "ts": 1798595896133,
+          "value": 2400,
+          "batchId": "2457"
+        },
+        {
+          "ts": 1798680126919,
+          "value": 2300,
+          "batchId": "2459"
         }
       ],
       "history": [
         {
-          "id": "15125964",
+          "id": "15593926",
+          "batchId": "2459",
+          "previousValue": 2400,
+          "newValue": 2300,
+          "change": -100,
+          "effectiveAt": "2026-12-31T01:22:06.919+00:00"
+        },
+        {
+          "id": "15593526",
+          "batchId": "2457",
+          "previousValue": 2500,
+          "newValue": 2400,
+          "change": -100,
+          "effectiveAt": "2026-12-30T01:58:16.133+00:00"
+        },
+        {
+          "id": "15592613",
           "batchId": "2453",
           "previousValue": 2300,
           "newValue": 2500,
           "change": 200,
           "effectiveAt": "2026-12-28T00:28:37.219+00:00"
-        },
-        {
-          "id": "15124872",
-          "batchId": "2449",
-          "previousValue": 2200,
-          "newValue": 2300,
-          "change": 100,
-          "effectiveAt": "2026-12-26T01:41:15.129+00:00"
-        },
-        {
-          "id": "15124252",
-          "batchId": "2447",
-          "previousValue": 2100,
-          "newValue": 2200,
-          "change": 100,
-          "effectiveAt": "2026-12-25T01:25:36.065+00:00"
         }
       ]
     }
