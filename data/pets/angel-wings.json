@@ -4,29 +4,29 @@
   "name": "Angel Wings",
   "image": "/images/pets/Angel Wings.png",
   "itemType": "pet wear",
-  "scrapedAt": "2026-12-31T09:20:38.120Z",
+  "scrapedAt": "2026-12-31T23:29:56.427Z",
   "variants": [
     {
       "id": "6849",
       "variantCode": 0,
       "mutation": "",
       "label": "default no potion",
-      "currentValue": 38.5,
+      "currentValue": 39,
       "comparisons": {
         "7d": {
           "value": 35.5,
-          "change": 3,
-          "percent": 8.450704225352112
+          "change": 3.5,
+          "percent": 9.859154929577464
         },
         "30d": {
           "value": 35,
-          "change": 3.5,
-          "percent": 10
+          "change": 4,
+          "percent": 11.428571428571429
         },
         "365d": {
           "value": 15,
-          "change": 23.5,
-          "percent": 156.66666666666666
+          "change": 24,
+          "percent": 160
         }
       },
       "chart": [
@@ -239,11 +239,24 @@
           "ts": 1798680126919,
           "value": 38.5,
           "batchId": "2459"
+        },
+        {
+          "ts": 1798757420408,
+          "value": 39,
+          "batchId": "2460"
         }
       ],
       "history": [
         {
-          "id": "15593807",
+          "id": "15827869",
+          "batchId": "2460",
+          "previousValue": 38.5,
+          "newValue": 39,
+          "change": 0.5,
+          "effectiveAt": "2026-12-31T22:50:20.408+00:00"
+        },
+        {
+          "id": "15827319",
           "batchId": "2459",
           "previousValue": 38,
           "newValue": 38.5,
@@ -251,20 +264,12 @@
           "effectiveAt": "2026-12-31T01:22:06.919+00:00"
         },
         {
-          "id": "15593386",
+          "id": "15826898",
           "batchId": "2457",
           "previousValue": 37.5,
           "newValue": 38,
           "change": 0.5,
           "effectiveAt": "2026-12-30T01:58:16.133+00:00"
-        },
-        {
-          "id": "15592853",
-          "batchId": "2455",
-          "previousValue": 37,
-          "newValue": 37.5,
-          "change": 0.5,
-          "effectiveAt": "2026-12-29T02:16:38.19+00:00"
         }
       ]
     }

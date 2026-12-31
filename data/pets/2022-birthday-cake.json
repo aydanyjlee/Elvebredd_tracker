@@ -4,29 +4,29 @@
   "name": "2022 Birthday Cake",
   "image": "/images/pets/2022 Birthday Cake.png",
   "itemType": "pet wear",
-  "scrapedAt": "2026-12-31T09:20:42.857Z",
+  "scrapedAt": "2026-12-31T23:30:02.970Z",
   "variants": [
     {
       "id": "7336",
       "variantCode": 0,
       "mutation": "",
       "label": "default no potion",
-      "currentValue": 28,
+      "currentValue": 28.5,
       "comparisons": {
         "7d": {
           "value": 28,
-          "change": 0,
-          "percent": 0
+          "change": 0.5,
+          "percent": 1.7857142857142856
         },
         "30d": {
           "value": 25.5,
-          "change": 2.5,
-          "percent": 9.803921568627452
+          "change": 3,
+          "percent": 11.76470588235294
         },
         "365d": {
           "value": 20.5,
-          "change": 7.5,
-          "percent": 36.58536585365854
+          "change": 8,
+          "percent": 39.02439024390244
         }
       },
       "chart": [
@@ -159,11 +159,24 @@
           "ts": 1797899618432,
           "value": 28,
           "batchId": "2441"
+        },
+        {
+          "ts": 1798757420408,
+          "value": 28.5,
+          "batchId": "2460"
         }
       ],
       "history": [
         {
-          "id": "15588807",
+          "id": "15827884",
+          "batchId": "2460",
+          "previousValue": 28,
+          "newValue": 28.5,
+          "change": 0.5,
+          "effectiveAt": "2026-12-31T22:50:20.408+00:00"
+        },
+        {
+          "id": "15822319",
           "batchId": "2441",
           "previousValue": 27.5,
           "newValue": 28,
@@ -171,20 +184,12 @@
           "effectiveAt": "2026-12-22T00:33:38.432+00:00"
         },
         {
-          "id": "15587402",
+          "id": "15820914",
           "batchId": "2436",
           "previousValue": 27,
           "newValue": 27.5,
           "change": 0.5,
           "effectiveAt": "2026-12-18T00:35:16.462+00:00"
-        },
-        {
-          "id": "15586594",
-          "batchId": "2433",
-          "previousValue": 26.5,
-          "newValue": 27,
-          "change": 0.5,
-          "effectiveAt": "2026-12-14T23:23:48.792+00:00"
         }
       ]
     }

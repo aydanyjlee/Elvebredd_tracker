@@ -4,29 +4,29 @@
   "name": "2022 Birthday Party Hat",
   "image": "/images/pets/2022 Birthday Party Hat.png",
   "itemType": "pet wear",
-  "scrapedAt": "2026-12-31T09:20:56.273Z",
+  "scrapedAt": "2026-12-31T23:30:14.969Z",
   "variants": [
     {
       "id": "7340",
       "variantCode": 0,
       "mutation": "",
       "label": "default no potion",
-      "currentValue": 31,
+      "currentValue": 31.5,
       "comparisons": {
         "7d": {
           "value": 30,
-          "change": 1,
-          "percent": 3.3333333333333335
+          "change": 1.5,
+          "percent": 5
         },
         "30d": {
           "value": 28,
-          "change": 3,
-          "percent": 10.714285714285714
+          "change": 3.5,
+          "percent": 12.5
         },
         "365d": {
           "value": 13,
-          "change": 18,
-          "percent": 138.46153846153845
+          "change": 18.5,
+          "percent": 142.30769230769232
         }
       },
       "chart": [
@@ -194,11 +194,24 @@
           "ts": 1798680126919,
           "value": 31,
           "batchId": "2459"
+        },
+        {
+          "ts": 1798757420408,
+          "value": 31.5,
+          "batchId": "2460"
         }
       ],
       "history": [
         {
-          "id": "15593831",
+          "id": "15827886",
+          "batchId": "2460",
+          "previousValue": 31,
+          "newValue": 31.5,
+          "change": 0.5,
+          "effectiveAt": "2026-12-31T22:50:20.408+00:00"
+        },
+        {
+          "id": "15827343",
           "batchId": "2459",
           "previousValue": 30.5,
           "newValue": 31,
@@ -206,20 +219,12 @@
           "effectiveAt": "2026-12-31T01:22:06.919+00:00"
         },
         {
-          "id": "15593414",
+          "id": "15826926",
           "batchId": "2457",
           "previousValue": 30,
           "newValue": 30.5,
           "change": 0.5,
           "effectiveAt": "2026-12-30T01:58:16.133+00:00"
-        },
-        {
-          "id": "15588809",
-          "batchId": "2441",
-          "previousValue": 29.5,
-          "newValue": 30,
-          "change": 0.5,
-          "effectiveAt": "2026-12-22T00:33:38.432+00:00"
         }
       ]
     }

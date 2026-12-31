@@ -4,29 +4,29 @@
   "name": "Santa Hat",
   "image": "/images/pets/Santa Hat.png",
   "itemType": "pet wear",
-  "scrapedAt": "2026-12-31T09:20:43.280Z",
+  "scrapedAt": "2026-12-31T23:30:01.710Z",
   "variants": [
     {
       "id": "6845",
       "variantCode": 0,
       "mutation": "",
       "label": "default no potion",
-      "currentValue": 3.5,
+      "currentValue": 3,
       "comparisons": {
         "7d": {
           "value": 7.5,
-          "change": -4,
-          "percent": -53.333333333333336
+          "change": -4.5,
+          "percent": -60
         },
         "30d": {
           "value": 8.5,
-          "change": -5,
-          "percent": -58.82352941176471
+          "change": -5.5,
+          "percent": -64.70588235294117
         },
         "365d": {
           "value": 8,
-          "change": -4.5,
-          "percent": -56.25
+          "change": -5,
+          "percent": -62.5
         }
       },
       "chart": [
@@ -154,11 +154,24 @@
           "ts": 1798595896133,
           "value": 3.5,
           "batchId": "2457"
+        },
+        {
+          "ts": 1798757420408,
+          "value": 3,
+          "batchId": "2460"
         }
       ],
       "history": [
         {
-          "id": "15593384",
+          "id": "15827867",
+          "batchId": "2460",
+          "previousValue": 3.5,
+          "newValue": 3,
+          "change": -0.5,
+          "effectiveAt": "2026-12-31T22:50:20.408+00:00"
+        },
+        {
+          "id": "15826896",
           "batchId": "2457",
           "previousValue": 4.5,
           "newValue": 3.5,
@@ -166,20 +179,12 @@
           "effectiveAt": "2026-12-30T01:58:16.133+00:00"
         },
         {
-          "id": "15592851",
+          "id": "15826363",
           "batchId": "2455",
           "previousValue": 5.5,
           "newValue": 4.5,
           "change": -1,
           "effectiveAt": "2026-12-29T02:16:38.19+00:00"
-        },
-        {
-          "id": "15592469",
-          "batchId": "2453",
-          "previousValue": 6.5,
-          "newValue": 5.5,
-          "change": -1,
-          "effectiveAt": "2026-12-28T00:28:37.219+00:00"
         }
       ]
     }

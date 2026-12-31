@@ -4,24 +4,24 @@
   "name": "Panda Cap",
   "image": "/images/pets/Panda Cap.png",
   "itemType": "pet wear",
-  "scrapedAt": "2026-12-31T09:20:56.133Z",
+  "scrapedAt": "2026-12-31T23:30:14.856Z",
   "variants": [
     {
       "id": "11752",
       "variantCode": 0,
       "mutation": "",
       "label": "default no potion",
-      "currentValue": 2300,
+      "currentValue": 2100,
       "comparisons": {
         "7d": {
           "value": 2100,
-          "change": 200,
-          "percent": 9.523809523809524
+          "change": 0,
+          "percent": 0
         },
         "30d": {
           "value": 1425,
-          "change": 875,
-          "percent": 61.40350877192983
+          "change": 675,
+          "percent": 47.368421052631575
         },
         "365d": {
           "value": null,
@@ -207,34 +207,39 @@
         },
         {
           "ts": 1798680126919,
-          "value": 2300,
+          "value": 2200,
           "batchId": "2459"
+        },
+        {
+          "ts": 1798757420408,
+          "value": 2100,
+          "batchId": "2460"
         }
       ],
       "history": [
         {
-          "id": "15593926",
+          "id": "15827991",
+          "batchId": "2460",
+          "previousValue": 2200,
+          "newValue": 2100,
+          "change": -100,
+          "effectiveAt": "2026-12-31T22:50:20.408+00:00"
+        },
+        {
+          "id": "15827438",
           "batchId": "2459",
           "previousValue": 2400,
-          "newValue": 2300,
-          "change": -100,
+          "newValue": 2200,
+          "change": -200,
           "effectiveAt": "2026-12-31T01:22:06.919+00:00"
         },
         {
-          "id": "15593526",
+          "id": "15827038",
           "batchId": "2457",
           "previousValue": 2500,
           "newValue": 2400,
           "change": -100,
           "effectiveAt": "2026-12-30T01:58:16.133+00:00"
-        },
-        {
-          "id": "15592613",
-          "batchId": "2453",
-          "previousValue": 2300,
-          "newValue": 2500,
-          "change": 200,
-          "effectiveAt": "2026-12-28T00:28:37.219+00:00"
         }
       ]
     }

@@ -4,24 +4,24 @@
   "name": "SSBD Beanie",
   "image": "/images/pets/SSBD Beanie.png",
   "itemType": "pet wear",
-  "scrapedAt": "2026-12-31T09:20:37.861Z",
+  "scrapedAt": "2026-12-31T23:29:55.905Z",
   "variants": [
     {
       "id": "10360",
       "variantCode": 0,
       "mutation": "",
       "label": "default no potion",
-      "currentValue": 43,
+      "currentValue": 44,
       "comparisons": {
         "7d": {
           "value": 43,
-          "change": 0,
-          "percent": 0
+          "change": 1,
+          "percent": 2.3255813953488373
         },
         "30d": {
           "value": 42,
-          "change": 1,
-          "percent": 2.380952380952381
+          "change": 2,
+          "percent": 4.761904761904762
         },
         "365d": {
           "value": null,
@@ -89,11 +89,24 @@
           "ts": 1798680126919,
           "value": 43,
           "batchId": "2459"
+        },
+        {
+          "ts": 1798757420408,
+          "value": 44,
+          "batchId": "2460"
         }
       ],
       "history": [
         {
-          "id": "15593901",
+          "id": "15827966",
+          "batchId": "2460",
+          "previousValue": 43,
+          "newValue": 44,
+          "change": 1,
+          "effectiveAt": "2026-12-31T22:50:20.408+00:00"
+        },
+        {
+          "id": "15827413",
           "batchId": "2459",
           "previousValue": 42,
           "newValue": 43,
@@ -101,20 +114,12 @@
           "effectiveAt": "2026-12-31T01:22:06.919+00:00"
         },
         {
-          "id": "15590873",
+          "id": "15824385",
           "batchId": "2447",
           "previousValue": 43,
           "newValue": 42,
           "change": -1,
           "effectiveAt": "2026-12-25T01:25:36.065+00:00"
-        },
-        {
-          "id": "15587460",
-          "batchId": "2436",
-          "previousValue": 42,
-          "newValue": 43,
-          "change": 1,
-          "effectiveAt": "2026-12-18T00:35:16.462+00:00"
         }
       ]
     }
