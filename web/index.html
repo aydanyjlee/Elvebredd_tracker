@@ -11,8 +11,11 @@
     /* Caramel theme: dark roast brown with a gold accent (always dark). */
     :root { color-scheme: dark; --fg: #f1e6d8; --mut: #a89580; --up: #4ade80; --dn: #f87171; --bg: #17110d; --card: #221912; --line: #3a2b1f; --accent: #e8a951; --star: #f5a623; }
     * { box-sizing: border-box; }
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; margin: 0; padding: 24px; background: var(--bg); color: var(--fg); max-width: 1100px; margin-inline: auto; transition: max-width .2s ease; }
-    body.wide { max-width: none; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; margin: 0; padding: 24px; background: var(--bg); color: var(--fg); }
+    /* The header and type buttons keep the same width and place on every tab; only the Sheet's table may go wider. */
+    html { scrollbar-gutter: stable; } /* short tabs have no scrollbar, which would shift the page sideways */
+    header.top, .types, #body, .subhead { max-width: 1052px; margin-inline: auto; }
+    body.wide #body { max-width: none; }
     header.top { display: flex; align-items: center; gap: 16px; margin-bottom: 16px; flex-wrap: wrap; }
     h1 { font-size: 20px; margin: 0; }
     /* Site title doubles as the homepage button. */
@@ -29,7 +32,7 @@
     .tabs button .badge { font-size: 11px; opacity: .6; margin-left: 4px; }
 
     /* Item-type filter (Pets, Eggs, Toys…), shown on the All and Sheet tabs. */
-    .types { display: flex; flex-wrap: wrap; gap: 6px; margin: -4px 0 14px; }
+    .types { display: flex; flex-wrap: wrap; gap: 6px; margin-block: -4px 14px; }
     .types[hidden] { display: none; }
     .types button { padding: 5px 12px; border: 1px solid var(--line); background: var(--card); color: var(--mut); cursor: pointer; font-size: 12px; font-family: inherit; border-radius: 999px; }
     .types button:hover { color: var(--fg); border-color: color-mix(in srgb, var(--line) 50%, var(--fg)); }
