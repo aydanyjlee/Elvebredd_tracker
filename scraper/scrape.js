@@ -353,14 +353,10 @@ async function writeIndex(categories) {
         type: pet.itemType ?? null, // pets | eggs | vehicles | pet wear | food | toys | strollers | gifts | stickers | other
         image: pet.image,
         category: categories?.[pet.name] || null,
-        ...sheetValues(def, byLabel("neon no potion"), byLabel("mega no potion"), dayAgo),
-        change30d: round(def?.comparisons?.["30d"]?.percent, 2),
-        change365d: round(def?.comparisons?.["365d"]?.percent, 2),
-        change30dAbs: round(def?.comparisons?.["30d"]?.change, 4),   // value change (Movers tab)
-        change365dAbs: round(def?.comparisons?.["365d"]?.change, 4),
+        ...potionValues(def, byLabel("neon no potion"), byLabel("mega no potion"), dayAgo),
         lastScrapedAt: pet.scrapedAt,
-        // Same fields again with Fly Ride potions, for the Sheet tab's "No potion" switch.
-        ...(flyRide && { fr: sheetValues(flyRide, byLabel("neon fly ride"), byLabel("mega fly ride"), dayAgo) }),
+        // Same fields again with Fly Ride potions, for the site's "No potion" switch.
+        ...(flyRide && { fr: potionValues(flyRide, byLabel("neon fly ride"), byLabel("mega fly ride"), dayAgo) }),
       });
     } catch { /* skip broken file */ }
   }
@@ -372,13 +368,13 @@ async function writeIndex(categories) {
   });
 }
 
-// The Sheet tab's numbers for one potion state: `base` gives Value and its 1D/7D history,
+// The site's numbers for one potion state: `base` gives Value and its changes over time,
 // neon and mega only their current value.
-function sheetValues(base, neon, mega, dayAgo) {
+function potionValues(base, neon, mega, dayAgo) {
   const value1dAgo = valueAt(base, dayAgo);
   const change1d = (base?.currentValue != null && value1dAgo != null) ? round(base.currentValue - value1dAgo, 4) : null;
   const change1dPct = (change1d != null && value1dAgo) ? (change1d / value1dAgo) * 100 : null;
-  const week = base?.comparisons?.["7d"];
+  const { "7d": week, "30d": month, "365d": year } = base?.comparisons || {};
   return {
     currentValue: base?.currentValue ?? null,
     neonValue: neon?.currentValue ?? null,
@@ -389,6 +385,10 @@ function sheetValues(base, neon, mega, dayAgo) {
     value7dAgo: week?.value ?? null,
     change7dAbs: round(week?.change, 4),
     change7d: round(week?.percent, 2),     // % change (back-compat)
+    change30d: round(month?.percent, 2),
+    change365d: round(year?.percent, 2),
+    change30dAbs: round(month?.change, 4), // value change (Movers tab)
+    change365dAbs: round(year?.change, 4),
   };
 }
 

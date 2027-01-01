@@ -36,7 +36,7 @@
     .types button.on { background: color-mix(in srgb, var(--card) 70%, var(--accent)); border-color: transparent; color: var(--fg); font-weight: 600; }
     .types button .badge { font-size: 11px; opacity: .6; margin-left: 4px; font-weight: 400; }
     .types button:disabled { opacity: .4; cursor: default; }
-    /* "No potion" switch, at the end of that row on the Sheet tab. */
+    /* "No potion" switch, at the end of that row (alone in it on the Watchlist tab). */
     .types .switch { display: inline-flex; align-items: center; gap: 7px; margin-left: auto; }
     .switch .track { position: relative; width: 26px; height: 14px; border-radius: 999px; background: var(--line); transition: background .15s; }
     .switch .track::after { content: ""; position: absolute; top: 2px; left: 2px; width: 10px; height: 10px; border-radius: 50%; background: var(--mut); transition: transform .15s, background .15s; }
@@ -189,25 +189,31 @@
     const inType = (p) => typeFilter === "all" || p.type === typeFilter;
     const typesEl = document.getElementById("types");
 
-    // ---- potion switch (Sheet tab) ----
-    // The Sheet shows Fly Ride values unless "No potion" is on. Only pets have potion versions (`fr` in index.json);
+    // ---- potion switch (every tab) ----
+    // Pets show Fly Ride values unless "No potion" is on. Only pets have potion versions (`fr` in index.json);
     // eggs, toys etc. have a single value, so they look the same either way.
     const NO_POTION_KEY = "elve.nopotion.v1";
     let noPotion = localStorage.getItem(NO_POTION_KEY) === "1";
     const flyRidePets = pets.map((p) => p.fr ? { ...p, ...p.fr } : p);
-    const hasPotions = () => pets.some((p) => p.fr && inType(p));
+    const shownPets = () => noPotion ? pets : flyRidePets;
+    const inTab = (p) => tab === "watchlist" ? watch.has(p.slug) : inType(p);
+    const hasPotions = () => pets.some((p) => p.fr && inTab(p));
+    // F and R badges for the value headers, while those values include potions.
+    const potionBadges = () => !noPotion && hasPotions() ? `<span class="b b-f">F</span><span class="b b-r">R</span> ` : "";
+    const potionTitle = () => potionBadges() ? "with Fly Ride potions" : "without potions";
 
     function renderTypes() {
-      typesEl.hidden = !typeTabs.has(tab);
+      const potionSwitch = hasPotions() ? `<button class="switch" id="no-potion" role="switch" aria-checked="${noPotion}" title="Off: values with Fly Ride potions. On: values without potions."><span class="track"></span>No potion</button>` : "";
+      typesEl.hidden = !typeTabs.has(tab) && !potionSwitch;
       if (typesEl.hidden) return;
+      if (!typeTabs.has(tab)) { typesEl.innerHTML = potionSwitch; return; }
       // Counts follow the search box, so you can see e.g. how many "dragon" toys vs pets there are.
       const counts = {};
       let total = 0;
       for (const p of pets) if (matches(p)) { counts[p.type] = (counts[p.type] || 0) + 1; total++; }
       const btn = (key, label, n) =>
         `<button data-type="${key}" class="${typeFilter === key ? "on" : ""}" ${n === 0 && typeFilter !== key ? "disabled" : ""}>${label}<span class="badge">${n}</span></button>`;
-      typesEl.innerHTML = btn("all", "All types", total) + typeOrder.map((t) => btn(t, typeLabel(t), counts[t] || 0)).join("")
-        + (tab === "sheet" && hasPotions() ? `<button class="switch" id="no-potion" role="switch" aria-checked="${noPotion}" title="Off: values with Fly Ride potions. On: values without potions."><span class="track"></span>No potion</button>` : "");
+      typesEl.innerHTML = btn("all", "All types", total) + typeOrder.map((t) => btn(t, typeLabel(t), counts[t] || 0)).join("") + potionSwitch;
     }
     typesEl.addEventListener("click", (e) => {
       if (e.target.closest("#no-potion")) {
@@ -267,7 +273,7 @@
           <thead><tr>
             <th style="width:30px"></th>
             <th data-sort="name">Pet</th>
-            <th data-sort="currentValue" class="num">Value</th>
+            <th data-sort="currentValue" class="num" title="Value ${potionTitle()}">${potionBadges()}Value</th>
             <th data-sort="change7d" class="num">7d</th>
             <th data-sort="change30d" class="num">30d</th>
             <th data-sort="change365d" class="num">1y</th>
@@ -339,9 +345,8 @@
       renderTypes();
 
       if (tab === "sheet") {
-        const sheetPets = noPotion ? pets : flyRidePets;
-        const potions = !noPotion && hasPotions() ? `<span class="b b-f">F</span><span class="b b-r">R</span>` : "";
-        const potionTitle = potions ? "with Fly Ride potions" : "without potions";
+        const sheetPets = shownPets();
+        const potions = potionBadges(), withOrWithout = potionTitle();
         // If nothing moved in the last 24h, fall back to 7D movers so the view isn't just value-sorted.
         const anyMoved1D = sheetPets.some((p) => p.change1d != null && p.change1d !== 0);
         const activeMoverKey = anyMoved1D ? "change1d" : "change7dAbs";
@@ -356,9 +361,9 @@
             <table class="sheet">
               <thead><tr>
                 <th data-sheetsort="name">Name${indicator("name")}</th>
-                <th data-sheetsort="currentValue" class="num" title="Value ${potionTitle}">${potions} Value${indicator("currentValue")}</th>
-                <th data-sheetsort="neonValue" class="num" title="Neon value ${potionTitle}"><span class="b b-n">N</span>${potions} Value${indicator("neonValue")}</th>
-                <th data-sheetsort="megaValue" class="num" title="Mega value ${potionTitle}"><span class="b b-m">M</span>${potions} Value${indicator("megaValue")}</th>
+                <th data-sheetsort="currentValue" class="num" title="Value ${withOrWithout}">${potions}Value${indicator("currentValue")}</th>
+                <th data-sheetsort="neonValue" class="num" title="Neon value ${withOrWithout}"><span class="b b-n">N</span>${potions || " "}Value${indicator("neonValue")}</th>
+                <th data-sheetsort="megaValue" class="num" title="Mega value ${withOrWithout}"><span class="b b-m">M</span>${potions || " "}Value${indicator("megaValue")}</th>
                 <th data-sheetsort="category">Category${indicator("category")}</th>
                 <th data-sheetsort="value1dAgo" class="num" title="Value 1 day ago (${dayLabel(1)})">Hist (1D)${indicator("value1dAgo")}</th>
                 <th data-sheetsort="change1d" class="num">1D Change${indicator("change1d")}</th>
@@ -377,7 +382,7 @@
       }
 
       if (tab === "all" || tab === "watchlist") {
-        const subset = tab === "all" ? pets.filter(inType) : pets.filter((p) => watch.has(p.slug));
+        const subset = shownPets().filter(inTab);
         if (tab === "watchlist" && subset.length === 0) {
           body.innerHTML = emptyView("No pets saved yet. Click the ★ next to a pet to add it here.");
           return;
@@ -393,7 +398,7 @@
       // Only things that actually went up count as gainers, and only things that went down as losers,
       // so a small type (e.g. 41 eggs, mostly unchanged) doesn't pad either list with unchanged rows.
       // Ranked and shown by how much the value changed (e.g. +5 / -2), not by percentage.
-      const withChange = pets.filter((p) => p[moverRange] != null && inType(p) && matches(p));
+      const withChange = shownPets().filter((p) => p[moverRange] != null && inType(p) && matches(p));
       const gainers = withChange.filter((p) => p[moverRange] > 0).sort((a, b) => b[moverRange] - a[moverRange]).slice(0, 15);
       const losers = withChange.filter((p) => p[moverRange] < 0).sort((a, b) => a[moverRange] - b[moverRange]).slice(0, 15);
       const RANGES = [["change1d", "1D", "day"], ["change7dAbs", "7D", "7 days"], ["change30dAbs", "30D", "30 days"], ["change365dAbs", "1Y", "year"]];
@@ -412,7 +417,7 @@
       </tr>`;
       const moversTable = (rows, msg) => rows.length ? `<table class="movers">
           <thead><tr>
-            <th style="width:30px"></th><th>Pet</th><th class="num">Value</th>
+            <th style="width:30px"></th><th>Pet</th><th class="num" title="Value ${potionTitle()}">${potionBadges()}Value</th>
             ${RANGES.map(([k, short]) => `<th class="num${k === moverRange ? " sel" : ""}">${short}</th>`).join("")}
           </tr></thead>
           <tbody>${rows.map(moverRow).join("")}</tbody>
