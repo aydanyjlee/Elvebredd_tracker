@@ -1,57 +1,69 @@
-// The strawberry bat dragon that flies across the site now and then.
+// The bat dragons that fly across the site now and then: Strawberry Shortcake and Chocolate Chip take turns.
 //
-// Kept light on purpose: she is one small inline SVG, movement uses the browser's own animation
-// engine (no per-frame JavaScript), and she is removed from the page between flights. With the tab
+// Kept light on purpose: each is one small inline SVG (the same drawing in different colours), movement uses the browser's own animation
+// engine (no per-frame JavaScript), and the dragon is removed from the page between flights. With the tab
 // in the background nothing is scheduled at all.
 //
-// A page opts in with <div id="dragon-slot"></div>, where her buttons go. It may also set
-// window.dragonNews = () => [{ text, href }], headlines she tows on a banner every other flight.
+// A page opts in with <div id="dragon-slot"></div>, where the Auto | Stop switch goes. It may also set
+// window.dragonNews = () => [{ text, href }], headlines they tow on a banner on half the flights.
 
 const SIZE = 104;                   // drawn width in px
 const SPEED = 125;                  // px per second
 const FIRST_FLIGHT_MS = 2500;
 const REST_MS = [25_000, 45_000];   // pause between automatic flights (random within this range)
 const STOPPED_KEY = "elve.dragon.stopped.v1";
+const TURN_KEY = "elve.dragon.turn.v1"; // whose turn is next, remembered so they also alternate between pages
 
 // ---- artwork (facing right) ----
+const COOKIE = `<circle r="10.500" fill="#e9ae70"/><circle r="8.800" fill="#f6c68f"/>
+  <path d="M-4-4v.01M3-5v.01M5 2v.01M-1 1v.01M-5 4v.01M2 6v.01" stroke="#4a281b" stroke-width="3.400" stroke-linecap="round"/>`;
 const BERRY = `<path d="M0-5C6-9 11-4 9 2 7 8 3 11 0 12-3 11-7 8-9 2-11-4-6-9 0-5Z" fill="#e8394d"/>
   <path d="M-4 0v1.6M0 3v1.6M4 0v1.6M-2 6.500v1.400M2 6.500v1.400" stroke="#ffe3a6" stroke-width="1.300" stroke-linecap="round"/>
   <path d="M0-5-7-7-3-9-4-13 0-10 4-13 3-9 7-7Z" fill="#5fae45"/>`;
-const HEAD = `
-  <path d="M99 45 94 22Q106 26 113 40Z" fill="#c93348"/>
-  <path d="M101 41 98 28Q105 31 109 39Z" fill="#ffd9cf"/>
-  <path d="M90 62C88 45 101 35 115 37 127 39 131 48 137 56 145 61 145 73 135 76 117 82 92 80 90 62Z" fill="#e5485c"/>
-  <path d="M118 38C125 41 130 48 137 56 145 61 145 73 135 76 119 81 103 80 96 73 104 72 110 68 113 61 116 53 114 45 118 38Z" fill="#fff0cf"/>
-  <path d="M111 40 110 27Q117 31 118 40Z" fill="#fffaf0"/>
-  <path d="M111.500 34.500 117 35.500" stroke="#e5485c" stroke-width="1.800"/>
-  <path d="M90 50 79 30Q95 31 103 45Z" fill="#e5485c"/>
-  <path d="M92 46 85 34.500Q94 36 99 44Z" fill="#ffd9cf"/>
-  <ellipse cx="139" cy="61" rx="4.500" ry="3.800" fill="#e8394d"/>
-  <g class="dg-eye"><ellipse cx="120" cy="58" rx="5" ry="6" fill="#2a1712"/><circle cx="121.800" cy="55.600" r="1.900" fill="#fff"/></g>
+// treat: what falls out when you click. wingDots: chips baked into the wings.
+const SKINS = [
+  { name: "strawberry", fur: "#e5485c", body: "#d93f54", dark: "#c93348", face: "#fff0cf", ear: "#ffd9cf", nose: "#e8394d", eye: "#2a1712",
+    smile: "#8c3a35", seed: "#ffd59a", horn: "#fffaf0", bone: "#fffaf0", stripe: "#dc3a4f", wing: "#edc988", wingDots: "", treat: BERRY, tail: "rotate(78) scale(.95)" },
+  { name: "chocolate", fur: "#7a4630", body: "#6f3e2a", dark: "#5d3222", face: "#f8cb97", ear: "#f8cb97", nose: "#3a1d13", eye: "#123238",
+    smile: "#6a3520", seed: "#f3bd83", horn: "#fff0d6", bone: "#fff0d6", stripe: "#6b3926", wing: "#f3b97e",
+    wingDots: "M46 25v.01M36 36v.01M53 43v.01M40 48v.01M33 54v.01M60 61v.01M50 64v.01", treat: COOKIE, tail: "scale(.95)" },
+];
+const head = (k) => `
+  <path d="M99 45 94 22Q106 26 113 40Z" fill="${k.dark}"/>
+  <path d="M101 41 98 28Q105 31 109 39Z" fill="${k.ear}"/>
+  <path d="M90 62C88 45 101 35 115 37 127 39 131 48 137 56 145 61 145 73 135 76 117 82 92 80 90 62Z" fill="${k.fur}"/>
+  <path d="M118 38C125 41 130 48 137 56 145 61 145 73 135 76 119 81 103 80 96 73 104 72 110 68 113 61 116 53 114 45 118 38Z" fill="${k.face}"/>
+  <path d="M111 40 110 27Q117 31 118 40Z" fill="${k.horn}"/>
+  <path d="M111.500 34.500 117 35.500" stroke="${k.fur}" stroke-width="1.800"/>
+  <path d="M90 50 79 30Q95 31 103 45Z" fill="${k.fur}"/>
+  <path d="M92 46 85 34.500Q94 36 99 44Z" fill="${k.ear}"/>
+  <ellipse cx="139" cy="61" rx="4.500" ry="3.800" fill="${k.nose}"/>
+  <g class="dg-eye"><ellipse cx="120" cy="58" rx="5" ry="6" fill="${k.eye}"/><circle cx="121.800" cy="55.600" r="1.900" fill="#fff"/></g>
   <ellipse cx="113" cy="69" rx="4.800" ry="2.800" fill="#ff9d9d" opacity=".75"/>
-  <path d="M127 69Q131 73 136 69" fill="none" stroke="#8c3a35" stroke-width="1.800" stroke-linecap="round"/>
-  <path d="M98 56v2M103 50v2M97 65v2" stroke="#ffd59a" stroke-width="1.700" stroke-linecap="round"/>`;
-// Biscuit wing with candy-striped bones (a red dashed line over a white one).
+  <path d="M127 69Q131 73 136 69" fill="none" stroke="${k.smile}" stroke-width="1.800" stroke-linecap="round"/>
+  <path d="M98 56v2M103 50v2M97 65v2" stroke="${k.seed}" stroke-width="1.700" stroke-linecap="round"/>`;
+// Biscuit wing with candy-striped bones (a coloured dashed line over a pale one).
 const WING_BONES = `M74 78C68 54 60 30 42 8M74 78C62 58 46 42 22 32M74 78C60 68 42 62 20 58`;
-const WING = `
-  <path d="M76 80C70 54 62 30 42 8 40 20 34 28 22 32 30 40 30 50 20 58 34 58 42 64 46 74 56 70 66 74 76 80Z" fill="#edc988"/>
-  <path d="${WING_BONES}" fill="none" stroke="#fffaf0" stroke-width="5" stroke-linecap="round"/>
-  <path d="${WING_BONES}" fill="none" stroke="#dc3a4f" stroke-width="5" stroke-dasharray="5 6"/>`;
-const DRAGON = `<svg viewBox="0 0 150 124" width="${SIZE}" height="${Math.round(SIZE * 124 / 150)}">
-  <g class="dg-wing dg-far"><g transform="translate(17 -3)">${WING}</g></g>
+const wing = (k) => `
+  <path d="M76 80C70 54 62 30 42 8 40 20 34 28 22 32 30 40 30 50 20 58 34 58 42 64 46 74 56 70 66 74 76 80Z" fill="${k.wing}"/>
+  ${k.wingDots && `<path d="${k.wingDots}" stroke="#4a281b" stroke-width="3.600" stroke-linecap="round"/>`}
+  <path d="${WING_BONES}" fill="none" stroke="${k.bone}" stroke-width="5" stroke-linecap="round"/>
+  <path d="${WING_BONES}" fill="none" stroke="${k.stripe}" stroke-width="5" stroke-dasharray="5 6"/>`;
+const dragon = (k) => `<svg viewBox="0 0 150 124" width="${SIZE}" height="${Math.round(SIZE * 124 / 150)}">
+  <g class="dg-wing dg-far"><g transform="translate(17 -3)">${wing(k)}</g></g>
   <g class="dg-tail">
-    <path d="M58 82C42 80 34 92 20 88L19 93C34 101 46 102 62 98Z" fill="#c93348"/>
-    <g transform="translate(15 90) rotate(78) scale(.95)">${BERRY}</g>
+    <path d="M58 82C42 80 34 92 20 88L19 93C34 101 46 102 62 98Z" fill="${k.dark}"/>
+    <g transform="translate(15 90) ${k.tail}">${k.treat}</g>
   </g>
-  <path d="M50 90C52 74 74 66 96 68 110 72 110 92 98 101 82 112 50 110 50 90Z" fill="#d93f54"/>
-  <path d="M104 74C112 84 108 97 97 102 86 108 72 108 64 104 80 101 92 92 94 78Z" fill="#fff0cf"/>
-  <path d="M62 86v2.400M70 79v2.400M73 91v2.400M82 83v2.400" stroke="#ffd59a" stroke-width="2" stroke-linecap="round"/>
+  <path d="M50 90C52 74 74 66 96 68 110 72 110 92 98 101 82 112 50 110 50 90Z" fill="${k.body}"/>
+  <path d="M104 74C112 84 108 97 97 102 86 108 72 108 64 104 80 101 92 92 94 78Z" fill="${k.face}"/>
+  <path d="M62 86v2.400M70 79v2.400M73 91v2.400M82 83v2.400" stroke="${k.seed}" stroke-width="2" stroke-linecap="round"/>
   <g class="dg-feet">
-    <path d="M58 109a7 6 0 0 1 14 0Z M90 110a7 6 0 0 1 14 0Z" fill="#fffaf0"/>
-    <path d="M58 109h14q-1 4-7 4t-7-4ZM90 110h14q-1 4-7 4t-7-4Z" fill="#e5485c"/>
+    <path d="M58 109a7 6 0 0 1 14 0Z M90 110a7 6 0 0 1 14 0Z" fill="${k.horn}"/>
+    <path d="M58 109h14q-1 4-7 4t-7-4ZM90 110h14q-1 4-7 4t-7-4Z" fill="${k.fur}"/>
   </g>
-  ${HEAD}
-  <g class="dg-wing">${WING}</g>
+  ${head(k)}
+  <g class="dg-wing">${wing(k)}</g>
 </svg>`;
 
 const CSS = `
@@ -77,10 +89,11 @@ const CSS = `
 @keyframes dg-sway { from { transform: rotate(-5deg); } to { transform: rotate(6deg); } }
 @keyframes dg-blink { 0%, 93%, 100% { transform: none; } 96% { transform: scaleY(.1); } }
 .dragon-news { pointer-events: auto; position: relative; padding: 7px 14px; margin-inline: 26px; border-radius: 6px; background: #fff0cf; color: #5b1f24; font-size: 13px; font-weight: 600; white-space: nowrap; text-decoration: none; box-shadow: inset 0 0 0 2px #e5485c; }
+.chocolate .dragon-news { color: #4a281b; box-shadow: inset 0 0 0 2px #9a5a3c; }
 .dragon-news:hover { text-decoration: underline; }
 .dragon-news::before { content: ""; position: absolute; top: 50%; left: 100%; width: 40px; border-top: 2px solid #fff0cf; }
 .left .dragon-news::before { left: auto; right: 100%; }
-.dragon-berry { position: absolute; top: 0; left: 0; }
+.dragon-treat { position: absolute; top: 0; left: 0; }
 `;
 
 const el = (cls, html = "", tag = "div") => {
@@ -103,11 +116,15 @@ function start() {
   const saved = localStorage.getItem(STOPPED_KEY);
   // Automatic by default, except for people whose system asks for less motion; they can still pick Auto.
   let stopped = saved === null ? matchMedia("(prefers-reduced-motion: reduce)").matches : saved === "1";
-  let timer = 0, flights = 0, flight = null, looping = false;
+  let timer = 0, flight = null, looping = false;
 
-  // ---- buttons ----
+  // Turns run 0-3: strawberry, chocolate, then the same two again towing a banner.
+  let turn = (Number(localStorage.getItem(TURN_KEY)) || 0) % 4;
+  let skin = SKINS[turn % 2];
+
+  // ---- switch ----
   const box = el("dragon-box", `
-    <button type="button" data-do="auto" title="The dragon flies by now and then. Click again to call her."><svg viewBox="76 20 70 62" width="28" height="25" aria-hidden="true">${HEAD}</svg>Auto</button>
+    <button type="button" data-do="auto" title="A dragon flies by now and then. Click again to call one."><svg viewBox="76 20 70 62" width="28" height="25" aria-hidden="true">${head(skin)}</svg>Auto</button>
     <button type="button" data-do="stop" title="No dragon flights">Stop</button>`);
   box.setAttribute("role", "group");
   box.setAttribute("aria-label", "Dragon flights");
@@ -118,7 +135,7 @@ function start() {
   slot.append(box);
   document.body.append(sky);
 
-  // Auto | Stop. Choosing Auto sends her out right away; pressing it again while she flies makes her loop.
+  // Auto | Stop. Choosing Auto sends a dragon out right away; pressing it again mid-flight makes it loop.
   box.addEventListener("click", (e) => {
     const what = e.target.closest("button")?.dataset.do;
     if (!what) return;
@@ -145,10 +162,15 @@ function start() {
     clearTimeout(timer);
     if (flight) return;
     const right = Math.random() < .5;
-    const flyer = el(`dragon-flyer ${right ? "right" : "left"}`);
-    const pet = el("dragon-pet", DRAGON);
+    skin = SKINS[turn % 2];
+    const withNews = turn >= 2;
+    turn = (turn + 1) % 4;
+    localStorage.setItem(TURN_KEY, turn);
+    box.querySelector("svg").innerHTML = head(skin); // the switch shows who is flying
+    const flyer = el(`dragon-flyer ${skin.name} ${right ? "right" : "left"}`);
+    const pet = el("dragon-pet", dragon(skin));
 
-    const news = ++flights % 2 === 0 ? window.dragonNews?.() : null;
+    const news = withNews ? window.dragonNews?.() : null;
     if (news?.length) {
       const item = news[Math.floor(Math.random() * news.length)];
       const a = el("dragon-news", "", "a");
@@ -200,7 +222,7 @@ function start() {
     if (!flight) return;
     const { pet, right } = flight;
     const r = pet.getBoundingClientRect();
-    berries(r.left + r.width / 2, r.top + r.height / 2, 8);
+    treats(r.left + r.width / 2, r.top + r.height / 2, 8);
     if (looping) return;
     looping = true;
     const svg = pet.firstElementChild, flip = right ? "" : " scaleX(-1)", spin = right ? -360 : 360;
@@ -213,11 +235,11 @@ function start() {
 
   const tidy = () => { if (!sky.childElementCount) sky.hidden = true; };
 
-  // Strawberries pop out of a point and fall.
-  function berries(x, y, n) {
+  // Strawberries or cookies, matching the current dragon, pop out of a point and fall.
+  function treats(x, y, n) {
     sky.hidden = false;
     for (let i = 0; i < n; i++) {
-      const b = el("dragon-berry", `<svg viewBox="-12 -14 24 28" width="16" height="19">${BERRY}</svg>`);
+      const b = el("dragon-treat", `<svg viewBox="-12 -14 24 28" width="16" height="19">${skin.treat}</svg>`);
       sky.append(b);
       const dx = rand(-70, 70), up = rand(25, 75), s = rand(.7, 1.15), turn = rand(-260, 260);
       const at = (px, py, k, r) => `translate(${(x - 8 + px).toFixed(1)}px, ${(y - 9 + py).toFixed(1)}px) rotate(${r.toFixed(0)}deg) scale(${k.toFixed(2)})`;
@@ -229,13 +251,13 @@ function start() {
     }
   }
 
-  // Adding a pet to the watchlist pops a few strawberries out of its star. Capture phase, so this
+  // Adding a pet to the watchlist pops a few treats out of its star. Capture phase, so this
   // sees the star before the page's own handler flips it.
   document.addEventListener("click", (e) => {
     const star = e.target.closest?.("button.star");
     if (!star || star.classList.contains("on") || stopped) return;
     const r = star.getBoundingClientRect();
-    berries(r.left + r.width / 2, r.top + r.height / 2, 5);
+    treats(r.left + r.width / 2, r.top + r.height / 2, 5);
   }, true);
 
   rest(FIRST_FLIGHT_MS);
