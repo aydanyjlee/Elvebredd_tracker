@@ -39,13 +39,10 @@
     .types button.on { background: color-mix(in srgb, var(--card) 70%, var(--accent)); border-color: transparent; color: var(--fg); font-weight: 600; }
     .types button .badge { font-size: 11px; opacity: .6; margin-left: 4px; font-weight: 400; }
     .types button:disabled { opacity: .4; cursor: default; }
-    /* "No potion" switch, at the end of that row (alone in it on the Watchlist tab). */
-    .types .switch { display: inline-flex; align-items: center; gap: 7px; margin-left: auto; }
-    .switch .track { position: relative; width: 26px; height: 14px; border-radius: 999px; background: var(--line); transition: background .15s; }
-    .switch .track::after { content: ""; position: absolute; top: 2px; left: 2px; width: 10px; height: 10px; border-radius: 50%; background: var(--mut); transition: transform .15s, background .15s; }
-    .switch[aria-checked="true"] { color: var(--fg); }
-    .switch[aria-checked="true"] .track { background: var(--accent); }
-    .switch[aria-checked="true"] .track::after { transform: translateX(12px); background: var(--bg); }
+    /* Fly Ride / No potion selector, at the right end of the tabs row. Shares the tabs' look. */
+    .potions { margin-left: auto; }
+    .potions[hidden] { display: none; }
+    .potions button { display: inline-flex; align-items: center; }
     .type-tag { color: var(--mut); font-size: 11px; text-transform: capitalize; }
 
     /* Neon / Fly / Ride / Mega badges (colours match Adopt Me trading sites). */
@@ -130,6 +127,10 @@
       <button data-tab="movers">Movers</button>
       <button data-tab="sheet">Sheet</button>
     </div>
+    <div class="tabs potions" id="potions" role="group" aria-label="Which values to show" hidden>
+      <button data-potion="0" aria-label="Fly Ride" title="Values with Fly Ride potions"><span class="b b-f">F</span><span class="b b-r">R</span></button>
+      <button data-potion="1" title="Values without potions">No potion</button>
+    </div>
   </header>
 
   <div class="types" id="types" role="group" aria-label="Filter by item type"></div>
@@ -191,6 +192,7 @@
     const typeActive = () => typeTabs.has(tab) && typeFilter !== "all";
     const inType = (p) => typeFilter === "all" || p.type === typeFilter;
     const typesEl = document.getElementById("types");
+    const potionsEl = document.getElementById("potions");
 
     // ---- potion switch (every tab) ----
     // Pets show Fly Ride values unless "No potion" is on. Only pets have potion versions (`fr` in index.json);
@@ -206,26 +208,30 @@
     const potionTitle = () => potionBadges() ? "with Fly Ride potions" : "without potions";
 
     function renderTypes() {
-      const potionSwitch = hasPotions() ? `<button class="switch" id="no-potion" role="switch" aria-checked="${noPotion}" title="Off: values with Fly Ride potions. On: values without potions."><span class="track"></span>No potion</button>` : "";
-      typesEl.hidden = !typeTabs.has(tab) && !potionSwitch;
+      potionsEl.hidden = !hasPotions();
+      for (const b of potionsEl.children) {
+        const on = (b.dataset.potion === "1") === noPotion;
+        b.classList.toggle("on", on);
+        b.setAttribute("aria-pressed", on);
+      }
+      typesEl.hidden = !typeTabs.has(tab);
       if (typesEl.hidden) return;
-      if (!typeTabs.has(tab)) { typesEl.innerHTML = potionSwitch; return; }
       // Counts follow the search box, so you can see e.g. how many "dragon" toys vs pets there are.
       const counts = {};
       let total = 0;
       for (const p of pets) if (matches(p)) { counts[p.type] = (counts[p.type] || 0) + 1; total++; }
       const btn = (key, label, n) =>
         `<button data-type="${key}" class="${typeFilter === key ? "on" : ""}" ${n === 0 && typeFilter !== key ? "disabled" : ""}>${label}<span class="badge">${n}</span></button>`;
-      typesEl.innerHTML = btn("all", "All types", total) + typeOrder.map((t) => btn(t, typeLabel(t), counts[t] || 0)).join("") + potionSwitch;
+      typesEl.innerHTML = btn("all", "All types", total) + typeOrder.map((t) => btn(t, typeLabel(t), counts[t] || 0)).join("");
     }
+    potionsEl.addEventListener("click", (e) => {
+      const side = e.target.closest("button[data-potion]")?.dataset.potion;
+      if (!side || (side === "1") === noPotion) return;
+      noPotion = side === "1";
+      localStorage.setItem(NO_POTION_KEY, noPotion ? "1" : "0");
+      render();
+    });
     typesEl.addEventListener("click", (e) => {
-      if (e.target.closest("#no-potion")) {
-        noPotion = !noPotion;
-        localStorage.setItem(NO_POTION_KEY, noPotion ? "1" : "0");
-        render();
-        document.getElementById("no-potion").focus(); // render() replaced the button, so keep keyboard focus on it
-        return;
-      }
       const t = e.target.closest("button[data-type]")?.dataset.type;
       if (!t || t === typeFilter) return;
       typeFilter = t;
