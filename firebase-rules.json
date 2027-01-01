@@ -1,0 +1,19 @@
+{
+  "rules": {
+    "stats": {
+      "visits": {
+        ".read": true,
+        ".write": "newData.isNumber() && newData.val() === (data.exists() ? data.val() : 0) + 1"
+      }
+    },
+    "presence": {
+      ".read": true,
+      "$visitor": {
+        "$tab": {
+          ".write": "$visitor.length <= 40 && $tab.length <= 40",
+          ".validate": "newData.val() === true"
+        }
+      }
+    }
+  }
+}

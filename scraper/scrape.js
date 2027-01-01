@@ -344,17 +344,8 @@ async function writeIndex(categories) {
     try {
       const pet = JSON.parse(await fs.readFile(path.join(PETS_DIR, file), "utf8"));
       const def = pet.variants?.find((v) => v.variantCode === 0) || pet.variants?.[0];
-      const neon = pet.variants?.find((v) => v.label === "neon no potion");
-      const mega = pet.variants?.find((v) => v.label === "mega no potion");
-
-      // 1-day comparison from chart: the latest point older than 24h is "yesterday's" value.
-      let value1dAgo = null;
-      const chart = def?.chart || [];
-      for (const p of chart) if (p.ts <= dayAgo) value1dAgo = p.value;
-      // If every point is within the last 24h, treat the oldest as the baseline.
-      if (value1dAgo == null && chart.length > 0) value1dAgo = chart[0].value;
-      const change1d = (def?.currentValue != null && value1dAgo != null) ? round(def.currentValue - value1dAgo, 4) : null;
-      const change1dPct = (change1d != null && value1dAgo) ? (change1d / value1dAgo) * 100 : null;
+      const byLabel = (label) => pet.variants?.find((v) => v.label === label);
+      const flyRide = byLabel("default fly ride"); // only pets have potion variants
 
       pets.push({
         slug: pet.slug,
@@ -362,20 +353,14 @@ async function writeIndex(categories) {
         type: pet.itemType ?? null, // pets | eggs | vehicles | pet wear | food | toys | strollers | gifts | stickers | other
         image: pet.image,
         category: categories?.[pet.name] || null,
-        currentValue: def?.currentValue ?? null,
-        neonValue: neon?.currentValue ?? null,
-        megaValue: mega?.currentValue ?? null,
-        value1dAgo,
-        change1d,
-        change1dPct: round(change1dPct, 2),
-        value7dAgo: def?.comparisons?.["7d"]?.value ?? null,
-        change7dAbs: round(def?.comparisons?.["7d"]?.change, 4),
-        change7d: round(def?.comparisons?.["7d"]?.percent, 2),     // % change (back-compat)
+        ...sheetValues(def, byLabel("neon no potion"), byLabel("mega no potion"), dayAgo),
         change30d: round(def?.comparisons?.["30d"]?.percent, 2),
         change365d: round(def?.comparisons?.["365d"]?.percent, 2),
         change30dAbs: round(def?.comparisons?.["30d"]?.change, 4),   // value change (Movers tab)
         change365dAbs: round(def?.comparisons?.["365d"]?.change, 4),
         lastScrapedAt: pet.scrapedAt,
+        // Same fields again with Fly Ride potions, for the Sheet tab's "No potion" switch.
+        ...(flyRide && { fr: sheetValues(flyRide, byLabel("neon fly ride"), byLabel("mega fly ride"), dayAgo) }),
       });
     } catch { /* skip broken file */ }
   }
@@ -385,6 +370,43 @@ async function writeIndex(categories) {
     count: pets.length,
     pets,
   });
+}
+
+// The Sheet tab's numbers for one potion state: `base` gives Value and its 1D/7D history,
+// neon and mega only their current value.
+function sheetValues(base, neon, mega, dayAgo) {
+  const value1dAgo = valueAt(base, dayAgo);
+  const change1d = (base?.currentValue != null && value1dAgo != null) ? round(base.currentValue - value1dAgo, 4) : null;
+  const change1dPct = (change1d != null && value1dAgo) ? (change1d / value1dAgo) * 100 : null;
+  const week = base?.comparisons?.["7d"];
+  return {
+    currentValue: base?.currentValue ?? null,
+    neonValue: neon?.currentValue ?? null,
+    megaValue: mega?.currentValue ?? null,
+    value1dAgo,
+    change1d,
+    change1dPct: round(change1dPct, 2),
+    value7dAgo: week?.value ?? null,
+    change7dAbs: round(week?.change, 4),
+    change7d: round(week?.percent, 2),     // % change (back-compat)
+  };
+}
+
+// A variant's value at time `ts` (epoch ms), or its oldest known value if it's newer than that.
+function valueAt(variant, ts) {
+  const chart = variant?.chart || [];
+  if (chart.length) {
+    let value = chart[0].value;
+    for (const p of chart) if (p.ts <= ts) value = p.value;
+    return value;
+  }
+  // Elvebredd only ships the chart for the default variant. For the others, step back through the
+  // recent updates (newest first). It lists just the last 3, which is plenty for 1 day but not for longer.
+  const history = variant?.history || [];
+  if (!history.length) return null;
+  let value = variant.currentValue;
+  for (const h of history) if (Date.parse(h.effectiveAt) > ts) value = h.previousValue ?? h.newValue;
+  return value;
 }
 
 // Round to `dp` decimals; keeps null/undefined as null. Percentages only show 1 decimal in the UI,
