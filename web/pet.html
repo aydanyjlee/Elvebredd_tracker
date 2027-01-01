@@ -9,19 +9,27 @@
   <link rel="preconnect" href="https://elvebredd.com" />
   <link rel="preload" as="script" href="https://cdn.jsdelivr.net/npm/chart.js@4.4.6/dist/chart.umd.min.js" />
   <link rel="preload" as="script" href="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns@3.0.0/dist/chartjs-adapter-date-fns.bundle.min.js" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600&display=swap" media="print" onload="this.media='all'" />
   <style>
     /* Caramel theme: dark roast brown with a gold accent (always dark). */
     :root { color-scheme: dark; --fg: #f1e6d8; --mut: #a89580; --up: #4ade80; --dn: #f87171; --bg: #17110d; --card: #221912; --line: #3a2b1f; --accent: #e8a951; --star: #f5a623; }
     * { box-sizing: border-box; }
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; margin: 0; padding: 24px; background: var(--bg); color: var(--fg); max-width: 1100px; margin-inline: auto; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; margin: 0; padding: 48px 24px 24px; background: var(--bg); color: var(--fg); max-width: 1100px; margin-inline: auto; }
+    /* Strawberry icing dripping from the top edge: one small static image, repeated. */
+    body::before { content: ""; position: absolute; inset: 0 0 auto; height: 28px; pointer-events: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='168' height='28'%3E%3Cpath d='M0 0H168V9C161 9 161 17 154 17S147 10 140 10 133 27 124 27 115 11 107 11 100 19 93 19 86 9 78 9 71 23 63 23 55 10 47 10 41 15 34 15 28 10 21 10 14 9 0 9Z' fill='%23dd4a5f'/%3E%3Cpath d='M12 4l5 1M58 6l3-4M88 4l5 2M122 10l1 5M150 4l4-2' stroke='%23fff0cf' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") repeat-x; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     a { color: inherit; text-decoration: none; }
     /* Site title doubles as the homepage button. */
-    .home { display: inline-flex; align-items: center; gap: 8px; padding: 5px 14px 5px 8px; border: 1.5px solid color-mix(in srgb, var(--fg) 30%, transparent); border-radius: 10px; color: var(--fg); font-size: 18px; font-weight: 700; text-decoration: none; transition: border-color .15s, background .15s; }
+    .home { display: inline-flex; align-items: center; gap: 8px; padding: 5px 14px 5px 8px; border: 1.5px solid color-mix(in srgb, var(--fg) 30%, transparent); border-radius: 10px; color: var(--fg); font-size: 19px; word-spacing: .12em; font-family: Fredoka, ui-rounded, "Segoe UI", sans-serif; font-weight: 600; text-decoration: none; transition: border-color .15s, background .15s; }
     .home:hover { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, transparent); text-decoration: none; }
-    .home img { width: 28px; height: 28px; object-fit: contain; }
+    .home img { width: 28px; height: 28px; object-fit: contain; transition: transform .2s; }
+    .home:hover img { transform: rotate(-10deg) scale(1.15); }
+    .topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
     header.pet { display: flex; align-items: center; gap: 18px; margin: 16px 0 24px; }
-    header.pet img { width: 72px; height: 72px; object-fit: contain; }
-    header.pet h1 { margin: 0; font-size: 28px; display: inline; }
+    header.pet img { width: 88px; height: 88px; object-fit: contain; transition: transform .25s ease-out; }
+    header.pet img:hover { transform: scale(1.15) rotate(-6deg); }
+    header.pet h1 { margin: 0; font-size: 32px; font-family: Fredoka, ui-rounded, "Segoe UI", sans-serif; font-weight: 600; display: inline; }
     .loading { color: var(--mut); padding: 48px 0; }
     /* Neon / Fly / Ride / Mega badges (colours match Adopt Me trading sites). */
     .b { display: inline-flex; align-items: center; justify-content: center; width: 1.6em; height: 1.6em; border-radius: 50%; color: #fff; font-weight: 800; font-size: .78em; line-height: 1; letter-spacing: 0; text-transform: none; vertical-align: middle; text-shadow: 0 1px 1px rgba(0,0,0,.25); flex-shrink: 0; }
@@ -32,7 +40,7 @@
     .b-m { background: #7a2ddb; border-radius: .38em; }
     .variant { display: inline-flex; align-items: center; gap: 3px; font-size: 1.2em; }
     .err { color: var(--dn); padding: 24px; background: var(--card); border-radius: 8px; }
-    .star { background: transparent; border: 0; cursor: pointer; padding: 0 0 0 10px; font-size: 24px; line-height: 1; color: var(--line); vertical-align: middle; }
+    .star { background: transparent; border: 0; cursor: pointer; padding: 0 0 0 10px; font-size: 24px; line-height: 1; color: color-mix(in srgb, var(--line) 60%, var(--mut)); vertical-align: middle; }
     .star:hover { color: var(--star); }
     .star.on { color: var(--star); }
 
@@ -45,9 +53,10 @@
 
     .chart-wrap { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px; margin-bottom: 20px; }
     .chart-toolbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; flex-wrap: wrap; gap: 10px; }
-    .chart-toolbar h2 { margin: 0; font-size: 16px; }
+    .chart-toolbar h2 { margin: 0; font-size: 18px; font-family: Fredoka, ui-rounded, "Segoe UI", sans-serif; font-weight: 600; }
     .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--bg); }
     .seg button { padding: 6px 12px; border: 0; background: transparent; color: var(--mut); cursor: pointer; font-size: 13px; font-family: inherit; }
+    .seg button:not(.on):hover { color: var(--fg); background: color-mix(in srgb, var(--bg) 88%, var(--fg)); }
     .seg button.on { background: var(--card); color: var(--fg); font-weight: 600; }
     .chart-canvas-wrap { position: relative; height: 340px; }
 
@@ -55,22 +64,27 @@
     th, td { padding: 10px 14px; text-align: left; border-bottom: 1px solid var(--line); font-size: 14px; }
     th { font-weight: 600; color: var(--mut); font-size: 12px; text-transform: uppercase; letter-spacing: .5px; }
     tr:last-child td { border-bottom: 0; }
+    th.num { text-align: right; }
     td.num { text-align: right; font-variant-numeric: tabular-nums; }
     tr.active td { background: color-mix(in srgb, var(--card) 85%, var(--accent)); }
     tr.selectable { cursor: pointer; }
     tr.selectable:hover td { background: color-mix(in srgb, var(--card) 88%, var(--fg)); }
 
     section { margin-bottom: 20px; }
-    section h2 { font-size: 16px; margin: 0 0 10px; }
+    section h2 { font-size: 18px; font-family: Fredoka, ui-rounded, "Segoe UI", sans-serif; font-weight: 600; margin: 0 0 10px; }
     /* Live visitor counter (filled in by counter.js). */
     .site-foot { margin: 28px 0 4px; text-align: center; color: var(--mut); font-size: 12px; }
     .site-foot b { color: var(--fg); font-weight: 600; font-variant-numeric: tabular-nums; }
     .site-foot .live-dot { display: inline-block; width: 7px; height: 7px; margin-right: 6px; border-radius: 50%; background: var(--up); vertical-align: 1px; animation: live-pulse 2s ease-in-out infinite; }
     @keyframes live-pulse { 50% { opacity: .35; } }
+    @media (prefers-reduced-motion: reduce) { *, *::before { transition: none !important; } }
   </style>
 </head>
 <body>
+  <div class="topbar">
   <a class="home" href="index.html" title="Home"><img src="https://elvebredd.com/images/pets/Strawberry%20Shortcake%20Bat%20Dragon.png" alt="" width="28" height="28" />Adopt Me Value Tracker</a>
+  <div id="dragon-slot"></div>
+  </div>
   <div id="root"><div class="loading">Loading…</div></div>
 
   <script type="module">
@@ -160,7 +174,7 @@
       const starred = loadWatch().has(pet.slug);
       root.innerHTML = `
         <header class="pet">
-          <img src="https://elvebredd.com${pet.image}" alt="" width="72" height="72" fetchpriority="high" />
+          <img src="https://elvebredd.com${pet.image}" alt="" width="88" height="88" fetchpriority="high" />
           <div>
             <h1>${pet.name}</h1>
             <button class="star ${starred ? "on" : ""}" id="star" title="${starred ? "Remove from watchlist" : "Add to watchlist"}">★</button>
@@ -403,5 +417,6 @@
   </script>
   <footer class="site-foot" id="site-foot" hidden></footer>
   <script type="module" src="counter.js"></script>
+  <script type="module" src="dragon.js"></script>
 </body>
 </html>

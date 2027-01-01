@@ -7,11 +7,16 @@
   <link rel="icon" type="image/png" href="https://elvebredd.com/images/pets/Strawberry%20Shortcake%20Bat%20Dragon.png" />
   <link rel="preload" href="../data/index.json" as="fetch" crossorigin />
   <link rel="preconnect" href="https://elvebredd.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600&display=swap" media="print" onload="this.media='all'" />
   <style>
     /* Caramel theme: dark roast brown with a gold accent (always dark). */
     :root { color-scheme: dark; --fg: #f1e6d8; --mut: #a89580; --up: #4ade80; --dn: #f87171; --bg: #17110d; --card: #221912; --line: #3a2b1f; --accent: #e8a951; --star: #f5a623; }
     * { box-sizing: border-box; }
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; margin: 0; padding: 24px; background: var(--bg); color: var(--fg); }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; margin: 0; padding: 48px 24px 24px; background: var(--bg); color: var(--fg); }
+    /* Strawberry icing dripping from the top edge: one small static image, repeated. */
+    body::before { content: ""; position: absolute; inset: 0 0 auto; height: 28px; pointer-events: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='168' height='28'%3E%3Cpath d='M0 0H168V9C161 9 161 17 154 17S147 10 140 10 133 27 124 27 115 11 107 11 100 19 93 19 86 9 78 9 71 23 63 23 55 10 47 10 41 15 34 15 28 10 21 10 14 9 0 9Z' fill='%23dd4a5f'/%3E%3Cpath d='M12 4l5 1M58 6l3-4M88 4l5 2M122 10l1 5M150 4l4-2' stroke='%23fff0cf' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") repeat-x; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     /* The header and type buttons keep the same width and place on every tab; only the Sheet's table may go wider. */
     html { scrollbar-gutter: stable; } /* short tabs have no scrollbar, which would shift the page sideways */
     header.top, .types, #body, .subhead { max-width: 1052px; margin-inline: auto; }
@@ -19,15 +24,19 @@
     header.top { display: flex; align-items: center; gap: 16px; margin-bottom: 16px; flex-wrap: wrap; }
     h1 { font-size: 20px; margin: 0; }
     /* Site title doubles as the homepage button. */
-    .home { display: inline-flex; align-items: center; gap: 8px; padding: 5px 14px 5px 8px; border: 1.5px solid color-mix(in srgb, var(--fg) 30%, transparent); border-radius: 10px; color: var(--fg); font-size: 18px; font-weight: 700; text-decoration: none; transition: border-color .15s, background .15s; }
+    .home { display: inline-flex; align-items: center; gap: 8px; padding: 5px 14px 5px 8px; border: 1.5px solid color-mix(in srgb, var(--fg) 30%, transparent); border-radius: 10px; color: var(--fg); font-size: 19px; word-spacing: .12em; font-family: Fredoka, ui-rounded, "Segoe UI", sans-serif; font-weight: 600; text-decoration: none; transition: border-color .15s, background .15s; }
     .home:hover { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, transparent); text-decoration: none; }
-    .home img { width: 28px; height: 28px; object-fit: contain; }
+    .home img { width: 28px; height: 28px; object-fit: contain; transition: transform .2s; }
+    .home:hover img { transform: rotate(-10deg) scale(1.15); }
     .count { color: var(--mut); font-size: 13px; }
-    input[type="search"] { padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--fg); width: 260px; font-family: inherit; }
+    input[type="search"] { padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--fg); flex: 1 1 160px; max-width: 260px; font-family: inherit; }
     input[type="search"]:focus { outline: 2px solid var(--accent); outline-offset: -1px; border-color: transparent; }
 
     .tabs { display: flex; gap: 2px; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 3px; width: fit-content; }
     .tabs button { padding: 7px 14px; border: 0; background: transparent; color: var(--mut); cursor: pointer; font-size: 13px; font-family: inherit; border-radius: 7px; }
+    .tabs button, .types button, .seg button { transition: background .15s, color .15s, transform .1s; }
+    .tabs button:not(.on):hover, .subhead .seg button:not(.on):hover { color: var(--fg); background: color-mix(in srgb, var(--card) 88%, var(--fg)); }
+    .tabs button:active, .types button:active { transform: scale(.96); }
     .tabs button.on { background: color-mix(in srgb, var(--card) 70%, var(--accent)); color: var(--fg); font-weight: 600; }
     .tabs button .badge { font-size: 11px; opacity: .6; margin-left: 4px; }
 
@@ -58,21 +67,24 @@
     .subhead .seg button { padding: 4px 10px; border: 0; background: transparent; color: var(--mut); cursor: pointer; font-size: 12px; font-family: inherit; }
     .subhead .seg button.on { background: color-mix(in srgb, var(--card) 70%, var(--accent)); color: var(--fg); font-weight: 600; }
 
-    table { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+    table { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
     th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--line); font-size: 14px; }
     th { font-weight: 600; color: var(--mut); cursor: pointer; user-select: none; font-size: 12px; text-transform: uppercase; letter-spacing: .5px; }
     tr:last-child td { border-bottom: 0; }
     tr:hover td { background: color-mix(in srgb, var(--card) 85%, var(--fg)); }
+    th.num { text-align: right; }
     td.num { text-align: right; font-variant-numeric: tabular-nums; }
+    td.val { font-size: 15px; font-weight: 600; }
     .up { color: var(--up); }
     .dn { color: var(--dn); }
     .pet { display: flex; align-items: center; gap: 10px; }
-    .pet img { width: 32px; height: 32px; object-fit: contain; flex-shrink: 0; }
+    .pet img { width: 36px; height: 36px; object-fit: contain; flex-shrink: 0; transition: transform .18s ease-out; }
+    tr:hover .pet img { transform: scale(1.3) rotate(-6deg); }
     a { color: inherit; text-decoration: none; }
     a:hover { text-decoration: underline; }
 
-    .star { background: transparent; border: 0; cursor: pointer; padding: 0 4px; font-size: 18px; line-height: 1; color: var(--line); }
-    .star:hover { color: var(--star); }
+    .star { background: transparent; border: 0; cursor: pointer; padding: 0 4px; font-size: 18px; line-height: 1; color: color-mix(in srgb, var(--line) 60%, var(--mut)); transition: transform .15s; }
+    .star:hover { color: var(--star); transform: scale(1.25); }
     .star.on { color: var(--star); }
 
     .empty { padding: 48px 24px; text-align: center; color: var(--mut); background: var(--card); border: 1px dashed var(--line); border-radius: 8px; }
@@ -82,7 +94,7 @@
     table.movers th { cursor: default; }
     table.movers .sel { font-weight: 600; }
     table.movers th.sel { color: var(--fg); }
-    .movers-grid h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .5px; color: var(--mut); margin: 0 0 8px; }
+    .movers-grid h2 { font-size: 17px; font-family: Fredoka, ui-rounded, "Segoe UI", sans-serif; font-weight: 600; margin: 0 0 8px; }
     .movers-grid > div { min-width: 0; overflow-x: auto; }
     /* Each movers table has 7 columns, so stack Gainers above Losers once two side by side would be cramped. */
     @media (max-width: 1000px) { .movers-grid { grid-template-columns: 1fr; } }
@@ -114,6 +126,13 @@
     .site-foot b { color: var(--fg); font-weight: 600; font-variant-numeric: tabular-nums; }
     .site-foot .live-dot { display: inline-block; width: 7px; height: 7px; margin-right: 6px; border-radius: 50%; background: var(--up); vertical-align: 1px; animation: live-pulse 2s ease-in-out infinite; }
     @keyframes live-pulse { 50% { opacity: .35; } }
+    #dragon-slot { margin-left: auto; }
+    @media (max-width: 900px) {
+      #dragon-slot { order: 1; } /* beside the potion switch instead of on a row of its own */
+      header.top:has(.potions:not([hidden])) #dragon-slot { margin-left: 0; }
+    }
+    @media (max-width: 600px) { .pet img { width: 32px; height: 32px; } }
+    @media (prefers-reduced-motion: reduce) { *, *::before { transition: none !important; } }
   </style>
 </head>
 <body>
@@ -121,6 +140,7 @@
     <h1><a class="home" href="index.html" title="Home"><img src="https://elvebredd.com/images/pets/Strawberry%20Shortcake%20Bat%20Dragon.png" alt="" width="28" height="28" />Adopt Me Value Tracker</a></h1>
     <span class="count" id="count"></span>
     <input id="q" type="search" placeholder="Search pets…" autofocus />
+    <div id="dragon-slot"></div>
     <div class="tabs" id="tabs">
       <button data-tab="all" class="on">All <span class="badge" id="count-all"></span></button>
       <button data-tab="watchlist">★ Watchlist <span class="badge" id="count-watch"></span></button>
@@ -272,7 +292,7 @@
           <img src="https://elvebredd.com${p.image}" alt="" width="32" height="32" loading="lazy" decoding="async" />
           <span>${p.name}${typeActive() ? "" : ` <span class="type-tag">· ${typeLabel(p.type)}</span>`}</span>
         </a></td>
-        <td class="num">${fmt(p.currentValue)}</td>
+        <td class="num val">${fmt(p.currentValue)}</td>
         <td class="num">${pct(p.change7d)}</td>
         <td class="num">${pct(p.change30d)}</td>
         <td class="num">${pct(p.change365d)}</td>
@@ -421,7 +441,7 @@
           <img src="https://elvebredd.com${p.image}" alt="" width="32" height="32" loading="lazy" decoding="async" />
           <span>${p.name}${typeActive() ? "" : ` <span class="type-tag">· ${typeLabel(p.type)}</span>`}</span>
         </a></td>
-        <td class="num">${fmt(p.currentValue)}</td>
+        <td class="num val">${fmt(p.currentValue)}</td>
         ${RANGES.map(([k]) => `<td class="num${k === moverRange ? " sel" : ""}">${change(p[k])}</td>`).join("")}
       </tr>`;
       const moversTable = (rows, msg) => rows.length ? `<table class="movers">
@@ -525,9 +545,16 @@
       tab = t; render();
     });
 
+    // Headlines for the dragon's banner (dragon.js): this week's biggest risers among pets.
+    window.dragonNews = () => shownPets()
+      .filter((p) => p.type === "pets" && p.change7dAbs > 0)
+      .sort((a, b) => b.change7dAbs - a.change7dAbs).slice(0, 8)
+      .map((p) => ({ text: `${p.name} +${nfChange.format(p.change7dAbs)} this week`, href: `pet.html?slug=${p.slug}` }));
+
     render();
   </script>
   <footer class="site-foot" id="site-foot" hidden></footer>
   <script type="module" src="counter.js"></script>
+  <script type="module" src="dragon.js"></script>
 </body>
 </html>
