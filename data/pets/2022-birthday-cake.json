@@ -4,29 +4,29 @@
   "name": "2022 Birthday Cake",
   "image": "/images/pets/2022 Birthday Cake.png",
   "itemType": "pet wear",
-  "scrapedAt": "2026-12-31T23:30:02.970Z",
+  "scrapedAt": "2027-01-02T07:19:26.207Z",
   "variants": [
     {
       "id": "7336",
       "variantCode": 0,
       "mutation": "",
       "label": "default no potion",
-      "currentValue": 28.5,
+      "currentValue": 29,
       "comparisons": {
         "7d": {
           "value": 28,
-          "change": 0.5,
-          "percent": 1.7857142857142856
+          "change": 1,
+          "percent": 3.571428571428571
         },
         "30d": {
           "value": 25.5,
-          "change": 3,
-          "percent": 11.76470588235294
+          "change": 3.5,
+          "percent": 13.725490196078432
         },
         "365d": {
           "value": 20.5,
-          "change": 8,
-          "percent": 39.02439024390244
+          "change": 8.5,
+          "percent": 41.46341463414634
         }
       },
       "chart": [
@@ -164,9 +164,22 @@
           "ts": 1798757420408,
           "value": 28.5,
           "batchId": "2460"
+        },
+        {
+          "ts": 1798847983328,
+          "value": 29,
+          "batchId": "2462"
         }
       ],
       "history": [
+        {
+          "id": "15828328",
+          "batchId": "2462",
+          "previousValue": 28.5,
+          "newValue": 29,
+          "change": 0.5,
+          "effectiveAt": "2027-01-01T23:59:43.328+00:00"
+        },
         {
           "id": "15827884",
           "batchId": "2460",

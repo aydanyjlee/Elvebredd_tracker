@@ -4,29 +4,29 @@
   "name": "Unicorn Horn",
   "image": "/images/pets/Unicorn Horn.png",
   "itemType": "pet wear",
-  "scrapedAt": "2026-12-31T23:30:00.842Z",
+  "scrapedAt": "2027-01-02T07:19:25.769Z",
   "variants": [
     {
       "id": "6847",
       "variantCode": 0,
       "mutation": "",
       "label": "default no potion",
-      "currentValue": 29.5,
+      "currentValue": 30,
       "comparisons": {
         "7d": {
-          "value": 26,
-          "change": 3.5,
-          "percent": 13.461538461538462
+          "value": 27,
+          "change": 3,
+          "percent": 11.11111111111111
         },
         "30d": {
           "value": 23.5,
-          "change": 6,
-          "percent": 25.53191489361702
+          "change": 6.5,
+          "percent": 27.659574468085108
         },
         "365d": {
           "value": 8,
-          "change": 21.5,
-          "percent": 268.75
+          "change": 22,
+          "percent": 275
         }
       },
       "chart": [
@@ -199,9 +199,22 @@
           "ts": 1798757420408,
           "value": 29.5,
           "batchId": "2460"
+        },
+        {
+          "ts": 1798847983328,
+          "value": 30,
+          "batchId": "2462"
         }
       ],
       "history": [
+        {
+          "id": "15828279",
+          "batchId": "2462",
+          "previousValue": 29.5,
+          "newValue": 30,
+          "change": 0.5,
+          "effectiveAt": "2027-01-01T23:59:43.328+00:00"
+        },
         {
           "id": "15827868",
           "batchId": "2460",

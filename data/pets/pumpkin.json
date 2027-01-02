@@ -4,29 +4,29 @@
   "name": "Pumpkin",
   "image": "/images/pets/Pumpkin.png",
   "itemType": "toys",
-  "scrapedAt": "2026-12-31T23:31:36.528Z",
+  "scrapedAt": "2027-01-02T07:19:25.671Z",
   "variants": [
     {
       "id": "6824",
       "variantCode": 0,
       "mutation": "",
       "label": "default no potion",
-      "currentValue": 15,
+      "currentValue": 14,
       "comparisons": {
         "7d": {
           "value": 17,
-          "change": -2,
-          "percent": -11.76470588235294
+          "change": -3,
+          "percent": -17.647058823529413
         },
         "30d": {
           "value": 17,
-          "change": -2,
-          "percent": -11.76470588235294
+          "change": -3,
+          "percent": -17.647058823529413
         },
         "365d": {
           "value": 15,
-          "change": 0,
-          "percent": 0
+          "change": -1,
+          "percent": -6.666666666666667
         }
       },
       "chart": [
@@ -59,9 +59,22 @@
           "ts": 1798510598190,
           "value": 15,
           "batchId": "2455"
+        },
+        {
+          "ts": 1798847983328,
+          "value": 14,
+          "batchId": "2462"
         }
       ],
       "history": [
+        {
+          "id": "15828277",
+          "batchId": "2462",
+          "previousValue": 15,
+          "newValue": 14,
+          "change": -1,
+          "effectiveAt": "2027-01-01T23:59:43.328+00:00"
+        },
         {
           "id": "15826361",
           "batchId": "2455",
