@@ -7,8 +7,10 @@ A "stock-analyzer" style site for Adopt Me pet values. The scraper pulls the ful
 ```
 Elvebredd_Scraper/
 ├── Code.gs                      Google Apps Script tracker (unchanged)
+├── HourlyTrigger.gs             Optional Google timer that starts the hourly check on time
 ├── scraper/
-│   ├── scrape.js                Node.js scraper — fetches every pet, saves JSON
+│   ├── scrape.js                Node.js scraper — downloads the pets that changed, saves JSON
+│   ├── updates.js               Works out the 7d / 30d / 1y changes from saved history
 │   └── package.json
 ├── data/                        Scraped output (committed by GitHub Actions)
 │   ├── index.json               List of all pets + current values
@@ -16,13 +18,13 @@ Elvebredd_Scraper/
 ├── web/                         Static frontend served by GitHub Pages
 │   └── index.html               Pet list with search + sort
 ├── .github/workflows/
-│   └── scrape.yml               Runs scraper every 2 hours and commits the result
+│   └── scrape.yml               Checks for new values every hour and commits any changes
 └── .gitignore
 ```
 
 ## How it works
 
-1. **GitHub Actions** fires every 2 hours (cron in `scrape.yml`).
+1. **GitHub Actions** fires every hour (cron in `scrape.yml`) and makes one small request: "what's your latest value update?" If there's nothing new, it stops there. If there is, it downloads only the pets in that update. Every pet is re-downloaded once a week as a safety net (`FULL_REFRESH_DAYS` in `scrape.js`).
 2. The runner clones the repo, runs `node scrape.js`, and commits any changed JSON files in `data/` back to `main`.
 3. **GitHub Pages** redeploys automatically on every push to `main`, so the site always has the latest data.
 4. **The frontend** is pure static HTML/JS — it `fetch`es `data/index.json` at load time. No backend, no database.
@@ -64,10 +66,8 @@ node scrape.js --only rainbow-dragon
 Expected output:
 
 ```
-Latest Elvebredd batch: #2431 (130 changes)
-Pets to consider: 1
 .
-Done: 1 scraped, 0 unchanged (skipped), 0 failed
+Downloaded 1, failed 0
 ```
 
 A new file should exist at `data/pets/rainbow-dragon.json` with the full chart.
@@ -150,7 +150,9 @@ Without this, the workflow runs but `git push` returns HTTP 403.
 
 Watch the run. On the first full scrape (~3,444 pets, 4-way concurrency, ~0.3s each) expect **5–10 minutes**. When it finishes, your repo will have a new commit from `elvebredd-bot` containing all the pet JSON files.
 
-After this first run, the cron schedule (`7 */2 * * *` — every 2 hours, 7 minutes past) takes over automatically. Subsequent runs are **much faster** (~30 seconds) because the incremental mode skips pets whose batch ID hasn't changed.
+After this first run, the cron schedule (`7 * * * *` — every hour, 7 minutes past) takes over automatically. Later runs make a single request unless there are new values.
+
+**GitHub often starts scheduled runs hours late.** For checks that really happen every hour, set up `HourlyTrigger.gs`; the steps are at the top of that file.
 
 ## Step 7 — Turn on GitHub Pages
 

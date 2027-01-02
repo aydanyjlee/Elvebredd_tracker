@@ -1,7 +1,8 @@
-// The bat dragons that fly across the site now and then: Strawberry Shortcake and Chocolate Chip take turns.
+// The bat dragons that fly across the site: as Strawberry Shortcake leaves the screen, Chocolate Chip
+// comes in, and so on.
 //
 // Kept light on purpose: each is one small inline SVG (the same drawing in different colours), movement uses the browser's own animation
-// engine (no per-frame JavaScript), and the dragon is removed from the page between flights. With the tab
+// engine (no per-frame JavaScript), and each dragon is removed from the page once it is off screen. With the tab
 // in the background nothing is scheduled at all.
 //
 // A page opts in with <div id="dragon-slot"></div>, where the Auto | Stop switch goes. It may also set
@@ -9,8 +10,8 @@
 
 const SIZE = 104;                   // drawn width in px
 const SPEED = 125;                  // px per second
-const FIRST_FLIGHT_MS = 2500;
-const REST_MS = [25_000, 45_000];   // pause between automatic flights (random within this range)
+const FIRST_FLIGHT_MS = 800;
+const NEXT_MS = 300;                // gap between one dragon leaving and the other arriving
 const STOPPED_KEY = "elve.dragon.stopped.v1";
 const TURN_KEY = "elve.dragon.turn.v1"; // whose turn is next, remembered so they also alternate between pages
 
@@ -124,7 +125,7 @@ function start() {
 
   // ---- switch ----
   const box = el("dragon-box", `
-    <button type="button" data-do="auto" title="A dragon flies by now and then. Click again to call one."><svg viewBox="76 20 70 62" width="28" height="25" aria-hidden="true">${head(skin)}</svg>Auto</button>
+    <button type="button" data-do="auto" title="Dragons fly by one after the other. Click again for a trick."><svg viewBox="76 20 70 62" width="28" height="25" aria-hidden="true">${head(skin)}</svg>Auto</button>
     <button type="button" data-do="stop" title="No dragon flights">Stop</button>`);
   box.setAttribute("role", "group");
   box.setAttribute("aria-label", "Dragon flights");
@@ -148,7 +149,7 @@ function start() {
   });
 
   // ---- schedule ----
-  function rest(ms = rand(...REST_MS)) {
+  function rest(ms = NEXT_MS) {
     clearTimeout(timer);
     if (!stopped && !document.hidden) timer = setTimeout(fly, ms);
   }

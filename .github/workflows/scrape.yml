@@ -2,17 +2,22 @@ name: Scrape Elvebredd
 
 on:
   schedule:
-    # Every 2 hours, offset 7 min past the hour so we don't collide with Elvebredd's own cron.
-    - cron: "7 */2 * * *"
+    # Check hourly for new values. GitHub often starts scheduled runs late or skips them, so
+    # HourlyTrigger.gs can also start this workflow on time.
+    - cron: "7 * * * *"
   workflow_dispatch:
     inputs:
       fresh:
-        description: "Ignore cached batch ids and rescrape every pet"
+        description: "Download every pet, not just the ones that changed"
         required: false
         default: "false"
 
 permissions:
   contents: write
+
+# Never two runs at once: a second one waits for the first to finish.
+concurrency:
+  group: scrape
 
 jobs:
   scrape:
@@ -42,5 +47,6 @@ jobs:
             echo "No changes."
           else
             git commit -m "data: scrape $(date -u +'%Y-%m-%d %H:%MZ')"
+            git pull --rebase
             git push
           fi

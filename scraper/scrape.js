@@ -1,21 +1,28 @@
-// Scrapes full value history for every pet on elvebredd.com into ../data/pets/<slug>.json.
+// Keeps ../data/pets/<slug>.json in step with the values on elvebredd.com.
+//
+// A normal run makes ONE small request: "what's your latest value update?". If we already have it, the
+// run ends there. If it's new, only the pets listed in that update are downloaded (usually 50-70 of ~3,460).
+// Everything is re-downloaded only once a week, to catch anything the updates don't mention.
+//
 // Each pet page ships its own history inside server-rendered Next.js RSC chunks; we glue the
 // chunks back together, pick out every "{variant,comparisons,history,chart}" block, and save.
 //
 // Usage:
-//   node scrape.js                       # incremental: skip pets whose latest batch hasn't moved
-//   node scrape.js --fresh               # ignore cached batch ids, rescrape everything
+//   node scrape.js                       # check for an update, download only what changed
+//   node scrape.js --fresh               # download every pet
 //   node scrape.js --only bat-dragon     # one pet (slug from the URL, e.g. /pets/bat-dragon)
-//   node scrape.js --limit 20            # scrape only the first 20 pets (dev)
+//   node scrape.js --fresh --limit 20    # only the first 20 pets (dev)
+//   node scrape.js --index-only          # rebuild data/index.json from disk, no downloads
 //
 // Output layout (relative to repo root):
-//   data/index.json                      list of every pet + lastUpdated
+//   data/index.json                      list of every pet + valuesUpdatedAt
 //   data/pets/<slug>.json                variants + full chart/history for each
 
 import fs from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { spawn } from "node:child_process";
+import { keepOlderHistory, latestChangeAt, refreshComparisons } from "./updates.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
@@ -25,8 +32,11 @@ const STATE_FILE = path.join(DATA_DIR, ".scrape-state.json");
 
 const BASE = "https://elvebredd.com";
 const SITEMAP = `${BASE}/sitemap.xml`;
-const LATEST_API = `${BASE}/api/value-updates/latest?game=am&includeChanges=false`;
+const LATEST_API = `${BASE}/api/value-updates/latest?game=am&includeChanges=true`;
 const CALCULATOR_URL = `${BASE}/adopt-me-calculator`;
+
+const FULL_REFRESH_DAYS = 7;  // re-download everything this often
+const MAX_MISSED = 20;        // more update numbers than this to catch up on: download everything instead
 
 const CONCURRENCY = 4;        // parallel pet fetches; stay polite
 const RETRY = 3;              // attempts per URL on network error / 5xx
@@ -40,64 +50,141 @@ const args = parseArgs(process.argv.slice(2));
 
 async function main() {
   await fs.mkdir(PETS_DIR, { recursive: true });
+  const pets = await loadPets(); // slug -> saved pet
+  let categories = null;         // null = keep the ones already in index.json
 
-  // Categories only live on the calculator page (not on per-pet pages), so we grab them once per run.
-  const categories = await fetchCategories().catch((e) => {
-    console.log(`(category lookup failed: ${e.message}; rows will show "—")`);
-    return {};
-  });
-
-  if (args.indexOnly) {
-    console.log("Index-only: rebuilding data/index.json from existing data/pets/*.json");
-    await writeIndex(categories);
-    console.log("Done.");
-    return;
-  }
-
-  const state = args.fresh ? {} : await readJson(STATE_FILE, {});
-  const latestBatch = await fetchLatestBatch();
-  if (latestBatch) console.log(`Latest Elvebredd batch: #${latestBatch.id} (${latestBatch.changeCount} changes)`);
-
-  let slugs;
   if (args.only) {
-    slugs = [args.only];
-  } else {
-    const sitemap = await fetchText(SITEMAP);
-    slugs = [...sitemap.matchAll(/<loc>https:\/\/elvebredd\.com\/pets\/([a-z0-9-]+)<\/loc>/g)]
-      .map((m) => m[1]);
-    if (args.limit) slugs = slugs.slice(0, args.limit);
-  }
-  console.log(`Pets to consider: ${slugs.length}`);
+    const failed = await downloadPets([args.only], pets);
+    if (failed.length) process.exitCode = 1;
+  } else if (!args.indexOnly) {
+    const state = await loadState();
+    const latest = await fetchLatestUpdate(); // throws if the check fails, so nothing is touched until next time
+    const isNew = Number(latest.id) > Number(state.lastBatchId);
+    const plan = await planDownloads(state, latest, isNew, pets);
 
-  const results = { ok: 0, skipped: 0, failed: [] };
-  await inBatches(slugs, CONCURRENCY, async (slug) => {
-    // Incremental skip: same latest batch as last time? nothing to do.
-    if (latestBatch && state[slug]?.batchId === latestBatch.id && !args.fresh) {
-      results.skipped++;
-      return;
+    if (plan.all) categories = await fetchCategories().catch((e) => {
+      console.log(`(category lookup failed: ${e.message}; keeping the old ones)`);
+      return null;
+    });
+    const failed = await downloadPets(plan.slugs, pets);
+    // Most of them failing means the site is down or blocking us, not a few odd pages: leave the state
+    // alone so the next run starts over.
+    if (failed.length > 5 && failed.length > plan.slugs.length / 2) {
+      throw new Error(`${failed.length} of ${plan.slugs.length} downloads failed; will try again next run`);
     }
+    if (!args.limit) {
+      await writeJson(STATE_FILE, {
+        lastBatchId: isNew ? latest.id : state.lastBatchId ?? latest.id,
+        lastFullRefresh: plan.all ? new Date().toISOString() : state.lastFullRefresh,
+        retry: failed, // tried again next run, whether or not there's a new update
+      });
+    }
+  }
+
+  // Comparisons slide with time even when values don't (a rise 8 days ago is no longer a 7-day rise).
+  const now = Date.now();
+  let refreshed = 0;
+  for (const pet of pets.values()) {
+    if (!refreshComparisons(pet, now)) continue;
+    await writeJson(petFile(pet.slug), pet);
+    refreshed++;
+  }
+  if (refreshed) console.log(`Refreshed the 7d/30d/1y changes of ${refreshed} pets (no download needed).`);
+  await writeIndex([...pets.values()], categories);
+}
+
+// Decides which pets to download: none, the ones in the new update(s), or all of them.
+async function planDownloads(state, latest, isNew, pets) {
+  const age = Date.now() - Date.parse(state.lastFullRefresh ?? 0);
+  const missed = isNew ? Number(latest.id) - Number(state.lastBatchId) - 1 : 0;
+  const why = args.fresh ? "--fresh"
+    : !state.lastBatchId || !pets.size ? "first run"
+    : missed > MAX_MISSED ? `${missed} updates behind`
+    : !(age < FULL_REFRESH_DAYS * 864e5) ? "weekly refresh"
+    : null;
+  if (why) {
+    const slugs = await fetchSlugs();
+    console.log(`Downloading every pet (${why}): ${slugs.length}`);
+    return { all: true, slugs: args.limit ? slugs.slice(0, args.limit) : slugs };
+  }
+
+  const slugs = new Set(state.retry);
+  if (!isNew) {
+    console.log(`No new values (latest update is still #${state.lastBatchId}).`);
+    return { all: false, slugs: [...slugs] };
+  }
+
+  // Updates published since our last check. Numbers are shared with Elvebredd's other games, so some are blank.
+  const changedIds = new Set(latest.changes.map((c) => c.petId));
+  for (let id = Number(state.lastBatchId) + 1; id < Number(latest.id); id++) {
+    for (const petId of changedPetIds(await fetchText(`${BASE}/value-updates/${id}`))) changedIds.add(petId);
+  }
+  // Only *which* pets changed is used: the list leaves out most potion variants' new values.
+  const slugById = new Map([...pets.values()].map((p) => [p.petId, p.slug]));
+  let unknown = 0;
+  for (const id of changedIds) slugById.has(id) ? slugs.add(slugById.get(id)) : unknown++;
+  if (unknown) { // new pets: find their pages in the sitemap
+    for (const slug of await fetchSlugs()) if (!pets.has(slug)) slugs.add(slug);
+  }
+  console.log(`New values: update #${latest.id}, ${slugs.size} pets to download.`);
+  return { all: false, slugs: [...slugs] };
+}
+
+// Downloads and saves the given pets, updating `pets`. Returns the slugs that failed.
+async function downloadPets(slugs, pets) {
+  const failed = [];
+  await inBatches(slugs, CONCURRENCY, async (slug) => {
     try {
-      const pet = await scrapePet(slug);
-      await writeJson(path.join(PETS_DIR, `${slug}.json`), pet);
-      state[slug] = { batchId: latestBatch?.id || null, scrapedAt: new Date().toISOString() };
-      results.ok++;
+      const pet = keepOlderHistory(await scrapePet(slug), pets.get(slug));
+      await writeJson(petFile(slug), pet);
+      pets.set(slug, pet);
       process.stdout.write(".");
     } catch (err) {
-      results.failed.push({ slug, error: err.message });
+      failed.push({ slug, error: err.message });
       process.stdout.write("x");
     }
   });
-  process.stdout.write("\n");
+  if (slugs.length) console.log(`\nDownloaded ${slugs.length - failed.length}, failed ${failed.length}`);
+  for (const f of failed.slice(0, 20)) console.log(`  ${f.slug}: ${f.error}`);
+  return failed.map((f) => f.slug);
+}
 
-  await writeJson(STATE_FILE, state);
-  await writeIndex(categories);
+// { lastBatchId, lastFullRefresh, retry }
+async function loadState() {
+  const state = await readJson(STATE_FILE, {});
+  if ("lastBatchId" in state) return state;
+  // Older versions kept one { batchId, scrapedAt } per pet: carry on from the furthest-behind one.
+  const entries = Object.values(state);
+  if (!entries.length || entries.some((e) => !e.batchId)) return { lastBatchId: null, lastFullRefresh: null, retry: [] };
+  return {
+    lastBatchId: String(Math.min(...entries.map((e) => Number(e.batchId)))),
+    lastFullRefresh: entries.map((e) => e.scrapedAt).sort()[0],
+    retry: [],
+  };
+}
 
-  console.log(`Done: ${results.ok} scraped, ${results.skipped} unchanged (skipped), ${results.failed.length} failed`);
-  if (results.failed.length) {
-    console.log("Failures:");
-    for (const f of results.failed.slice(0, 20)) console.log(`  ${f.slug}: ${f.error}`);
-    if (results.failed.length > 20) console.log(`  ... and ${results.failed.length - 20} more`);
+async function loadPets() {
+  const pets = new Map();
+  for (const file of await fs.readdir(PETS_DIR)) {
+    if (!file.endsWith(".json")) continue;
+    const pet = await readJson(path.join(PETS_DIR, file), null);
+    if (pet?.variants) pets.set(pet.slug, pet);
   }
+  return pets;
+}
+
+const petFile = (slug) => path.join(PETS_DIR, `${slug}.json`);
+
+async function fetchSlugs() {
+  const sitemap = await fetchText(SITEMAP);
+  const slugs = [...sitemap.matchAll(/<loc>https:\/\/elvebredd\.com\/pets\/([a-z0-9-]+)<\/loc>/g)].map((m) => m[1]);
+  if (!slugs.length) throw new Error("no pets found in the sitemap");
+  return slugs;
+}
+
+// Pet ids listed on an update's page; empty if that update belongs to another game.
+function changedPetIds(html) {
+  return [...joinRscChunks(html).matchAll(/"variantId":"\d+","petId":(\d+)/g)].map((m) => Number(m[1]));
 }
 
 // Fetches the calculator page once and extracts {petName: category} from its RSC payload.
@@ -267,20 +354,11 @@ async function fetchText(url) {
   throw new Error("unreachable");
 }
 
-async function fetchLatestBatch() {
-  try {
-    const { status, body } = await curl(LATEST_API);
-    if (status !== 200) return null;
-    const data = JSON.parse(body);
-    if (!data?.ok || !data?.batch?.id) return null;
-    return {
-      id: String(data.batch.id),
-      effectiveAt: data.batch.effectiveAt,
-      changeCount: data.batch.changeCount,
-    };
-  } catch {
-    return null;
-  }
+// The latest value update: { id, changes: [{ petId, ... }] }.
+async function fetchLatestUpdate() {
+  const data = JSON.parse(await fetchText(LATEST_API));
+  if (!data?.ok || !data.batch?.id || !data.changes?.length) throw new Error("unexpected reply to the update check");
+  return { id: String(data.batch.id), changes: data.changes };
 }
 
 // Returns { status, body }. Prints "HTTPSTATUS:<code>" on its own line at the end
@@ -332,40 +410,35 @@ function sleep(ms) { return new Promise((r) => setTimeout(r, ms)); }
 
 // ---- output -----------------------------------------------------------
 
-async function writeIndex(categories) {
-  // Build a compact index from the files we actually have on disk, so re-runs of
-  // --only or --limit don't wipe out previously scraped entries.
-  const files = await fs.readdir(PETS_DIR).catch(() => []);
+// Builds the compact list the site loads. Left untouched if nothing in it changed, so runs without news
+// don't create a commit. `categories` is { petName: category }, or null to keep the saved ones.
+async function writeIndex(allPets, categories) {
+  const file = path.join(DATA_DIR, "index.json");
+  const old = await readJson(file, { pets: [] });
+  if (!categories || !Object.keys(categories).length) categories = Object.fromEntries(old.pets.map((p) => [p.name, p.category]));
   const pets = [];
-  const now = Date.now();
-  const dayAgo = now - 864e5;
-  for (const file of files) {
-    if (!file.endsWith(".json")) continue;
-    try {
-      const pet = JSON.parse(await fs.readFile(path.join(PETS_DIR, file), "utf8"));
-      const def = pet.variants?.find((v) => v.variantCode === 0) || pet.variants?.[0];
-      const byLabel = (label) => pet.variants?.find((v) => v.label === label);
-      const flyRide = byLabel("default fly ride"); // only pets have potion variants
+  const dayAgo = Date.now() - 864e5;
+  for (const pet of allPets) {
+    const def = pet.variants?.find((v) => v.variantCode === 0) || pet.variants?.[0];
+    const byLabel = (label) => pet.variants?.find((v) => v.label === label);
+    const flyRide = byLabel("default fly ride"); // only pets have potion variants
 
-      pets.push({
-        slug: pet.slug,
-        name: pet.name,
-        type: pet.itemType ?? null, // pets | eggs | vehicles | pet wear | food | toys | strollers | gifts | stickers | other
-        image: pet.image,
-        category: categories?.[pet.name] || null,
-        ...potionValues(def, byLabel("neon no potion"), byLabel("mega no potion"), dayAgo),
-        lastScrapedAt: pet.scrapedAt,
-        // Same fields again with Fly Ride potions, for the site's "No potion" switch.
-        ...(flyRide && { fr: potionValues(flyRide, byLabel("neon fly ride"), byLabel("mega fly ride"), dayAgo) }),
-      });
-    } catch { /* skip broken file */ }
+    pets.push({
+      slug: pet.slug,
+      name: pet.name,
+      type: pet.itemType ?? null, // pets | eggs | vehicles | pet wear | food | toys | strollers | gifts | stickers | other
+      image: pet.image,
+      category: categories?.[pet.name] || null,
+      ...potionValues(def, byLabel("neon no potion"), byLabel("mega no potion"), dayAgo),
+      lastScrapedAt: pet.scrapedAt,
+      // Same fields again with Fly Ride potions, for the site's "No potion" switch.
+      ...(flyRide && { fr: potionValues(flyRide, byLabel("neon fly ride"), byLabel("mega fly ride"), dayAgo) }),
+    });
   }
   pets.sort((a, b) => a.name.localeCompare(b.name));
-  await writeIndexJson(path.join(DATA_DIR, "index.json"), {
-    generatedAt: new Date().toISOString(),
-    count: pets.length,
-    pets,
-  });
+  const valuesUpdatedAt = latestChangeAt(allPets);
+  if (old.valuesUpdatedAt === valuesUpdatedAt && JSON.stringify(old.pets) === JSON.stringify(pets)) return;
+  await writeIndexJson(file, { generatedAt: new Date().toISOString(), valuesUpdatedAt, count: pets.length, pets });
 }
 
 // The site's numbers for one potion state: `base` gives Value and its changes over time,
@@ -419,10 +492,10 @@ function round(x, dp) {
 
 // index.json is fetched by every visitor, so write it compactly: one pet per line.
 // That's ~30% smaller than pretty-printing and still gives line-by-line git diffs.
-async function writeIndexJson(file, { generatedAt, count, pets }) {
+async function writeIndexJson(file, { generatedAt, valuesUpdatedAt, count, pets }) {
   await fs.mkdir(path.dirname(file), { recursive: true });
   const rows = pets.map((p) => JSON.stringify(p)).join(",\n");
-  await fs.writeFile(file, `{"generatedAt":${JSON.stringify(generatedAt)},"count":${count},"pets":[\n${rows}\n]}\n`);
+  await fs.writeFile(file, `{"generatedAt":${JSON.stringify(generatedAt)},"valuesUpdatedAt":${JSON.stringify(valuesUpdatedAt)},"count":${count},"pets":[\n${rows}\n]}\n`);
 }
 
 async function readJson(file, fallback) {

@@ -29,6 +29,7 @@
     .home img { width: 28px; height: 28px; object-fit: contain; transition: transform .2s; }
     .home:hover img { transform: rotate(-10deg) scale(1.15); }
     .count { color: var(--mut); font-size: 13px; }
+    .count b { color: var(--fg); font-weight: 600; }
     input[type="search"] { padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--fg); flex: 1 1 160px; max-width: 260px; font-family: inherit; }
     input[type="search"]:focus { outline: 2px solid var(--accent); outline-offset: -1px; border-color: transparent; }
 
@@ -177,7 +178,26 @@
     }
     const pets = index.pets;
     for (const p of pets) p._q = p.name.toLowerCase(); // pre-lowercased once, not on every keystroke
-    document.getElementById("count").textContent = `${index.count} pets · updated ${new Date(index.generatedAt).toLocaleString()}`;
+
+    // "Values updated 3 hours ago (Jan 2, 7:59 AM)": when Elvebredd last changed its values, not when we last checked.
+    const updatedAt = new Date(index.valuesUpdatedAt ?? index.generatedAt);
+    const agoFmt = new Intl.RelativeTimeFormat(undefined, { numeric: "always" });
+    function ago(date) {
+      const mins = Math.max(0, Math.floor((Date.now() - date) / 60000));
+      if (mins < 1) return "just now";
+      if (mins < 60) return agoFmt.format(-mins, "minute");
+      if (mins < 48 * 60) return agoFmt.format(-Math.floor(mins / 60), "hour");
+      return agoFmt.format(-Math.floor(mins / 1440), "day");
+    }
+    function renderUpdated() {
+      const time = updatedAt.toLocaleString(undefined, { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
+      document.getElementById("count").innerHTML =
+        `${index.count} pets · values updated <time datetime="${updatedAt.toISOString()}" title="${updatedAt.toLocaleString()}"><b>${ago(updatedAt)}</b> (${time})</time>`;
+    }
+    renderUpdated();
+    setInterval(renderUpdated, 60 * 1000);
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) renderUpdated(); });
+
     document.getElementById("count-all").textContent = pets.length;
 
     let tab = "all";
